@@ -81,22 +81,55 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
   const [lightbox, setLightbox] = useState(null);
   const [reelEdges, setReelEdges] = useState({ atStart: true, atEnd: false });
   const startingRef = useRef(false);
   const currentYearRef = useRef(timeline[0]?.year || '2023');
 
-  // Initial scroll or jump to chapter
+  // Always start at top and lock scroll until "Start now" is pressed
   useEffect(() => {
-    if (initialYear) {
-      const el = document.getElementById(`y${initialYear}`);
-      if (el) {
-        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 80);
-        return;
-      }
-    }
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [initialYear]);
+  }, []);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    if (!unlocked) {
+      html.classList.add('j-is-gated');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      const blockScroll = (e) => {
+        if (e.cancelable) e.preventDefault();
+      };
+      const blockScrollKeys = (e) => {
+        const keys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
+        if (keys.includes(e.key)) {
+          const tag = document.activeElement?.tagName;
+          if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'BUTTON') {
+            e.preventDefault();
+          } else if (e.key !== ' ' && e.key !== 'Enter') {
+            e.preventDefault();
+          }
+        }
+      };
+
+      window.addEventListener('wheel', blockScroll, { passive: false });
+      window.addEventListener('touchmove', blockScroll, { passive: false });
+      window.addEventListener('keydown', blockScrollKeys, { passive: false });
+
+      return () => {
+        html.classList.remove('j-is-gated');
+        window.removeEventListener('wheel', blockScroll);
+        window.removeEventListener('touchmove', blockScroll);
+        window.removeEventListener('keydown', blockScrollKeys);
+      };
+    }
+
+    html.classList.remove('j-is-gated');
+    return () => {
+      html.classList.remove('j-is-gated');
+    };
+  }, [unlocked]);
 
   // Build odometer digit slots once
   useEffect(() => {
@@ -405,11 +438,22 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
     const startBtn = startBtnRef.current;
     if (!story) return;
 
-    const storyTop = () => story.getBoundingClientRect().top + window.scrollY - 72;
+    const getTargetTop = () => {
+      if (initialYear) {
+        const targetChapter = document.getElementById(`y${initialYear}`);
+        if (targetChapter) {
+          return targetChapter.getBoundingClientRect().top + window.scrollY - 72;
+        }
+      }
+      return story.getBoundingClientRect().top + window.scrollY - 72;
+    };
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reduceMotion || !wipe || !startBtn || typeof wipe.animate !== 'function') {
-      window.scrollTo({ top: storyTop(), behavior: reduceMotion ? 'auto' : 'smooth' });
+      document.documentElement.classList.remove('j-is-gated');
+      setUnlocked(true);
+      await wait(30);
+      window.scrollTo({ top: getTargetTop(), behavior: reduceMotion ? 'auto' : 'smooth' });
       return;
     }
 
@@ -434,6 +478,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
 
     let yearIn = null;
     if (wipeYear) {
+      wipeYear.textContent = initialYear || timeline[0]?.year || '2023';
       yearIn = wipeYear.animate(
         [
           { opacity: 0, transform: 'translateY(18px) scale(0.96)' },
@@ -445,8 +490,12 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
       await wait(440);
     }
 
-    window.scrollTo({ top: storyTop(), behavior: 'auto' });
-    await wait(120);
+    // Unlock scroll gate underneath the curtain, then jump to the story
+    document.documentElement.classList.remove('j-is-gated');
+    setUnlocked(true);
+    await wait(40);
+    window.scrollTo({ top: getTargetTop(), behavior: 'auto' });
+    await wait(100);
 
     let yearOut = null;
     if (wipeYear) {
@@ -575,7 +624,12 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
           </div>
 
           <div className="flex items-center gap-6">
-            <div className="hidden items-center gap-6 md:flex">
+            <div
+              className={`hidden items-center gap-6 transition-opacity duration-300 md:flex ${
+                unlocked ? 'opacity-100' : 'pointer-events-none opacity-0'
+              }`}
+              aria-hidden={!unlocked}
+            >
               <a
                 href="#story"
                 data-j-nav
@@ -648,11 +702,11 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
           </div>
 
           <figure
-            className="m-0 flex min-h-0 flex-col"
+            className="m-0 flex min-h-0 flex-col max-lg:max-h-[36dvh]"
             data-j-reveal="media"
             style={{ '--i': 2 }}
           >
-            <div className="j-media group relative min-h-[320px] flex-1 cursor-zoom-in">
+            <div className="j-media group relative min-h-[200px] flex-1 cursor-zoom-in lg:min-h-[320px]">
               <button
                 type="button"
                 onClick={() =>

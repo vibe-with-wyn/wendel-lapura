@@ -114,16 +114,28 @@
   opacity: 1;
 }
 
+/* Scroll gate: locks scrolling on /journey until "Start now" is pressed */
+html.j-is-gated,
+html.j-is-gated body {
+  overflow: hidden !important;
+  height: 100dvh;
+  overscroll-behavior: none;
+}
+
 /* Editorial Hero */
 .j-hero {
-  --j-hero-pad-top: 2rem;
-  --j-hero-pad-bottom: clamp(1.5rem, 3vh, 2.75rem);
+  --j-hero-pad-top: 1.5rem;
+  --j-hero-pad-bottom: clamp(1.25rem, 2.8vh, 2.5rem);
   --j-hero-h: calc(100dvh - var(--j-nav-h) - var(--j-hero-pad-top) - var(--j-hero-pad-bottom));
   min-height: calc(100dvh - var(--j-nav-h));
   padding-top: var(--j-hero-pad-top);
   padding-bottom: var(--j-hero-pad-bottom);
   display: flex;
   align-items: stretch;
+}
+html.j-is-gated .j-hero {
+  height: calc(100dvh - var(--j-nav-h));
+  max-height: calc(100dvh - var(--j-nav-h));
 }
 .j-hero-grid {
   width: 100%;
