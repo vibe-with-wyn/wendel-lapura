@@ -44,6 +44,21 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  useEffect(() => {
+    if (route.view === 'journey') {
+      document.title = 'Journey (2023–2026) · Full-Stack Dev';
+      return;
+    }
+    if (route.view === 'project') {
+      const proj =
+        portfolioData.projects.find((p) => p.id === route.projectId) ||
+        portfolioData.projects[0];
+      document.title = proj ? `${proj.title} · Case Study` : 'Case Study · Full-Stack Dev';
+      return;
+    }
+    document.title = 'Developing Solutions, Not Just Software';
+  }, [route]);
+
   const navigateToHomeSection = (hash = '#top') => {
     const cleanHash = hash.startsWith('#') ? hash : `#${hash}`;
     const url = cleanHash === '#top' ? '/' : `/${cleanHash}`;

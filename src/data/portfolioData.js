@@ -270,7 +270,7 @@ export const portfolioData = {
       title: 'GDG 2nd Runner-Up, 1.00 Startup Lab, and ready for OJT.',
       paragraphs: [
         'In April 2026, our team built IntelliSwine—an AI-assisted swine growth monitoring and early-alert app—winning 2nd Runner-Up at Google Developer Groups (GDG) On Campus – USTP’s "INNOVATE: A Solution Challenge." By August, we completed the 10-Week Trailblazer Startup Lab Midyear Incubation Program with the highest possible final grade of 1.00.',
-        'Outside the code editor, I serve as Head of Events & Management for the ISDA Balubal Association under the City Scholarship Office (CEDO), organizing initiatives for fellow scholars. With 1,800+ GitHub contributions in 2026, I am now ready to bring this energy into a 486-hour OJT / software engineering internship.',
+        'In November 2026, I also joined Google Developer Group (GDG) Cagayan de Oro’s DevFest 2026 Buildathon Roadshow (Bukidnon Stop at Northern Bukidnon State College), building with Google technologies in the Agentic Era. Outside the code editor, I serve as Head of Events & Management for ISDA Balubal Association (CEDO), and with 1,800+ GitHub contributions in 2026, I am ready for a 486-hour OJT / software engineering internship.',
       ],
       highlight: '2nd Runner-Up GDG Solution Challenge · 1.00 Startup Lab · 1,800+ Contributions',
     },
@@ -373,6 +373,13 @@ export const portfolioData = {
       date: 'August 2026',
       detail:
         'Completed intensive startup incubation with the highest final grade (1.00) for the SwineFattening Decision Support System.',
+    },
+    {
+      title: 'DevFest 2026 Buildathon Roadshow: Bukidnon Stop (Certificate of Participation)',
+      issuer: 'Google Developer Group (GDG) Cagayan de Oro · Northern Bukidnon State College',
+      date: 'November 7, 2026',
+      detail:
+        'Actively participated in building and innovating with Google technologies in the Agentic Era while contributing to the Northern Mindanao tech community (Verify ID: 9WDD-FKC5).',
     },
     {
       title: 'Cisco Networking Academy (NetAcad): Network Technician Career Path',

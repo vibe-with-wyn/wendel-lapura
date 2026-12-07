@@ -373,9 +373,17 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
 
     const syncNavFromScroll = () => {
       if (!navTargets.length) return;
+      const isGated = document.documentElement.classList.contains('j-is-gated');
+      if (isGated) {
+        if (currentActiveId !== null) setActiveNavSection(null);
+        return;
+      }
+
       const triggerY = window.innerHeight * 0.36;
+      const canScroll = document.documentElement.scrollHeight > window.innerHeight + 100;
       // If user scrolled all the way to the bottom of the page, mark the last section active
       const nearBottom =
+        canScroll &&
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
       let nextId = null;
 
@@ -437,8 +445,21 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
     e.currentTarget.style.setProperty('--my', '0px');
   };
 
+  const handleNavSectionClick = (e, sectionId) => {
+    e.preventDefault();
+    if (!unlocked) {
+      handleStartClick(sectionId);
+      return;
+    }
+    const el = document.getElementById(sectionId);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
   // Signature "Start Now" circular wipe + giant year title card + curtain lift
-  const handleStartClick = async () => {
+  const handleStartClick = async (targetSectionId = null) => {
     if (startingRef.current) return;
     const story = storyRef.current;
     const wipe = wipeRef.current;
@@ -447,6 +468,12 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
     if (!story) return;
 
     const getTargetTop = () => {
+      if (typeof targetSectionId === 'string') {
+        const targetEl = document.getElementById(targetSectionId);
+        if (targetEl) {
+          return targetEl.getBoundingClientRect().top + window.scrollY - 72;
+        }
+      }
       if (initialYear) {
         const targetChapter = document.getElementById(`y${initialYear}`);
         if (targetChapter) {
@@ -632,15 +659,11 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
           </div>
 
           <div className="flex items-center gap-6">
-            <div
-              className={`hidden items-center gap-6 transition-opacity duration-300 md:flex ${
-                unlocked ? 'opacity-100' : 'pointer-events-none opacity-0'
-              }`}
-              aria-hidden={!unlocked}
-            >
+            <div className="hidden items-center gap-6 md:flex">
               <a
                 href="#story"
                 data-j-nav
+                onClick={(e) => handleNavSectionClick(e, 'story')}
                 className="py-1 text-sm font-medium text-[var(--j-ink-2)] no-underline transition-colors hover:text-[var(--j-ink)] aria-[current=true]:font-semibold aria-[current=true]:text-[var(--j-ink)]"
               >
                 Story
@@ -648,6 +671,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
               <a
                 href="#highlights"
                 data-j-nav
+                onClick={(e) => handleNavSectionClick(e, 'highlights')}
                 className="py-1 text-sm font-medium text-[var(--j-ink-2)] no-underline transition-colors hover:text-[var(--j-ink)] aria-[current=true]:font-semibold aria-[current=true]:text-[var(--j-ink)]"
               >
                 Highlights
@@ -655,6 +679,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
               <a
                 href="#lessons"
                 data-j-nav
+                onClick={(e) => handleNavSectionClick(e, 'lessons')}
                 className="py-1 text-sm font-medium text-[var(--j-ink-2)] no-underline transition-colors hover:text-[var(--j-ink)] aria-[current=true]:font-semibold aria-[current=true]:text-[var(--j-ink)]"
               >
                 Lessons
@@ -697,7 +722,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
             <button
               ref={startBtnRef}
               type="button"
-              onClick={handleStartClick}
+              onClick={() => handleStartClick()}
               onMouseMove={handleMagnetMove}
               onMouseLeave={handleMagnetLeave}
               className="j-btn-start"
