@@ -5,6 +5,7 @@ import intelliswinePreview from '../assets/projects/intelliswine.webp';
 import enterpriseApiPreview from '../assets/projects/enterprise-api.webp';
 import scholarPortalPreview from '../assets/projects/scholar-portal.webp';
 import inventoryPosPreview from '../assets/projects/inventory-pos.webp';
+import devfestCert from '../assets/certificates/devfest-2026.webp';
 
 export const portfolioData = {
   profile: {
@@ -364,6 +365,20 @@ export const portfolioData = {
       title: '2nd Runner-Up — "INNOVATE: A Solution Challenge" (IntelliSwine)',
       issuer: 'Google Developer Groups (GDG) On Campus – USTP',
       date: 'April 2026',
+      badge: '2nd Runner-Up',
+      kind: 'award',
+      gallery: [
+        {
+          src: null,
+          label: 'Certificate / Award',
+          caption: 'Official GDG USTP Solution Challenge 2nd Runner-Up certificate placeholder.',
+        },
+        {
+          src: null,
+          label: 'Event Photo',
+          caption: 'Live pitching & awarding ceremony photo placeholder.',
+        },
+      ],
       detail:
         'Recognized for leading the development of IntelliSwine, an AI-assisted swine growth monitoring and early-alert application.',
     },
@@ -371,22 +386,87 @@ export const portfolioData = {
       title: '10-Week Trailblazer Startup Lab Midyear Incubation Program (Grade: 1.00)',
       issuer: 'USTP Center for Entrepreneurship and Technology',
       date: 'August 2026',
+      badge: 'Final Grade: 1.00',
+      kind: 'incubation',
+      gallery: [
+        {
+          src: null,
+          label: 'Completion Certificate',
+          caption: '10-Week Trailblazer Startup Lab completion certificate placeholder.',
+        },
+        {
+          src: null,
+          label: 'Demo Day Photo',
+          caption: 'Startup Lab pitch & incubation cohort photo placeholder.',
+        },
+      ],
       detail:
         'Completed intensive startup incubation with the highest final grade (1.00) for the SwineFattening Decision Support System.',
     },
     {
-      title: 'DevFest 2026 Buildathon Roadshow: Bukidnon Stop (Certificate of Participation)',
+      title: 'DevFest 2026 Buildathon Roadshow: Bukidnon Stop',
       issuer: 'Google Developer Group (GDG) Cagayan de Oro · Northern Bukidnon State College',
       date: 'November 7, 2026',
+      badge: 'Certificate of Participation',
+      kind: 'certificate',
+      verifyId: '9WDD-FKC5',
+      gallery: [
+        {
+          src: devfestCert,
+          label: 'Certificate',
+          caption: 'GDG Cagayan de Oro — DevFest 2026 Buildathon Roadshow Certificate (ID: 9WDD-FKC5).',
+        },
+        {
+          src: null,
+          label: 'Event Photo',
+          caption: 'DevFest 2026 Bukidnon Stop buildathon event photo placeholder.',
+        },
+      ],
       detail:
-        'Actively participated in building and innovating with Google technologies in the Agentic Era while contributing to the Northern Mindanao tech community (Verify ID: 9WDD-FKC5).',
+        'Actively participated in building and innovating with Google technologies in the Agentic Era while contributing to the Northern Mindanao tech community.',
     },
     {
       title: 'Cisco Networking Academy (NetAcad): Network Technician Career Path',
       issuer: 'Cisco Networking Academy',
       date: 'Certified',
+      badge: '6 Completed Modules',
+      kind: 'training',
+      gallery: [
+        {
+          src: null,
+          label: 'NetAcad Certificate',
+          caption: 'Cisco NetAcad Network Technician Career Path certificate placeholder.',
+        },
+        {
+          src: null,
+          label: 'Course Badges',
+          caption: 'Completed 6 NetAcad module badges placeholder.',
+        },
+      ],
       detail:
         'Completed 6 modules covering Computer Networking, Device Configuration, Network Addressing, Security, IoT, and Troubleshooting.',
+    },
+    {
+      title: 'First Honor Awardee — Academic Excellence Standing (GPA: 1.08)',
+      issuer: 'USTP – Balubal Campus · BS Information Technology',
+      date: 'AY 2024–2025',
+      badge: 'Academic Honor · Placeholder',
+      kind: 'award',
+      isPlaceholder: true,
+      gallery: [
+        {
+          src: null,
+          label: 'Honor Certificate',
+          caption: 'First & Second Honor Awardee certificate / Dean’s List proof placeholder.',
+        },
+        {
+          src: null,
+          label: 'Recognition Photo',
+          caption: 'Academic recognition ceremony photo placeholder.',
+        },
+      ],
+      detail:
+        'Consistent First & Second Honor Awardee from 1st Year to Present, achieving a 1.08 GPA in 1st Semester AY 2024–2025. Swap with your official certificate scan when ready.',
     },
   ],
 };
