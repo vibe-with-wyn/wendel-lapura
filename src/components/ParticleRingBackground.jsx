@@ -103,29 +103,235 @@ function assignNearestDots(homeDots, targets) {
   return assignments;
 }
 
-// Architectural curly braces `{` and `}` (modeled on antigravity.google "For developers")
-const LEFT_BRACE = [
+// Small coding symbol templates normalized to [-1, 1]
+const SMALL_CODE_SYMBOLS = [
+  // </>
   [
-    [0.58, -0.92],
-    [0.14, -0.92],
-    [-0.06, -0.82],
-    [-0.12, -0.64],
-    [-0.12, -0.18],
-    [-0.5, 0.0],
-    [-0.12, 0.18],
-    [-0.12, 0.64],
-    [-0.06, 0.82],
-    [0.14, 0.92],
-    [0.58, 0.92],
+    [
+      [-0.48, -0.42],
+      [-0.95, 0],
+      [-0.48, 0.42],
+    ],
+    [
+      [-0.18, 0.6],
+      [0.18, -0.6],
+    ],
+    [
+      [0.48, -0.42],
+      [0.95, 0],
+      [0.48, 0.42],
+    ],
+  ],
+  // {}
+  [
+    [
+      [-0.24, -0.7],
+      [-0.46, -0.7],
+      [-0.56, -0.58],
+      [-0.56, -0.14],
+      [-0.78, 0],
+      [-0.56, 0.14],
+      [-0.56, 0.58],
+      [-0.46, 0.7],
+      [-0.24, 0.7],
+    ],
+    [
+      [0.24, -0.7],
+      [0.46, -0.7],
+      [0.56, -0.58],
+      [0.56, -0.14],
+      [0.78, 0],
+      [0.56, 0.14],
+      [0.56, 0.58],
+      [0.46, 0.7],
+      [0.24, 0.7],
+    ],
+  ],
+  // []
+  [
+    [
+      [-0.26, -0.68],
+      [-0.64, -0.68],
+      [-0.64, 0.68],
+      [-0.26, 0.68],
+    ],
+    [
+      [0.26, -0.68],
+      [0.64, -0.68],
+      [0.64, 0.68],
+      [0.26, 0.68],
+    ],
+  ],
+  // ()
+  [
+    [
+      [-0.3, -0.68],
+      [-0.56, -0.36],
+      [-0.64, 0],
+      [-0.56, 0.36],
+      [-0.3, 0.68],
+    ],
+    [
+      [0.3, -0.68],
+      [0.56, -0.36],
+      [0.64, 0],
+      [0.56, 0.36],
+      [0.3, 0.68],
+    ],
+  ],
+  // =>
+  [
+    [
+      [-0.8, -0.18],
+      [0.08, -0.18],
+    ],
+    [
+      [-0.8, 0.18],
+      [0.08, 0.18],
+    ],
+    [
+      [0.24, -0.46],
+      [0.86, 0],
+      [0.24, 0.46],
+    ],
+  ],
+  // !=
+  [
+    [
+      [-0.66, -0.6],
+      [-0.66, 0.14],
+    ],
+    [
+      [-0.66, 0.4],
+      [-0.66, 0.58],
+    ],
+    [
+      [-0.22, -0.18],
+      [0.78, -0.18],
+    ],
+    [
+      [-0.22, 0.18],
+      [0.78, 0.18],
+    ],
+  ],
+  // //
+  [
+    [
+      [-0.48, 0.64],
+      [-0.02, -0.64],
+    ],
+    [
+      [0.08, 0.64],
+      [0.54, -0.64],
+    ],
+  ],
+  // #
+  [
+    [
+      [-0.28, -0.66],
+      [-0.44, 0.66],
+    ],
+    [
+      [0.44, -0.66],
+      [0.28, 0.66],
+    ],
+    [
+      [-0.74, -0.22],
+      [0.74, -0.22],
+    ],
+    [
+      [-0.74, 0.22],
+      [0.74, 0.22],
+    ],
   ],
 ];
-const RIGHT_BRACE = [LEFT_BRACE[0].map(([x, y]) => [-x, y])];
+
+function rotatePolylines(polylines, angle) {
+  const cosA = Math.cos(angle);
+  const sinA = Math.sin(angle);
+  return polylines.map((line) =>
+    line.map(([x, y]) => [x * cosA - y * sinA, x * sinA + y * cosA])
+  );
+}
+
+/**
+ * Generate N small randomly placed coding symbols (`</>`, `{}`, `[]`, `()`, `=>`, `!=`, `//`, `#`).
+ */
+function generateRandomFormations(homeDots, width, height, cycleIdx, sessionSeed) {
+  const isDesktop = width >= 960;
+  const count = isDesktop ? 5 : 3;
+  const padding = isDesktop ? 84 : 52;
+  const minSpacing = isDesktop ? Math.min(240, width * 0.22) : 140;
+
+  let rng = (cycleIdx * 1103515245 + sessionSeed * 2654435761 + 12345) >>> 0;
+  const nextRand = () => {
+    rng = (rng * 1664525 + 1013904223) >>> 0;
+    return rng / 4294967296;
+  };
+
+  const centers = [];
+  let attempts = 0;
+  while (centers.length < count && attempts < 60) {
+    attempts++;
+    const x = padding + nextRand() * Math.max(1, width - padding * 2);
+    const y = padding * 0.85 + nextRand() * Math.max(1, height - padding * 1.7);
+
+    // Keep mostly outside the dense center portrait cutout so formations stay visible
+    const inCenterPortrait =
+      Math.abs(x - width * 0.5) < width * (isDesktop ? 0.13 : 0.16) &&
+      y > height * 0.28;
+    if (inCenterPortrait) continue;
+
+    const tooClose = centers.some(
+      (c) => Math.hypot(c.x - x, c.y - y) < minSpacing
+    );
+    if (!tooClose) {
+      centers.push({ x, y });
+    }
+  }
+
+  // Shuffle symbol indices per cycle so each cycle renders varied coding symbols
+  const symbolPool = SMALL_CODE_SYMBOLS.map((_, i) => i);
+  for (let i = symbolPool.length - 1; i > 0; i--) {
+    const j = Math.floor(nextRand() * (i + 1));
+    [symbolPool[i], symbolPool[j]] = [symbolPool[j], symbolPool[i]];
+  }
+
+  const allTargets = [];
+  for (let idx = 0; idx < centers.length; idx++) {
+    const symbolIdx = symbolPool[idx % symbolPool.length];
+    // Gentle subtle tilt (-10° to +10°) so coding glyphs stay legible
+    const angle = (nextRand() - 0.5) * 0.34;
+    const halfSize = isDesktop
+      ? 30 + nextRand() * 18 // 30px - 48px compact coding symbols
+      : 22 + nextRand() * 12;
+    const ptsCount = isDesktop ? 52 : 36;
+    const bandPx = isDesktop ? 2.4 : 2.0;
+    const tilted = rotatePolylines(SMALL_CODE_SYMBOLS[symbolIdx], angle);
+
+    const pts = sampleSymbolPixels(
+      tilted,
+      ptsCount,
+      centers[idx].x,
+      centers[idx].y,
+      halfSize,
+      halfSize,
+      bandPx,
+      cycleIdx * 97 + idx * 31
+    );
+    for (const p of pts) {
+      allTargets.push(p);
+    }
+  }
+
+  return assignNearestDots(homeDots, allTargets);
+}
 
 /**
  * Supports:
- * - variant="codeMorph" (Hero): Continuously slow-drifting scattered particles that
- *   periodically condense into Google-Blue `{` and `}` curly braces framing the Hero,
- *   shimmer gently while formed, and slowly release back into the drifting field.
+ * - variant="codeMorph" (Hero): Continuously slow-drifting fine scattered particles that
+ *   periodically condense into small Google-Blue geometric clusters at random positions across
+ *   the background, shimmer gently while formed, and drift back into the field.
  * - variant="ribbon" (Contact): Soft 3D twisted-ribbon loop.
  */
 export default function ParticleRingBackground({
@@ -160,21 +366,24 @@ export default function ParticleRingBackground({
       }
     }
 
+    const sessionSeed = Math.floor(Math.random() * 100000);
     let homeDots = [];
-    let formationBraces = [];
+    let activeFormations = [];
+    let lastCycleIdx = -1;
 
     let width = 0;
     let height = 0;
     let dpr = 1;
     let rafId = null;
     let isVisible = true;
-    const pointer = { x: -9999, y: -9999, active: false };
+    const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false, dragging: false };
+    const ripples = [];
 
-    const buildScatterAndBraces = () => {
+    const buildScatterDots = () => {
       if (variant !== 'codeMorph') return;
 
       homeDots = [];
-      const cell = width < 640 ? 32 : 29;
+      const cell = width < 640 ? 28 : 26;
       const cols = Math.ceil(width / cell);
       const rows = Math.ceil(height / cell);
 
@@ -194,8 +403,8 @@ export default function ParticleRingBackground({
           homeDots.push({
             hx,
             hy,
-            baseR: 0.9 + ((h >> 20) % 45) / 100,
-            activeR: 1.3 + ((h >> 16) % 60) / 100,
+            baseR: 0.65 + ((h >> 20) % 35) / 100,
+            activeR: 0.95 + ((h >> 16) % 45) / 100,
             colorIdx: h % 4,
             phaseX: ((h >> 6) % 628) / 100,
             phaseY: ((h >> 12) % 628) / 100,
@@ -205,25 +414,15 @@ export default function ParticleRingBackground({
             ampY,
             ox: 0,
             oy: 0,
+            vx: 0,
+            vy: 0,
           });
         }
       }
 
-      const cx = width * 0.5;
-      const cy = height * 0.4;
-      const isDesktop = width >= 960;
-      const spreadX = isDesktop ? Math.min(width * 0.38, 475) : width * 0.39;
-      const symHalfW = isDesktop ? Math.min(width * 0.078, 96) : width * 0.085;
-      const symHalfH = isDesktop ? Math.min(height * 0.26, 175) : Math.min(height * 0.2, 125);
-      const bandPx = isDesktop ? 10.5 : 7.5;
-      const braceCount = isDesktop ? 210 : 120;
-
-      const braceTargets = [
-        ...sampleSymbolPixels(LEFT_BRACE, braceCount, cx - spreadX, cy, symHalfW, symHalfH, bandPx, 307),
-        ...sampleSymbolPixels(RIGHT_BRACE, braceCount, cx + spreadX, cy, symHalfW, symHalfH, bandPx, 419),
-      ];
-
-      formationBraces = assignNearestDots(homeDots, braceTargets);
+      lastCycleIdx = -1;
+      activeFormations = generateRandomFormations(homeDots, width, height, 0, sessionSeed);
+      lastCycleIdx = 0;
     };
 
     const resize = () => {
@@ -238,52 +437,68 @@ export default function ParticleRingBackground({
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildScatterAndBraces();
+      buildScatterDots();
     };
 
     const drawCodeMorph = (timeMs) => {
       ctx.clearRect(0, 0, width, height);
 
       const isDark = document.documentElement.classList.contains('dark');
-      const baseRgb = isDark ? [180, 192, 210] : [35, 42, 54];
+      const baseRgb = isDark ? [180, 192, 210] : [24, 34, 52];
       const accents = isDark ? ACCENT_COLORS_DARK : ACCENT_COLORS_LIGHT;
-      const baseScatterAlpha = isDark ? 0.25 : 0.28;
+      const baseScatterAlpha = isDark ? 0.24 : 0.42;
 
       const t = timeMs * 0.001;
+      const CYCLE_SEC = 10.5;
+      const cycleIdx = reduceMotion ? 0 : Math.floor(t / CYCLE_SEC);
 
-      // 13.5-second calm curly-brace `{  }` cycle:
-      //   0.0s - 2.2s : Free slow-drifting scattered particles
-      //   2.2s - 5.4s : Slowly gather & turn blue into `{  }` (3.2s slow form)
-      //   5.4s - 10.2s: Hold `{  }` while gently flowing/rippling (4.8s living hold)
-      //  10.2s - 13.0s: Slowly scatter back out into the drifting field (2.8s release)
-      //  13.0s - 13.5s: Free slow-drifting scattered particles
-      const sub = reduceMotion ? 7.0 : t % 13.5;
+      if (cycleIdx !== lastCycleIdx) {
+        lastCycleIdx = cycleIdx;
+        activeFormations = generateRandomFormations(homeDots, width, height, cycleIdx, sessionSeed);
+      }
+
+      // 10.5-second cycle per randomized set of small formations:
+      //   0.0s - 1.4s : Free slow-drifting fine scattered particles
+      //   1.4s - 4.0s : Gather & turn blue into small random geometric clusters
+      //   4.0s - 7.6s : Living shimmer hold while drifting softly
+      //   7.6s - 10.0s: Release back into the drifting particle field
+      //  10.0s - 10.5s: Free drift before next random cycle
+      const sub = reduceMotion ? 5.2 : t % CYCLE_SEC;
 
       let phaseMode = 'scatter';
       let rawProgress = 0;
 
-      if (sub < 2.2) {
+      if (sub < 1.4) {
         phaseMode = 'scatter';
         rawProgress = 0;
-      } else if (sub < 5.4) {
+      } else if (sub < 4.0) {
         phaseMode = 'forming';
-        rawProgress = (sub - 2.2) / 3.2;
-      } else if (sub < 10.2) {
+        rawProgress = (sub - 1.4) / 2.6;
+      } else if (sub < 7.6) {
         phaseMode = 'hold';
         rawProgress = 1;
-      } else if (sub < 13.0) {
+      } else if (sub < 10.0) {
         phaseMode = 'releasing';
-        rawProgress = (sub - 10.2) / 2.8;
+        rawProgress = (sub - 7.6) / 2.4;
       } else {
         phaseMode = 'scatter';
         rawProgress = 0;
+      }
+
+      // Advance expanding liquid drag ripples
+      for (let rIdx = ripples.length - 1; rIdx >= 0; rIdx--) {
+        ripples[rIdx].radius += 5.2;
+        ripples[rIdx].strength *= 0.94;
+        if (ripples[rIdx].strength < 0.04 || ripples[rIdx].radius > 340) {
+          ripples.splice(rIdx, 1);
+        }
       }
 
       const isDesktop = width >= 960;
 
       for (let i = 0; i < homeDots.length; i++) {
         const dot = homeDots[i];
-        const target = formationBraces[i];
+        const target = activeFormations[i];
 
         // Continuous slow organic wandering + gentle wave current when scattered
         const wanderX =
@@ -319,48 +534,87 @@ export default function ParticleRingBackground({
         let anchorY = scatteredY;
 
         if (target && gather > 0.0001) {
-          // Even when locked into `{` or `}`, keep a slow living drift/wave along the brace!
-          const braceFlowX =
-            Math.sin(t * 0.9 + dot.phaseX + target.ty * 0.018) * 3.8;
-          const braceFlowY =
-            Math.cos(t * 0.8 + dot.phaseY + target.tx * 0.015) * 4.4;
+          // Subtle living shimmer on the small geometric clusters without losing their crisp edges
+          const clusterFlowX =
+            Math.sin(t * 0.9 + dot.phaseX + target.ty * 0.024) * 1.8;
+          const clusterFlowY =
+            Math.cos(t * 0.8 + dot.phaseY + target.tx * 0.022) * 2.1;
 
-          const formedX = target.tx + braceFlowX;
-          const formedY = target.ty + braceFlowY;
+          const formedX = target.tx + clusterFlowX;
+          const formedY = target.ty + clusterFlowY;
 
           anchorX = scatteredX + (formedX - scatteredX) * gather;
           anchorY = scatteredY + (formedY - scatteredY) * gather;
         }
 
-        // Interactive cursor yield
+        // Viscous cursor hover & liquid drag distortion
+        let rippleGlow = 0;
         if (pointer.active) {
           const dx = anchorX + dot.ox - pointer.x;
           const dy = anchorY + dot.oy - pointer.y;
           const d2 = dx * dx + dy * dy;
-          const rad = 110;
+          const rad = pointer.dragging ? 175 : 105;
           if (d2 < rad * rad && d2 > 0.5) {
             const d = Math.sqrt(d2);
-            const force = (1 - d / rad) * 4.2;
-            dot.ox += (dx / d) * force;
-            dot.oy += (dy / d) * force;
+            const falloff = 1 - d / rad;
+            if (pointer.dragging) {
+              // Fluid vortex + directional drag wake
+              const radialForce = falloff * 3.8;
+              const swirl = falloff * 2.4;
+              dot.vx += (dx / d) * radialForce - (dy / d) * swirl + pointer.vx * falloff * 0.28;
+              dot.vy += (dy / d) * radialForce + (dx / d) * swirl + pointer.vy * falloff * 0.28;
+              rippleGlow = Math.max(rippleGlow, falloff * 0.85);
+            } else {
+              const force = falloff * 3.6;
+              dot.ox += (dx / d) * force;
+              dot.oy += (dy / d) * force;
+            }
           }
         }
-        dot.ox *= 0.9;
-        dot.oy *= 0.9;
+
+        // Propagating liquid ripple waves spawned along drag path
+        for (let rIdx = 0; rIdx < ripples.length; rIdx++) {
+          const rp = ripples[rIdx];
+          const rdx = anchorX + dot.ox - rp.x;
+          const rdy = anchorY + dot.oy - rp.y;
+          const dist = Math.hypot(rdx, rdy);
+          const band = Math.abs(dist - rp.radius);
+          if (band < 48 && dist > 1) {
+            const wave = Math.cos((band / 48) * (Math.PI * 0.5)) * rp.strength;
+            dot.vx += (rdx / dist) * wave * 1.9;
+            dot.vy += (rdy / dist) * wave * 1.9;
+            rippleGlow = Math.max(rippleGlow, Math.min(1, wave * 0.75));
+          }
+        }
+
+        dot.ox += dot.vx;
+        dot.oy += dot.vy;
+        dot.vx *= 0.86;
+        dot.vy *= 0.86;
+        dot.ox *= 0.91;
+        dot.oy *= 0.91;
 
         const px = anchorX + dot.ox;
         const py = anchorY + dot.oy;
 
-        const radius = dot.baseR + (dot.activeR - dot.baseR) * gather;
+        const colorMix = Math.min(1, gather + rippleGlow * (1 - gather));
+        const radius =
+          (dot.baseR + (dot.activeR - dot.baseR) * colorMix) * (isDark ? 1 : 1.18);
         const accent = accents[dot.colorIdx];
-        const r = Math.round(baseRgb[0] + (accent[0] - baseRgb[0]) * gather);
-        const g = Math.round(baseRgb[1] + (accent[1] - baseRgb[1]) * gather);
-        const b = Math.round(baseRgb[2] + (accent[2] - baseRgb[2]) * gather);
+        const r = Math.round(baseRgb[0] + (accent[0] - baseRgb[0]) * colorMix);
+        const g = Math.round(baseRgb[1] + (accent[1] - baseRgb[1]) * colorMix);
+        const b = Math.round(baseRgb[2] + (accent[2] - baseRgb[2]) * colorMix);
 
-        const targetPeakAlpha = isDesktop ? (isDark ? 0.86 : 0.82) : 0.48;
+        const targetPeakAlpha = isDesktop
+          ? isDark
+            ? 0.86
+            : 0.92
+          : isDark
+            ? 0.48
+            : 0.65;
         const alpha = Math.min(
           1,
-          (baseScatterAlpha + (targetPeakAlpha - baseScatterAlpha) * gather) * intensity
+          (baseScatterAlpha + (targetPeakAlpha - baseScatterAlpha) * colorMix) * intensity
         );
 
         ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
@@ -368,6 +622,9 @@ export default function ParticleRingBackground({
         ctx.arc(px, py, radius, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      pointer.vx *= 0.78;
+      pointer.vy *= 0.78;
     };
 
     const drawRibbon = (timeMs) => {
@@ -425,14 +682,15 @@ export default function ParticleRingBackground({
         }
 
         const depthNorm = (depthZ + 1) * 0.5;
-        const radius = (isAccent ? 1.3 : 0.95) + depthNorm * (isAccent ? 1.0 : 0.75);
+        const radius =
+          ((isAccent ? 1.3 : 0.95) + depthNorm * (isAccent ? 1.0 : 0.75)) * (isDark ? 1 : 1.12);
         const baseAlpha = isDark
           ? isAccent
             ? 0.42 + depthNorm * 0.45
             : 0.11 + depthNorm * 0.3
           : isAccent
-            ? 0.36 + depthNorm * 0.42
-            : 0.1 + depthNorm * 0.24;
+            ? 0.5 + depthNorm * 0.44
+            : 0.2 + depthNorm * 0.34;
 
         const alpha = Math.min(1, baseAlpha * intensity);
         const rgb = isAccent ? accents[accentIdx] : baseRgb;
@@ -442,6 +700,9 @@ export default function ParticleRingBackground({
         ctx.arc(px, py, radius, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      pointer.vx *= 0.78;
+      pointer.vy *= 0.78;
     };
 
     const drawJourneyStream = (timeMs) => {
@@ -501,14 +762,15 @@ export default function ParticleRingBackground({
         const textMask = textDist < 1 ? 0.35 + 0.65 * textDist : 1;
 
         const depthNorm = (depthZ + 1) * 0.5;
-        const radius = (isAccent ? 1.3 : 0.95) + depthNorm * (isAccent ? 1.05 : 0.78);
+        const radius =
+          ((isAccent ? 1.3 : 0.95) + depthNorm * (isAccent ? 1.05 : 0.78)) * (isDark ? 1 : 1.12);
         const baseAlpha = isDark
           ? isAccent
             ? 0.44 + depthNorm * 0.46
             : 0.12 + depthNorm * 0.32
           : isAccent
-            ? 0.38 + depthNorm * 0.44
-            : 0.1 + depthNorm * 0.26;
+            ? 0.52 + depthNorm * 0.44
+            : 0.2 + depthNorm * 0.34;
 
         const alpha = Math.min(1, baseAlpha * textMask * intensity);
         const rgb = isAccent ? accents[accentIdx] : baseRgb;
@@ -518,6 +780,9 @@ export default function ParticleRingBackground({
         ctx.arc(px, py, radius, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      pointer.vx *= 0.78;
+      pointer.vy *= 0.78;
     };
 
     const drawFrame = (now) => {
@@ -574,32 +839,71 @@ export default function ParticleRingBackground({
     io.observe(canvas);
 
     const parent = canvas.parentElement;
-    const onMove = (e) => {
+    const onDown = (e) => {
       if (!parent) return;
       const r = parent.getBoundingClientRect();
       pointer.x = e.clientX - r.left;
       pointer.y = e.clientY - r.top;
+      pointer.vx = 0;
+      pointer.vy = 0;
       pointer.active = true;
+      pointer.dragging = true;
+      ripples.push({ x: pointer.x, y: pointer.y, radius: 10, strength: 1.0 });
+      if (ripples.length > 8) ripples.shift();
+    };
+    const onMove = (e) => {
+      if (!parent) return;
+      const r = parent.getBoundingClientRect();
+      const nx = e.clientX - r.left;
+      const ny = e.clientY - r.top;
+      pointer.vx = pointer.active ? Math.max(-24, Math.min(24, nx - pointer.x)) : 0;
+      pointer.vy = pointer.active ? Math.max(-24, Math.min(24, ny - pointer.y)) : 0;
+      pointer.x = nx;
+      pointer.y = ny;
+      pointer.active = true;
+
+      if (pointer.dragging && Math.hypot(pointer.vx, pointer.vy) > 6) {
+        const last = ripples[ripples.length - 1];
+        if (!last || Math.hypot(nx - last.x, ny - last.y) > 42) {
+          ripples.push({ x: nx, y: ny, radius: 8, strength: 0.9 });
+          if (ripples.length > 8) ripples.shift();
+        }
+      }
+    };
+    const onUp = () => {
+      pointer.dragging = false;
+      pointer.vx = 0;
+      pointer.vy = 0;
     };
     const onLeave = () => {
       pointer.active = false;
+      pointer.dragging = false;
+      pointer.vx = 0;
+      pointer.vy = 0;
     };
 
+    parent?.addEventListener('pointerdown', onDown, { passive: true });
     parent?.addEventListener('pointermove', onMove, { passive: true });
     parent?.addEventListener('pointerleave', onLeave, { passive: true });
+    window.addEventListener('pointerup', onUp, { passive: true });
+    window.addEventListener('pointercancel', onUp, { passive: true });
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
+      parent?.removeEventListener('pointerdown', onDown);
       parent?.removeEventListener('pointermove', onMove);
       parent?.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
     };
   }, [variant, intensity]);
 
   return (
     <canvas
       ref={canvasRef}
+      data-particle-bg={variant === 'codeMorph' ? 'true' : undefined}
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
     />

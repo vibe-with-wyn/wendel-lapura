@@ -27,7 +27,7 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-blue-500">
-              Selected Work &amp; Case Studies
+              Selected Work · Developing Solutions, Not Just Software!
             </span>
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
               Projects built for <span className="ai-gradient-text">real-world use</span>.

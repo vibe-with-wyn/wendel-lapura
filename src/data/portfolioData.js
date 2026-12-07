@@ -5,15 +5,16 @@ export const portfolioData = {
     role: 'Full-Stack Software Developer',
     subtitle: '4th-Year BS Information Technology Student · USTP Balubal Campus',
     location: 'Cagayan de Oro City, Northern Mindanao, Philippines',
-    ojtBadge: 'Open for OJT · 486 Hours',
-    headlinePrefix: 'Building reliable,',
-    headlineHighlight: 'offline-first & full-stack',
-    headlineSuffix: 'software systems.',
+    tagline: 'Developing Solutions, Not Just Software!',
+    headlinePrefix: 'Software engineered to',
+    headlineHighlight: 'ship, scale,',
+    headlineSuffix: 'and stay online.',
     summary:
-      'Fourth-year BS Information Technology student and consistent academic honor awardee at USTP – Balubal Campus (GPA 1.08). Hands-on experience in full-stack web development, RESTful APIs, and offline-first Progressive Web Applications using Java (Spring Boot), C# (ASP.NET Core), React, and PostgreSQL.',
+      '4th-year BSIT honor awardee (1.08 GPA) turning real-world bottlenecks into offline-first web apps and production-ready APIs with Java (Spring Boot), C# (.NET), React, and PostgreSQL.',
     story:
       'From graduating with honors in TVL Agri-Fishery Arts to leading full-stack software teams at USTP – Balubal Campus, I focus on building practical systems that solve real community and business problems. Alongside my academics and City Scholarship (CEDO) leadership at ISDA Balubal Association, I am now ready to contribute through a 486-hour OJT / software engineering internship.',
     avatarPath: '/profile.png',
+    cutoutPath: '/profile-without-bg.png',
     resumePath: '/Wendel_Lapura_Resume.pdf', // Place your PDF resume in public/Wendel_Lapura_Resume.pdf
     stats: [
       { value: '486 hrs', label: 'OJT / Internship Ready' },

@@ -164,7 +164,7 @@ export default function Footer({
           {/* Left CTA Pill */}
           <div className="lg:col-span-4">
             <p className="font-display mb-4 text-lg font-semibold tracking-tight text-[var(--text-primary)]">
-              Ready to build &amp; ship
+              {profile.tagline}
             </p>
             <a
               href="#contact"

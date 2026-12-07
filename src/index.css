@@ -39,6 +39,11 @@ html {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
+.font-editorial-italic {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+}
+
 /* Google AI Studio / Google One signature gradient text */
 .ai-gradient-text {
   background: linear-gradient(89.99deg, #076eff, #3295e8 60%, #87a9ff 100%);
