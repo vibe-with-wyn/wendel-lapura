@@ -1,3 +1,11 @@
+import avatarWebp from '../assets/profile.webp';
+import cutoutWebp from '../assets/profile-without-bg.webp';
+import swineDssPreview from '../assets/projects/swinefattening-dss.webp';
+import intelliswinePreview from '../assets/projects/intelliswine.webp';
+import enterpriseApiPreview from '../assets/projects/enterprise-api.webp';
+import scholarPortalPreview from '../assets/projects/scholar-portal.webp';
+import inventoryPosPreview from '../assets/projects/inventory-pos.webp';
+
 export const portfolioData = {
   profile: {
     name: 'Wendel T. Lapura',
@@ -13,8 +21,8 @@ export const portfolioData = {
       '4th-year BSIT honor awardee (1.08 GPA) turning real-world bottlenecks into offline-first web apps and production-ready APIs with Java (Spring Boot), C# (.NET), React, and PostgreSQL.',
     story:
       'From graduating with honors in TVL Agri-Fishery Arts to leading full-stack software teams at USTP – Balubal Campus, I focus on building practical systems that solve real community and business problems. Alongside my academics and City Scholarship (CEDO) leadership at ISDA Balubal Association, I am now ready to contribute through a 486-hour OJT / software engineering internship.',
-    avatarPath: '/profile.png',
-    cutoutPath: '/profile-without-bg.png',
+    avatarPath: avatarWebp,
+    cutoutPath: cutoutWebp,
     resumePath: '/Wendel_Lapura_Resume.pdf', // Place your PDF resume in public/Wendel_Lapura_Resume.pdf
     stats: [
       { value: '486 hrs', label: 'OJT / Internship Ready' },
@@ -55,6 +63,7 @@ export const portfolioData = {
       whatIdDoDifferently:
         'In v2, I would design idempotency keys and conflict-resolution timestamps into the offline payload schema from day one rather than retrofitting them after the online CRUD endpoints were already built.',
       stack: ['Java', 'Spring Boot', 'React.js', 'PostgreSQL', 'PWA', 'Flyway'],
+      previewImage: swineDssPreview,
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: '',
       videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
@@ -80,6 +89,7 @@ export const portfolioData = {
       whatIdDoDifferently:
         'I would decouple the anomaly-scoring logic into a dedicated background evaluation service with synthetic edge-case test datasets upfront, making threshold tuning much faster before live judging.',
       stack: ['React.js', 'RESTful APIs', 'AI Integration', 'JavaScript'],
+      previewImage: intelliswinePreview,
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: '',
       videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
@@ -106,6 +116,7 @@ export const portfolioData = {
       whatIdDoDifferently:
         'Share one architectural improvement (e.g., integration test containers, rate limiting, or cleaner DTO boundaries) you would apply in v2.',
       stack: ['C#', 'ASP.NET Core', 'SQL Server', 'Redis', 'JWT', 'Brevo Email API'],
+      previewImage: enterpriseApiPreview,
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: '',
       videoUrl: '',
@@ -132,6 +143,34 @@ export const portfolioData = {
       whatIdDoDifferently:
         'Share what you would refactor or re-architect today if you rebuilt this project from scratch.',
       stack: ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3'],
+      previewImage: scholarPortalPreview,
+      githubUrl: 'https://github.com/vibe-with-wyn',
+      liveUrl: '',
+      videoUrl: '',
+      demoNote: 'Placeholder — Replace with your repo',
+    },
+    {
+      id: 'placeholder-inventory-pos',
+      title: 'Smart Inventory & POS Suite',
+      category: 'Full-Stack',
+      featured: false,
+      isPlaceholder: true,
+      period: 'Sample Slot',
+      context: 'Placeholder Project — Swap with a real business/freelance repo',
+      role: 'Full-Stack Developer',
+      badge: 'Placeholder',
+      shortDesc:
+        'Sample slot for a retail inventory & point-of-sale system tracking real-time SKU stock levels, reorder alerts, and offline checkout queues.',
+      problem:
+        'Replace this placeholder with the real stock-tracking bottleneck, reconciliation mismatch, or checkout delay your system solved.',
+      approach:
+        'Explain why you designed the transactional React + PostgreSQL/REST schema with optimistic UI updates and low-stock triggers.',
+      whatBroke:
+        'Describe a concurrency race condition, stock deduction bug, or receipt formatting edge case you hit and resolved.',
+      whatIdDoDifferently:
+        'Share one v2 architectural upgrade such as barcode scanner shortcuts, multi-branch stock transfers, or audit trail snapshots.',
+      stack: ['React.js', 'Java', 'Spring Boot', 'PostgreSQL', 'REST API'],
+      previewImage: inventoryPosPreview,
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: '',
       videoUrl: '',

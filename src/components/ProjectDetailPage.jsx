@@ -162,31 +162,31 @@ export default function ProjectDetailPage({
         ref={previewRef}
         className="mt-10 overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
       >
-        {/* Browser Chrome Header */}
-        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+        {/* Clean Preview Header Bar (no macOS/iOS traffic-light dots) */}
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
+            <span className="font-mono-code truncate text-[11px] text-[var(--text-secondary)]">
+              {previewMode === 'video'
+                ? `${project.id} · Video Demo Player (Placeholder)`
+                : previewMode === 'live'
+                  ? `https://${project.id}.wendellapura.dev · Live Preview (Placeholder)`
+                  : `${project.id} · ${project.demoNote}`}
+            </span>
           </div>
-          <span className="font-mono-code truncate text-[11px] text-[var(--text-secondary)]">
-            {previewMode === 'video'
-              ? `${project.id} · Video Demo Player (Placeholder)`
-              : previewMode === 'live'
-                ? `https://${project.id}.wendellapura.dev · Live Preview (Placeholder)`
-                : `${project.id} · ${project.demoNote}`}
-          </span>
           {previewMode ? (
             <button
               type="button"
               onClick={() => setPreviewMode(null)}
               aria-label="Close preview"
-              className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           ) : (
-            <span className="w-6" />
+            <span className="font-mono-code shrink-0 text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+              System Preview
+            </span>
           )}
         </div>
 
@@ -237,8 +237,9 @@ export default function ProjectDetailPage({
         ) : project.previewImage ? (
           <img
             src={project.previewImage}
-            alt={`${project.title} screenshot`}
-            className="w-full object-cover"
+            alt={`${project.title} preview`}
+            decoding="async"
+            className="aspect-[16/9] w-full object-cover"
           />
         ) : (
           <div className="relative overflow-hidden px-6 py-12 sm:px-12 sm:py-16">

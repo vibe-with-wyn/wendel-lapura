@@ -1,15 +1,16 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { portfolioData } from './data/portfolioData';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import ProjectsSection from './components/ProjectsSection';
 import ExperienceAndAbout from './components/ExperienceAndAbout';
 import AwardsAndContact from './components/AwardsAndContact';
-import ChatWidget from './components/ChatWidget';
 import WelcomeModal from './components/WelcomeModal';
-import JourneyPage from './components/JourneyPage';
-import ProjectDetailPage from './components/ProjectDetailPage';
 import Footer from './components/Footer';
+
+const ChatWidget = lazy(() => import('./components/ChatWidget'));
+const JourneyPage = lazy(() => import('./components/JourneyPage'));
+const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage'));
 
 function parseRoute() {
   const path = window.location.pathname;
@@ -72,7 +73,11 @@ export default function App() {
 
   if (route.view === 'journey') {
     return (
-      <>
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]" />
+        }
+      >
         <JourneyPage
           data={portfolioData}
           dark={dark}
@@ -81,7 +86,7 @@ export default function App() {
           initialYear={journeyTargetYear}
         />
         <ChatWidget data={portfolioData} />
-      </>
+      </Suspense>
     );
   }
 
@@ -104,13 +109,17 @@ export default function App() {
         />
 
         <main>
-          <ProjectDetailPage
-            project={activeProject}
-            nextProject={nextProject}
-            onBackToProjects={() => navigateToHomeSection('#projects')}
-            onSelectProject={navigateToProject}
-            onContactClick={() => navigateToHomeSection('#contact')}
-          />
+          <Suspense
+            fallback={<div className="min-h-[70vh] bg-[var(--bg-primary)]" />}
+          >
+            <ProjectDetailPage
+              project={activeProject}
+              nextProject={nextProject}
+              onBackToProjects={() => navigateToHomeSection('#projects')}
+              onSelectProject={navigateToProject}
+              onContactClick={() => navigateToHomeSection('#contact')}
+            />
+          </Suspense>
         </main>
 
         <Footer
@@ -121,7 +130,9 @@ export default function App() {
           onSectionClick={navigateToHomeSection}
         />
 
-        <ChatWidget data={portfolioData} />
+        <Suspense fallback={null}>
+          <ChatWidget data={portfolioData} />
+        </Suspense>
       </div>
     );
   }
@@ -163,7 +174,9 @@ export default function App() {
         onOpenProject={navigateToProject}
       />
 
-      <ChatWidget data={portfolioData} />
+      <Suspense fallback={null}>
+        <ChatWidget data={portfolioData} />
+      </Suspense>
       <WelcomeModal
         contact={portfolioData.contact}
         resumePath={portfolioData.profile.resumePath}

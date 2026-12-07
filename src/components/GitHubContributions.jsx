@@ -44,20 +44,58 @@ function buildWeeksForYear(contributions, year) {
   return weeks;
 }
 
+const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+
+function readCachedContributions(handle) {
+  try {
+    const raw = window.localStorage.getItem(`gh_contrib_v1_${handle}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed?.data) return null;
+    return {
+      data: parsed.data,
+      isFresh: Date.now() - (parsed.ts || 0) < CACHE_TTL_MS,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedContributions(handle, data) {
+  try {
+    window.localStorage.setItem(
+      `gh_contrib_v1_${handle}`,
+      JSON.stringify({ ts: Date.now(), data })
+    );
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
 export default function GitHubContributions({ githubHandle, githubUrl }) {
+  const cached = useMemo(() => readCachedContributions(githubHandle), [githubHandle]);
   const [selectedYear, setSelectedYear] = useState(2026);
-  const [apiData, setApiData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [apiData, setApiData] = useState(() => cached?.data || null);
+  const [loading, setLoading] = useState(() => !cached?.data);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
+    const localHit = readCachedContributions(githubHandle);
+    if (localHit?.data) {
+      setApiData(localHit.data);
+      setLoading(false);
+      if (localHit.isFresh) return undefined;
+    } else {
+      setLoading(true);
+    }
+
     fetch(`https://github-contributions-api.jogruber.de/v4/${githubHandle}`)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
       .then((json) => {
         if (!cancelled) {
           setApiData(json);
           setLoading(false);
+          writeCachedContributions(githubHandle, json);
         }
       })
       .catch(() => {

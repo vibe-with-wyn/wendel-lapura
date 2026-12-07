@@ -103,6 +103,8 @@ export default function Hero({ profile }) {
                 src={profile.cutoutPath || profile.avatarPath}
                 alt={profile.name}
                 data-liquid-portrait="true"
+                fetchPriority="high"
+                decoding="async"
                 draggable={false}
                 onError={() => setImgError(true)}
                 className="relative z-10 block h-80 w-auto max-w-none object-contain object-bottom drop-shadow-[0_20px_42px_rgba(0,0,0,0.38)] sm:h-[26rem] lg:h-[30rem] xl:h-[33rem]"

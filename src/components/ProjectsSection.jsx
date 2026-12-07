@@ -1,12 +1,24 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Code2, Search, Layers } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronUp, Code2, Search, Layers } from 'lucide-react';
 import GitHubContributions from './GitHubContributions';
 
 const categories = ['All', 'Full-Stack', 'AI & PWA', 'Backend / API'];
+const INITIAL_VISIBLE_COUNT = 4;
 
 export default function ProjectsSection({ projects, githubUrl, githubHandle, onOpenProject }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [query, setQuery] = useState('');
+  const [showAll, setShowAll] = useState(false);
+
+  const categoryCounts = useMemo(() => {
+    const counts = { All: projects.length };
+    for (const cat of categories) {
+      if (cat !== 'All') {
+        counts[cat] = projects.filter((p) => p.category === cat).length;
+      }
+    }
+    return counts;
+  }, [projects]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -20,6 +32,10 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
       return matchesCat && matchesQuery;
     });
   }, [projects, activeCategory, query]);
+
+  const hasMore = filtered.length > INITIAL_VISIBLE_COUNT;
+  const visibleProjects =
+    hasMore && !showAll ? filtered.slice(0, INITIAL_VISIBLE_COUNT) : filtered;
 
   return (
     <section id="projects" className="border-b border-[var(--border-subtle)] py-16 sm:py-24">
@@ -56,18 +72,29 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => {
               const active = activeCategory === cat;
+              const count = categoryCounts[cat] ?? 0;
               return (
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-150 ease-snappy ${
+                  onClick={() => {
+                    setActiveCategory(cat);
+                    setShowAll(false);
+                  }}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                     active
-                      ? 'bg-blue-600 text-white'
-                      : 'border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-blue-500/40 hover:text-[var(--text-primary)]'
+                      ? 'border-blue-600 bg-blue-600 text-white'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-blue-500/40 hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  {cat}
+                  <span>{cat}</span>
+                  <span
+                    className={`font-mono-code text-[10px] font-medium tabular-nums ${
+                      active ? 'text-blue-100' : 'text-[var(--text-secondary)]/75'
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
@@ -78,7 +105,10 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setShowAll(false);
+              }}
               placeholder="Search name or stack (e.g. Spring Boot)"
               className="w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] py-2 pr-4 pl-10 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-blue-500 focus:outline-none"
             />
@@ -94,8 +124,9 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
             </p>
           </div>
         ) : (
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {filtered.map((project) => (
+          <>
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
+              {visibleProjects.map((project) => (
               <a
                 key={project.id}
                 href={`/projects/${project.id}`}
@@ -105,7 +136,7 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
                   e.preventDefault();
                   onOpenProject?.(project.id);
                 }}
-                className="group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 no-underline transition-all duration-200 ease-snappy hover:-translate-y-[1.5px] hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/12 dark:hover:border-blue-400/80 dark:hover:shadow-blue-500/15"
+                className="group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] no-underline transition-all duration-200 ease-snappy hover:-translate-y-[1.5px] hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/12 dark:hover:border-blue-400/80 dark:hover:shadow-blue-500/15"
               >
                 {/* Subtle ambient top-right blue glow on hover */}
                 <div
@@ -114,34 +145,53 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
                 />
 
                 <div className="relative">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono-code text-[11px] font-medium text-blue-500">
-                      {project.category} · {project.period}
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-200 ${
-                        project.isPlaceholder
-                          ? 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] group-hover:border-blue-500/40 group-hover:text-blue-500'
-                          : 'bg-blue-500/10 text-blue-500 group-hover:bg-blue-500/20'
-                      }`}
-                    >
-                      {project.badge}
-                    </span>
+                  {/* System / App Visual Mockup Banner (danielzanbaltazar.com inspired) */}
+                  {project.previewImage && (
+                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#0b101b]">
+                      <img
+                        src={project.previewImage}
+                        alt={`${project.title} system preview`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/35 to-transparent"
+                      />
+                    </div>
+                  )}
+
+                  <div className="px-6 pt-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono-code text-[11px] font-medium text-blue-500">
+                        {project.category} · {project.period}
+                      </span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-200 ${
+                          project.isPlaceholder
+                            ? 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] group-hover:border-blue-500/40 group-hover:text-blue-500'
+                            : 'bg-blue-500/10 text-blue-500 group-hover:bg-blue-500/20'
+                        }`}
+                      >
+                        {project.badge}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display mt-3 text-xl font-bold text-[var(--text-primary)] transition-colors duration-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                      {project.title}
+                    </h3>
+                    <p className="mt-1 text-xs font-medium text-[var(--text-secondary)]">
+                      {project.role}
+                    </p>
+
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {project.shortDesc}
+                    </p>
                   </div>
-
-                  <h3 className="font-display mt-3 text-xl font-bold text-[var(--text-primary)] transition-colors duration-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-medium text-[var(--text-secondary)]">
-                    {project.role}
-                  </p>
-
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {project.shortDesc}
-                  </p>
                 </div>
 
-                <div className="relative mt-5">
+                <div className="relative mt-5 px-6 pb-6">
                   <div className="flex flex-wrap gap-1.5">
                     {project.stack.map((tech) => (
                       <span
@@ -166,6 +216,31 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
               </a>
             ))}
           </div>
+
+            {hasMore && (
+              <div className="mt-7 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAll((prev) => !prev)}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors duration-150 hover:border-blue-500/50 hover:bg-[var(--bg-surface)]"
+                >
+                  {showAll ? (
+                    <>
+                      <span>Show fewer projects</span>
+                      <ChevronUp className="h-4 w-4 text-blue-500" />
+                    </>
+                  ) : (
+                    <>
+                      <span>
+                        Show more projects ({filtered.length - INITIAL_VISIBLE_COUNT} more)
+                      </span>
+                      <ChevronDown className="h-4 w-4 text-blue-500" />
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+          </>
         )}
 
         {/* Project CTA Banner */}

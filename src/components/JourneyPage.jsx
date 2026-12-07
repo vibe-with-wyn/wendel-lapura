@@ -87,9 +87,17 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
   const startingRef = useRef(false);
   const currentYearRef = useRef(timeline[0]?.year || '2023');
 
-  // Always start at top and lock scroll until "Start now" is pressed
+  // Always start at top and lazily load Journey-specific display/body fonts
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!document.getElementById('journey-fonts-css')) {
+      const link = document.createElement('link');
+      link.id = 'journey-fonts-css';
+      link.rel = 'stylesheet';
+      link.href =
+        'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap';
+      document.head.appendChild(link);
+    }
   }, []);
 
   useEffect(() => {
