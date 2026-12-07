@@ -186,6 +186,10 @@ export const portfolioData = {
       type: 'Leadership',
       summary:
         'Leads event planning, logistics, and coordination for Cagayan de Oro City scholars in Barangay Balubal—turning plans into organized community initiatives.',
+      outcome: 'Community & Scholar Initiative Delivery',
+      highlights:
+        'Coordinated scholar assemblies, logistics schedules, and cross-committee execution for Cagayan de Oro City scholars in Barangay Balubal.',
+      skills: ['Event Logistics', 'Team Coordination', 'Community Leadership'],
     },
     {
       role: 'Team Leader & Lead Full-Stack Developer',
@@ -194,6 +198,22 @@ export const portfolioData = {
       type: 'Startup Incubation',
       summary:
         'Led product engineering and startup validation for the SwineFattening Decision Support System, earning the highest possible final grade (1.00).',
+      outcome: '1.00 Final Grade · Startup Validated',
+      highlights:
+        'Directed sprint execution, farmer problem discovery, and end-to-end delivery of the offline-first decision support system.',
+      skills: ['Product Leadership', 'Full-Stack Architecture', 'Startup Validation'],
+    },
+    {
+      role: 'Team Leader & Lead Full-Stack Developer',
+      organization: 'GDG On Campus – USTP · "INNOVATE: A Solution Challenge"',
+      period: 'April 2026 · 2nd Runner-Up',
+      type: 'Hackathon / GDG',
+      summary:
+        'Led team development and architecture for IntelliSwine—an AI-assisted growth monitoring and early-alert app engineered under competition deadlines.',
+      outcome: '2nd Runner-Up · GDG USTP Challenge',
+      highlights:
+        'Built AI-assisted growth-curve comparison and early delay alert flows in React + REST APIs while keeping demo scope focused and resilient.',
+      skills: ['React.js', 'RESTful APIs', 'AI Integration', 'Team Lead'],
     },
     {
       role: 'Team Leader & Lead Full-Stack Developer',
@@ -202,6 +222,10 @@ export const portfolioData = {
       type: 'Capstone',
       summary:
         'Architected an offline-first PWA using Java (Spring Boot), React, and PostgreSQL, coordinating sprint tasks, database design, and deployment.',
+      outcome: 'Offline-First Production Architecture',
+      highlights:
+        'Engineered ordered client-side offline sync queues, Flyway database migrations, and Spring Boot REST endpoints.',
+      skills: ['Java', 'Spring Boot', 'PostgreSQL', 'PWA'],
     },
   ],
 

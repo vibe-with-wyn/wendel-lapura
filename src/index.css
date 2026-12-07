@@ -145,6 +145,29 @@ html {
   animation: ag-bob-icon 5.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.2s infinite;
 }
 
+/* 3D Experience Flip Cards */
+.flip-perspective {
+  perspective: 1200px;
+}
+
+.flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.58s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
