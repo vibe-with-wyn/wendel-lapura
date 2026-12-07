@@ -1,0 +1,173 @@
+import { useEffect, useState } from 'react';
+import { portfolioData } from './data/portfolioData';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import ProjectsSection from './components/ProjectsSection';
+import ExperienceAndAbout from './components/ExperienceAndAbout';
+import AwardsAndContact from './components/AwardsAndContact';
+import ChatWidget from './components/ChatWidget';
+import WelcomeModal from './components/WelcomeModal';
+import JourneyPage from './components/JourneyPage';
+import ProjectDetailPage from './components/ProjectDetailPage';
+import Footer from './components/Footer';
+
+function parseRoute() {
+  const path = window.location.pathname;
+  if (path.startsWith('/journey')) {
+    return { view: 'journey', projectId: null };
+  }
+  const projMatch = path.match(/^\/projects\/([^/]+)/);
+  if (projMatch) {
+    return { view: 'project', projectId: decodeURIComponent(projMatch[1]) };
+  }
+  return { view: 'home', projectId: null };
+}
+
+export default function App() {
+  const [dark, setDark] = useState(true);
+  const [route, setRoute] = useState(() => parseRoute());
+  const [journeyTargetYear, setJourneyTargetYear] = useState(null);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (dark) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [dark]);
+
+  useEffect(() => {
+    const onPopState = () => setRoute(parseRoute());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigateToHomeSection = (hash = '#top') => {
+    const cleanHash = hash.startsWith('#') ? hash : `#${hash}`;
+    const url = cleanHash === '#top' ? '/' : `/${cleanHash}`;
+    window.history.pushState({}, '', url);
+    setRoute({ view: 'home', projectId: null });
+    setTimeout(() => {
+      if (cleanHash === '#top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const target = document.querySelector(cleanHash);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }, 30);
+  };
+
+  const navigateToJourney = (year = null) => {
+    const targetYear = typeof year === 'string' ? year : null;
+    window.history.pushState({}, '', targetYear ? `/journey#y${targetYear}` : '/journey');
+    setJourneyTargetYear(targetYear);
+    setRoute({ view: 'journey', projectId: null });
+  };
+
+  const navigateToProject = (projectId) => {
+    window.history.pushState({}, '', `/projects/${projectId}`);
+    setRoute({ view: 'project', projectId });
+  };
+
+  if (route.view === 'journey') {
+    return (
+      <>
+        <JourneyPage
+          data={portfolioData}
+          dark={dark}
+          onToggleTheme={() => setDark((d) => !d)}
+          onBack={() => navigateToHomeSection('#about')}
+          initialYear={journeyTargetYear}
+        />
+        <ChatWidget data={portfolioData} />
+      </>
+    );
+  }
+
+  if (route.view === 'project') {
+    const projects = portfolioData.projects;
+    const currentIdx = projects.findIndex((p) => p.id === route.projectId);
+    const activeProject = currentIdx !== -1 ? projects[currentIdx] : projects[0];
+    const nextProject =
+      projects.length > 1
+        ? projects[(Math.max(0, currentIdx) + 1) % projects.length]
+        : null;
+
+    return (
+      <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-200 ease-google">
+        <Header
+          dark={dark}
+          onToggleTheme={() => setDark((d) => !d)}
+          resumePath={portfolioData.profile.resumePath}
+          onSectionClick={navigateToHomeSection}
+        />
+
+        <main>
+          <ProjectDetailPage
+            project={activeProject}
+            nextProject={nextProject}
+            onBackToProjects={() => navigateToHomeSection('#projects')}
+            onSelectProject={navigateToProject}
+            onContactClick={() => navigateToHomeSection('#contact')}
+          />
+        </main>
+
+        <Footer
+          profile={portfolioData.profile}
+          contact={portfolioData.contact}
+          onOpenJourney={navigateToJourney}
+          onOpenProject={navigateToProject}
+          onSectionClick={navigateToHomeSection}
+        />
+
+        <ChatWidget data={portfolioData} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-200 ease-google">
+      <Header
+        dark={dark}
+        onToggleTheme={() => setDark((d) => !d)}
+        resumePath={portfolioData.profile.resumePath}
+      />
+
+      <main>
+        <Hero profile={portfolioData.profile} />
+        <ProjectsSection
+          projects={portfolioData.projects}
+          githubUrl={portfolioData.contact.github}
+          githubHandle={portfolioData.contact.githubHandle}
+          onOpenProject={navigateToProject}
+        />
+        <ExperienceAndAbout
+          experience={portfolioData.experience}
+          timeline={portfolioData.timeline}
+          techStack={portfolioData.techStack}
+          onOpenJourney={navigateToJourney}
+        />
+        <AwardsAndContact
+          education={portfolioData.education}
+          credentials={portfolioData.credentials}
+          contact={portfolioData.contact}
+          resumePath={portfolioData.profile.resumePath}
+        />
+      </main>
+
+      <Footer
+        profile={portfolioData.profile}
+        contact={portfolioData.contact}
+        onOpenJourney={navigateToJourney}
+        onOpenProject={navigateToProject}
+      />
+
+      <ChatWidget data={portfolioData} />
+      <WelcomeModal
+        contact={portfolioData.contact}
+        resumePath={portfolioData.profile.resumePath}
+      />
+    </div>
+  );
+}

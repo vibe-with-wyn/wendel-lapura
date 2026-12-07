@@ -1,0 +1,1066 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Moon,
+  Sun,
+  X,
+  Maximize2,
+  Code2,
+  Award,
+  Layers,
+  Users,
+} from 'lucide-react';
+import '../journey.css';
+import ParticleRingBackground from './ParticleRingBackground';
+
+const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+const EASE_IN_OUT = 'cubic-bezier(0.77, 0, 0.175, 1)';
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function SplitWords({ text, offset = 0 }) {
+  const words = text.trim().split(/\s+/);
+  return (
+    <>
+      {words.map((word, i) => (
+        <span key={`${word}-${i}`}>
+          <span className="j-w">
+            <span className="j-wi" style={{ '--w': offset + i }}>
+              {word}
+            </span>
+          </span>
+          {i < words.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </>
+  );
+}
+
+const milestoneReel = [
+  {
+    tag: 'Capstone & Startup Lab · 1.00',
+    title: 'SwineFattening Decision Support System',
+    role: 'Team Leader & Lead Full-Stack Developer · Spring Boot, React, PostgreSQL, Offline PWA',
+    Icon: Layers,
+  },
+  {
+    tag: 'GDG Solution Challenge · 2nd Runner-Up',
+    title: 'IntelliSwine AI Growth Monitoring',
+    role: 'Team Leader & Lead Developer · Early growth-delay alerts for local swine farmers',
+    Icon: Award,
+  },
+  {
+    tag: 'CEDO City Scholarship · CDO',
+    title: 'ISDA Balubal Association — Events Head',
+    role: 'Organizing scholar programs & community events — "Turning plans into moments that matter"',
+    Icon: Users,
+  },
+  {
+    tag: 'Academic Excellence · USTP Balubal',
+    title: '1.08 Semester GPA & Cisco NetAcad',
+    role: 'Consistent First & Second Honor Awardee + 6 Network Technician Career Path modules',
+    Icon: Code2,
+  },
+];
+
+export default function JourneyPage({ data, dark, onToggleTheme, onBack, initialYear }) {
+  const { profile, contact, timeline, principles } = data;
+  const pageRef = useRef(null);
+  const navRef = useRef(null);
+  const indicatorRef = useRef(null);
+  const sentinelRef = useRef(null);
+  const startBtnRef = useRef(null);
+  const storyRef = useRef(null);
+  const wipeRef = useRef(null);
+  const wipeYearRef = useRef(null);
+  const railYearRef = useRef(null);
+  const railLabelRef = useRef(null);
+  const railIndexRef = useRef(null);
+  const railMarkerRef = useRef(null);
+  const reelRef = useRef(null);
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [lightbox, setLightbox] = useState(null);
+  const [reelEdges, setReelEdges] = useState({ atStart: true, atEnd: false });
+  const startingRef = useRef(false);
+  const currentYearRef = useRef(timeline[0]?.year || '2023');
+
+  // Initial scroll or jump to chapter
+  useEffect(() => {
+    if (initialYear) {
+      const el = document.getElementById(`y${initialYear}`);
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 80);
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [initialYear]);
+
+  // Build odometer digit slots once
+  useEffect(() => {
+    const ry = railYearRef.current;
+    if (!ry) return;
+    const initial = currentYearRef.current;
+    ry.textContent = '';
+    initial.split('').forEach((d) => {
+      const slot = document.createElement('span');
+      slot.className = 'j-digit';
+      const inner = document.createElement('span');
+      inner.className = 'j-d';
+      inner.textContent = d;
+      slot.appendChild(inner);
+      ry.appendChild(slot);
+    });
+  }, []);
+
+  // Scroll-reveal observer, count-up numbers, nav indicator, and chapter odometer rail
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Sentinel for top navbar hairline
+    let sentinelObs;
+    if (sentinelRef.current) {
+      sentinelObs = new IntersectionObserver(([entry]) => {
+        setScrolled(!entry.isIntersecting);
+      });
+      sentinelObs.observe(sentinelRef.current);
+    }
+
+    // Reveal observer
+    const revealEls = [...root.querySelectorAll('[data-j-reveal]')];
+    let revealObs;
+    if (reduceMotion) {
+      revealEls.forEach((el) => el.classList.add('is-in'));
+    } else {
+      revealObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            revealObs.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+      );
+      revealEls.forEach((el) => revealObs.observe(el));
+    }
+
+    // Count-up numbers
+    const counters = [...root.querySelectorAll('[data-j-count]')];
+    const runCounter = (el) => {
+      const target = parseFloat(el.dataset.jCount);
+      const decimals = el.dataset.jDecimals ? parseInt(el.dataset.jDecimals, 10) : 0;
+      const format = (n) =>
+        decimals > 0 ? n.toFixed(decimals) : Math.round(n).toLocaleString('en-US');
+
+      if (reduceMotion) {
+        el.textContent = format(target);
+        return;
+      }
+      const duration = 1100;
+      const start = performance.now();
+      const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        el.textContent = format(target * easeOutExpo(t));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    let countObs;
+    if (counters.length) {
+      if (!reduceMotion) counters.forEach((el) => (el.textContent = '0'));
+      countObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            runCounter(entry.target);
+            countObs.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.55 }
+      );
+      counters.forEach((el) => countObs.observe(el));
+    }
+
+    // Odometer roll helper
+    const rollYear = (year) => {
+      const ry = railYearRef.current;
+      if (!ry) return;
+      const slots = ry.querySelectorAll('.j-digit');
+      year.split('').forEach((ch, i) => {
+        const slot = slots[i];
+        if (!slot) return;
+        const current = slot.querySelector('.j-d:last-child');
+        if (!current || current.textContent === ch) return;
+        if (reduceMotion || typeof current.animate !== 'function') {
+          current.textContent = ch;
+          return;
+        }
+        const dir = ch > current.textContent ? 1 : -1;
+        const next = document.createElement('span');
+        next.className = 'j-d';
+        next.textContent = ch;
+        slot.appendChild(next);
+        const delay = i * 40;
+        current
+          .animate(
+            [{ transform: 'translateY(0)' }, { transform: `translateY(${-100 * dir}%)` }],
+            { duration: 520, delay, easing: EASE_IN_OUT, fill: 'forwards' }
+          )
+          .finished.then(() => current.remove())
+          .catch(() => {});
+        next.animate(
+          [{ transform: `translateY(${100 * dir}%)` }, { transform: 'translateY(0)' }],
+          { duration: 520, delay, easing: EASE_IN_OUT, fill: 'forwards' }
+        );
+      });
+    };
+
+    const placeMarker = (idx) => {
+      const rIdx = railIndexRef.current;
+      const marker = railMarkerRef.current;
+      if (!rIdx || !marker) return;
+      const links = rIdx.querySelectorAll('a');
+      const target = links[idx] || links[0];
+      if (!target) return;
+      marker.style.height = `${target.offsetHeight}px`;
+      marker.style.translate = `0 ${target.offsetTop}px`;
+    };
+
+    const swapRail = (year, label, idx) => {
+      setActiveIndex(idx);
+      placeMarker(idx);
+      if (year === currentYearRef.current) return;
+      currentYearRef.current = year;
+      rollYear(year);
+
+      const rl = railLabelRef.current;
+      if (!rl) return;
+      if (reduceMotion || typeof rl.animate !== 'function') {
+        rl.textContent = label;
+        return;
+      }
+      rl.animate(
+        [
+          { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
+          { opacity: 0, transform: 'translateY(-6px)', filter: 'blur(4px)' },
+        ],
+        { duration: 160, easing: EASE_OUT, fill: 'forwards' }
+      )
+        .finished.then(() => {
+          rl.textContent = label;
+          rl.animate(
+            [
+              { opacity: 0, transform: 'translateY(8px)', filter: 'blur(4px)' },
+              { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
+            ],
+            { duration: 320, easing: EASE_OUT, fill: 'forwards' }
+          );
+        })
+        .catch(() => {});
+    };
+
+    // Chapter observer
+    const chapterEls = [...root.querySelectorAll('.j-chapter')];
+    const visibleChapters = new Set();
+    let chapterObs;
+    if (chapterEls.length) {
+      placeMarker(0);
+      chapterObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!chapterEls.includes(entry.target)) return;
+            if (entry.isIntersecting) visibleChapters.add(entry.target);
+            else visibleChapters.delete(entry.target);
+          });
+          let current = chapterEls.filter((c) => visibleChapters.has(c)).pop();
+          if (!current) {
+            const first = chapterEls[0].getBoundingClientRect();
+            current =
+              first.top > window.innerHeight * 0.45
+                ? chapterEls[0]
+                : chapterEls[chapterEls.length - 1];
+          }
+          swapRail(current.dataset.year, current.dataset.label, chapterEls.indexOf(current));
+        },
+        { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+      );
+      chapterEls.forEach((c) => chapterObs.observe(c));
+    }
+
+    // Sliding Nav Indicator (measured against indicator's offsetParent so centered max-w-6xl aligns 1:1)
+    const navEl = navRef.current;
+    const indEl = indicatorRef.current;
+    const navLinks = navEl ? [...navEl.querySelectorAll('a[data-j-nav]')] : [];
+    const navTargets = navLinks
+      .map((l) => root.querySelector(l.getAttribute('href')))
+      .filter(Boolean);
+    let currentActiveId = null;
+
+    const placeNavIndicator = () => {
+      if (!navEl || !indEl) return;
+      const activeLink = navLinks.find((l) => l.getAttribute('aria-current') === 'true');
+      if (!activeLink || window.innerWidth < 768) {
+        navEl.classList.remove('has-indicator');
+        return;
+      }
+      const host = indEl.offsetParent || navEl;
+      const r = activeLink.getBoundingClientRect();
+      const h = host.getBoundingClientRect();
+      indEl.style.scale = `${(r.width / 100).toFixed(3)} 1`;
+      indEl.style.translate = `${Math.round(r.left - h.left)}px 0`;
+      navEl.classList.add('has-indicator');
+    };
+
+    const setActiveNavSection = (activeId) => {
+      currentActiveId = activeId;
+      navLinks.forEach((l) => {
+        if (activeId && l.getAttribute('href') === `#${activeId}`) {
+          l.setAttribute('aria-current', 'true');
+        } else {
+          l.removeAttribute('aria-current');
+        }
+      });
+      placeNavIndicator();
+    };
+
+    const syncNavFromScroll = () => {
+      if (!navTargets.length) return;
+      const triggerY = window.innerHeight * 0.36;
+      // If user scrolled all the way to the bottom of the page, mark the last section active
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      let nextId = null;
+
+      if (nearBottom) {
+        nextId = navTargets[navTargets.length - 1].id;
+      } else {
+        for (const sec of navTargets) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= triggerY && rect.bottom > triggerY) {
+            nextId = sec.id;
+            break;
+          }
+        }
+      }
+
+      if (nextId !== currentActiveId) {
+        setActiveNavSection(nextId);
+      }
+    };
+
+    let navResizeObs;
+    if (navTargets.length) {
+      syncNavFromScroll();
+      window.addEventListener('scroll', syncNavFromScroll, { passive: true });
+      window.addEventListener('resize', placeNavIndicator, { passive: true });
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(placeNavIndicator);
+      }
+      const host = indEl?.offsetParent || navEl;
+      if ('ResizeObserver' in window && host) {
+        navResizeObs = new ResizeObserver(placeNavIndicator);
+        navResizeObs.observe(host);
+      }
+    }
+
+    return () => {
+      sentinelObs?.disconnect();
+      revealObs?.disconnect();
+      countObs?.disconnect();
+      chapterObs?.disconnect();
+      navResizeObs?.disconnect();
+      window.removeEventListener('scroll', syncNavFromScroll);
+      window.removeEventListener('resize', placeNavIndicator);
+    };
+  }, [timeline]);
+
+  // Magnetic button hover pull
+  const handleMagnetMove = (e) => {
+    const btn = e.currentTarget;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const r = btn.getBoundingClientRect();
+    const mx = ((e.clientX - (r.left + r.width / 2)) * 0.22).toFixed(1);
+    const my = ((e.clientY - (r.top + r.height / 2)) * 0.28).toFixed(1);
+    btn.style.setProperty('--mx', `${mx}px`);
+    btn.style.setProperty('--my', `${my}px`);
+  };
+  const handleMagnetLeave = (e) => {
+    e.currentTarget.style.setProperty('--mx', '0px');
+    e.currentTarget.style.setProperty('--my', '0px');
+  };
+
+  // Signature "Start Now" circular wipe + giant year title card + curtain lift
+  const handleStartClick = async () => {
+    if (startingRef.current) return;
+    const story = storyRef.current;
+    const wipe = wipeRef.current;
+    const wipeYear = wipeYearRef.current;
+    const startBtn = startBtnRef.current;
+    if (!story) return;
+
+    const storyTop = () => story.getBoundingClientRect().top + window.scrollY - 72;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion || !wipe || !startBtn || typeof wipe.animate !== 'function') {
+      window.scrollTo({ top: storyTop(), behavior: reduceMotion ? 'auto' : 'smooth' });
+      return;
+    }
+
+    startingRef.current = true;
+    const r = startBtn.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const radius = Math.hypot(
+      Math.max(cx, window.innerWidth - cx),
+      Math.max(cy, window.innerHeight - cy)
+    );
+
+    wipe.classList.add('is-active');
+    const grow = wipe.animate(
+      [
+        { clipPath: `circle(0px at ${cx}px ${cy}px)` },
+        { clipPath: `circle(${radius}px at ${cx}px ${cy}px)` },
+      ],
+      { duration: 640, easing: EASE_IN_OUT, fill: 'forwards' }
+    );
+    await grow.finished;
+
+    let yearIn = null;
+    if (wipeYear) {
+      yearIn = wipeYear.animate(
+        [
+          { opacity: 0, transform: 'translateY(18px) scale(0.96)' },
+          { opacity: 1, transform: 'translateY(0) scale(1)' },
+        ],
+        { duration: 380, easing: EASE_OUT, fill: 'forwards' }
+      );
+      await yearIn.finished;
+      await wait(440);
+    }
+
+    window.scrollTo({ top: storyTop(), behavior: 'auto' });
+    await wait(120);
+
+    let yearOut = null;
+    if (wipeYear) {
+      yearOut = wipeYear.animate(
+        [
+          { opacity: 1, transform: 'translateY(0)' },
+          { opacity: 0, transform: 'translateY(-56px)' },
+        ],
+        { duration: 480, easing: EASE_IN_OUT, fill: 'forwards' }
+      );
+    }
+    const lift = wipe.animate(
+      [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }],
+      { duration: 760, easing: EASE_IN_OUT, fill: 'forwards' }
+    );
+    await lift.finished;
+
+    wipe.classList.remove('is-active');
+    grow.cancel();
+    lift.cancel();
+    yearIn?.cancel();
+    yearOut?.cancel();
+    startingRef.current = false;
+  };
+
+  // Reel scroll buttons, edge detection & pointer drag-to-scroll
+  useEffect(() => {
+    const reel = reelRef.current;
+    if (!reel) return;
+
+    const updateEdges = () => {
+      const maxScroll = Math.max(0, reel.scrollWidth - reel.clientWidth);
+      setReelEdges({
+        atStart: reel.scrollLeft <= 4,
+        atEnd: reel.scrollLeft >= maxScroll - 4,
+      });
+    };
+
+    updateEdges();
+    reel.addEventListener('scroll', updateEdges, { passive: true });
+    window.addEventListener('resize', updateEdges, { passive: true });
+
+    let isDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    const onPointerDown = (e) => {
+      if (e.pointerType === 'touch') return;
+      isDown = true;
+      startX = e.clientX;
+      startScrollLeft = reel.scrollLeft;
+      reel.classList.add('is-dragging');
+      reel.setPointerCapture?.(e.pointerId);
+    };
+    const onPointerMove = (e) => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      reel.scrollLeft = startScrollLeft - dx;
+    };
+    const onPointerUp = (e) => {
+      if (!isDown) return;
+      isDown = false;
+      reel.classList.remove('is-dragging');
+      reel.releasePointerCapture?.(e.pointerId);
+    };
+
+    reel.addEventListener('pointerdown', onPointerDown);
+    reel.addEventListener('pointermove', onPointerMove);
+    reel.addEventListener('pointerup', onPointerUp);
+    reel.addEventListener('pointercancel', onPointerUp);
+
+    return () => {
+      reel.removeEventListener('scroll', updateEdges);
+      window.removeEventListener('resize', updateEdges);
+      reel.removeEventListener('pointerdown', onPointerDown);
+      reel.removeEventListener('pointermove', onPointerMove);
+      reel.removeEventListener('pointerup', onPointerUp);
+      reel.removeEventListener('pointercancel', onPointerUp);
+    };
+  }, []);
+
+  const scrollReel = (dir) => {
+    const reel = reelRef.current;
+    if (!reel) return;
+    const firstCard = reel.querySelector('.j-ep');
+    const step = firstCard ? firstCard.getBoundingClientRect().width + 18 : 360;
+    reel.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
+  // Escape key closes lightbox
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setLightbox(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
+
+  return (
+    <div ref={pageRef} className="journey-page journey-ready min-h-screen">
+      <div ref={sentinelRef} className="pointer-events-none absolute top-0 h-px w-px" />
+
+      {/* Sticky Editorial Nav with Sliding Underline Indicator */}
+      <nav
+        ref={navRef}
+        aria-label="Journey Navigation"
+        className={`j-nav sticky top-0 z-40 ${scrolled ? 'is-scrolled' : ''}`}
+      >
+        <div className="relative mx-auto flex h-[72px] max-w-6xl items-center justify-between px-4 sm:px-6">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--j-line)] px-3.5 py-1.5 text-xs font-semibold text-[var(--j-ink)] transition-colors hover:border-blue-500 hover:text-blue-500"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Portfolio</span>
+            </button>
+            <a
+              href="#top"
+              className="font-display text-base font-bold tracking-tight text-[var(--j-ink)] no-underline"
+            >
+              {profile.name}
+            </a>
+          </div>
+
+          <div className="flex items-center gap-6">
+            <div className="hidden items-center gap-6 md:flex">
+              <a
+                href="#story"
+                data-j-nav
+                className="py-1 text-sm font-medium text-[var(--j-ink-2)] no-underline transition-colors hover:text-[var(--j-ink)] aria-[current=true]:font-semibold aria-[current=true]:text-[var(--j-ink)]"
+              >
+                Story
+              </a>
+              <a
+                href="#highlights"
+                data-j-nav
+                className="py-1 text-sm font-medium text-[var(--j-ink-2)] no-underline transition-colors hover:text-[var(--j-ink)] aria-[current=true]:font-semibold aria-[current=true]:text-[var(--j-ink)]"
+              >
+                Highlights
+              </a>
+              <a
+                href="#lessons"
+                data-j-nav
+                className="py-1 text-sm font-medium text-[var(--j-ink-2)] no-underline transition-colors hover:text-[var(--j-ink)] aria-[current=true]:font-semibold aria-[current=true]:text-[var(--j-ink)]"
+              >
+                Lessons
+              </a>
+            </div>
+
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--j-line)] text-[var(--j-ink-2)] transition-colors hover:text-[var(--j-ink)]"
+            >
+              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+          </div>
+
+          <span ref={indicatorRef} className="j-nav-indicator" aria-hidden="true" />
+        </div>
+      </nav>
+
+      {/* Full-Viewport Editorial Hero with Infinity-Stream Particle Ribbon */}
+      <header id="top" className="j-hero relative overflow-hidden">
+        <ParticleRingBackground variant="journeyStream" intensity={0.78} />
+        <div className="j-hero-grid relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col items-start justify-center gap-6 pb-8">
+            <h1 className="j-hero-title" data-j-reveal="words">
+              <span className="j-hero-line">
+                <SplitWords text="How I became" offset={0} />
+              </span>
+              <span className="j-hero-line">
+                <SplitWords text="a developer" offset={3} />
+              </span>
+            </h1>
+
+            <p className="j-hero-lead" data-j-reveal="" style={{ '--i': 4 }}>
+              Four years—from Agri-Fishery Arts in Balubal to a 1.08 GPA in BSIT, offline-first
+              full-stack engineering, and GDG stages. Told in chapters, 2023 to now.
+            </p>
+
+            <button
+              ref={startBtnRef}
+              type="button"
+              onClick={handleStartClick}
+              onMouseMove={handleMagnetMove}
+              onMouseLeave={handleMagnetLeave}
+              className="j-btn-start"
+              data-j-reveal=""
+              style={{ '--i': 5 }}
+            >
+              <span>Start now</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+
+          <figure
+            className="m-0 flex min-h-0 flex-col"
+            data-j-reveal="media"
+            style={{ '--i': 2 }}
+          >
+            <div className="j-media group relative min-h-[320px] flex-1 cursor-zoom-in">
+              <button
+                type="button"
+                onClick={() =>
+                  setLightbox({
+                    src: profile.avatarPath,
+                    year: '2026',
+                    caption: `${profile.name}, 4th-Year BSIT & Lead Full-Stack Developer at USTP – Balubal Campus.`,
+                  })
+                }
+                aria-label="Open portrait in viewer"
+                className="block h-full w-full text-left focus:outline-none"
+              >
+                <img
+                  src={profile.avatarPath}
+                  alt={profile.name}
+                  className="h-full w-full object-cover object-[50%_38%]"
+                />
+                <span className="pointer-events-none absolute right-3 bottom-3 inline-flex h-9 w-9 scale-90 items-center justify-center rounded-full bg-[var(--j-paper)] text-[var(--j-ink)] opacity-0 shadow-md transition-all duration-150 group-hover:scale-100 group-hover:opacity-100">
+                  <Maximize2 className="h-4 w-4" />
+                </span>
+              </button>
+            </div>
+            <figcaption className="mt-2.5 text-sm text-[var(--j-ink-3)]">
+              {profile.name}, 4th-Year BSIT Student at USTP – Balubal Campus. 2026.
+            </figcaption>
+          </figure>
+        </div>
+      </header>
+
+      {/* Main Story: Sticky Odometer Rail + Editorial Chapters */}
+      <main>
+        <section
+          id="story"
+          ref={storyRef}
+          aria-label="The story, 2023 to now"
+          className="border-t border-[var(--j-line)] py-16 sm:py-24"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+              {/* Left Sticky Odometer Rail */}
+              <div className="j-rail-wrap lg:col-span-4">
+                <div className="j-rail">
+                  <div ref={railYearRef} className="j-rail-year" aria-hidden="true">
+                    {timeline[0]?.year}
+                  </div>
+                  <div ref={railLabelRef} className="j-rail-label" aria-hidden="true">
+                    {timeline[0]?.label}
+                  </div>
+
+                  <nav ref={railIndexRef} aria-label="Chapters" className="j-rail-index">
+                    <span ref={railMarkerRef} className="j-rail-marker" aria-hidden="true" />
+                    {timeline.map((ch, i) => (
+                      <a
+                        key={ch.year}
+                        href={`#y${ch.year}`}
+                        aria-current={activeIndex === i ? 'true' : undefined}
+                      >
+                        {ch.year}
+                      </a>
+                    ))}
+                  </nav>
+
+                  <div className="j-rail-progress" aria-hidden="true">
+                    <span
+                      style={{
+                        transform: `scaleX(${(activeIndex + 1) / timeline.length})`,
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Chapters Column */}
+              <div className="lg:col-span-8">
+                {/* Chapter 2023 */}
+                <article
+                  id="y2023"
+                  data-year="2023"
+                  data-label={timeline[0].label}
+                  className="j-chapter"
+                >
+                  <div data-j-reveal="words">
+                    <h2 className="j-chapter-title">
+                      <SplitWords text={timeline[0].title} />
+                    </h2>
+                  </div>
+                  <div className="j-chapter-body" data-j-reveal="">
+                    <p>{timeline[0].paragraphs[0]}</p>
+                  </div>
+                  <p className="j-pivot" data-j-reveal="">
+                    Entering BSIT as a <mark className="j-hl">CDO City Scholar</mark> gave me one
+                    mission: build software my community could actually use.
+                  </p>
+                  <div className="j-chapter-body" data-j-reveal="">
+                    <p>{timeline[0].paragraphs[1]}</p>
+                  </div>
+                </article>
+
+                {/* Chapter 2024 */}
+                <article
+                  id="y2024"
+                  data-year="2024"
+                  data-label={timeline[1].label}
+                  className="j-chapter"
+                >
+                  <div data-j-reveal="words">
+                    <h2 className="j-chapter-title">
+                      <SplitWords text={timeline[1].title} />
+                    </h2>
+                  </div>
+                  <div className="j-chapter-body" data-j-reveal="">
+                    {timeline[1].paragraphs.map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+                  <p className="j-stat" data-j-reveal="">
+                    <span
+                      className="j-stat-number"
+                      data-j-count="1.08"
+                      data-j-decimals="2"
+                    >
+                      1.08
+                    </span>
+                    <span className="j-stat-label">
+                      First Honor semester GPA (AY 2024–2025) + 6 Cisco NetAcad modules
+                    </span>
+                  </p>
+                </article>
+
+                {/* Chapter 2025 */}
+                <article
+                  id="y2025"
+                  data-year="2025"
+                  data-label={timeline[2].label}
+                  className="j-chapter"
+                >
+                  <div data-j-reveal="words">
+                    <h2 className="j-chapter-title">
+                      <SplitWords text={timeline[2].title} />
+                    </h2>
+                  </div>
+                  <div className="j-chapter-body" data-j-reveal="">
+                    {timeline[2].paragraphs.map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+                  <p className="j-pivot" data-j-reveal="">
+                    Farms don’t always have Wi-Fi—so we engineered it{' '}
+                    <mark className="j-hl">offline-first</mark> from day one.
+                  </p>
+                </article>
+
+                {/* Chapter 2026 */}
+                <article
+                  id="y2026"
+                  data-year="2026"
+                  data-label={timeline[3].label}
+                  className="j-chapter"
+                >
+                  <div data-j-reveal="words">
+                    <h2 className="j-chapter-title">
+                      <SplitWords text={timeline[3].title} />
+                    </h2>
+                  </div>
+                  <div className="j-chapter-body" data-j-reveal="">
+                    {timeline[3].paragraphs.map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+
+                  <p className="j-stat" data-j-reveal="">
+                    <span className="j-stat-number" data-j-count="1808">
+                      1,808
+                    </span>
+                    <span className="j-stat-label">
+                      GitHub contributions in 2026 · 1.00 Startup Lab grade · GDG 2nd Runner-Up
+                    </span>
+                  </p>
+
+                  {/* Story Mosaic Tile with Curtain Reveal & Lightbox */}
+                  <figure className="m-0 max-w-md" data-j-reveal="media">
+                    <div className="j-media group relative aspect-square cursor-zoom-in border border-[var(--j-line)]">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightbox({
+                            src: '/story/isda-balubal.jpg',
+                            year: '2026',
+                            caption:
+                              'Head of Events & Management — ISDA Balubal Association (CEDO City Scholarship Office, Cagayan de Oro City).',
+                          })
+                        }
+                        aria-label="Open ISDA Balubal leadership poster"
+                        className="block h-full w-full text-left focus:outline-none"
+                      >
+                        <img
+                          src="/story/isda-balubal.jpg"
+                          alt="Wendel Lapura — Events Head, ISDA Balubal Association (CEDO)"
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                        <span className="pointer-events-none absolute right-3 bottom-3 inline-flex h-9 w-9 scale-90 items-center justify-center rounded-full bg-[var(--j-paper)] text-[var(--j-ink)] opacity-0 shadow-md transition-all duration-150 group-hover:scale-100 group-hover:opacity-100">
+                          <Maximize2 className="h-4 w-4" />
+                        </span>
+                      </button>
+                    </div>
+                    <figcaption className="mt-2.5 text-sm text-[var(--j-ink-3)]">
+                      Serving as Events Head for ISDA Balubal Association (CEDO City Scholars) —
+                      “Turning plans into moments that matter.”
+                    </figcaption>
+                  </figure>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Full-Bleed Accent Block: Milestones & Leadership Reel */}
+        <section id="highlights" className="j-reel-section">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <h2 className="j-section-title text-white" data-j-reveal="words">
+                  <SplitWords text="Milestones along the way" />
+                </h2>
+                <p
+                  className="max-w-xl text-base text-white/80"
+                  data-j-reveal=""
+                  style={{ '--i': 2 }}
+                >
+                  From agricultural decision-support systems and GDG hackathons to leading fellow
+                  city scholars in Cagayan de Oro.
+                </p>
+              </div>
+
+              <div className="flex gap-2" data-j-reveal="" style={{ '--i': 3 }}>
+                <button
+                  type="button"
+                  onClick={() => scrollReel(-1)}
+                  disabled={reelEdges.atStart}
+                  aria-label="Previous milestones"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/60 text-white transition-all hover:bg-white hover:text-blue-600 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-white"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollReel(1)}
+                  disabled={reelEdges.atEnd}
+                  aria-label="Next milestones"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/60 text-white transition-all hover:bg-white hover:text-blue-600 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-white"
+                >
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Full-bleed horizontal reel aligned to container gutter */}
+          <ul ref={reelRef} className="j-reel" data-j-reveal="list">
+            {milestoneReel.map((item, i) => {
+              const Icon = item.Icon;
+              return (
+                <li key={item.title} className="j-ep" style={{ '--i': i }}>
+                  <div className="flex h-full flex-col justify-between rounded-2xl bg-white/12 p-6 backdrop-blur-xs transition-transform duration-200 hover:-translate-y-1">
+                    <div>
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-white/75">
+                        {item.tag}
+                      </p>
+                      <h3 className="font-display mt-1 text-xl font-bold leading-snug text-white">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-white/80">{item.role}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {/* Two-Column Editorial Lessons Section */}
+        <section id="lessons" className="j-lessons">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mb-10">
+              <h2 className="j-section-title" data-j-reveal="words">
+                <SplitWords text="So, what did four years of building teach me?" />
+              </h2>
+              <p
+                className="max-w-xl text-base text-[var(--j-ink-2)]"
+                data-j-reveal=""
+                style={{ '--i': 2 }}
+              >
+                The honest version, taken directly from classrooms, farm field-testing, startup
+                incubation, and student leadership.
+              </p>
+            </div>
+
+            <ol className="m-0 list-none p-0">
+              {principles.map((item, idx) => (
+                <li key={item.lead} className="j-lesson" data-j-reveal="" style={{ '--i': idx }}>
+                  <p className="j-lesson-claim">
+                    {item.lead} <mark className="j-hl">{item.accent}</mark>
+                  </p>
+                  <p className="j-lesson-proof">{item.body}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-10" data-j-reveal="">
+              <button
+                type="button"
+                onClick={onBack}
+                onMouseMove={handleMagnetMove}
+                onMouseLeave={handleMagnetLeave}
+                className="j-btn-start"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                <span>Back to Portfolio & Case Studies</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Editorial Footer */}
+      <footer className="border-t border-[var(--j-line)] py-10">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-end sm:px-6">
+          <div>
+            <p className="font-display text-lg font-bold text-[var(--j-ink)]">{profile.name}</p>
+            <p className="text-sm text-[var(--j-ink-2)]">
+              Full-Stack Software Developer · BSIT, USTP – Balubal Campus.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-5 text-sm font-medium">
+            <a
+              href={contact.github}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--j-ink)] hover:text-blue-500"
+            >
+              GitHub
+            </a>
+            <a
+              href={contact.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--j-ink)] hover:text-blue-500"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={profile.resumePath}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--j-ink)] hover:text-blue-500"
+            >
+              Resume PDF
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      {/* Signature Start Wipe Curtain + Giant Year Title Card */}
+      <div ref={wipeRef} className="j-wipe" aria-hidden="true">
+        <span ref={wipeYearRef} className="j-wipe-year">
+          2023
+        </span>
+      </div>
+
+      {/* Lightbox Photo Viewer */}
+      {lightbox && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image viewer"
+          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-black/95 p-4 text-white sm:p-8"
+        >
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => setLightbox(null)}
+              aria-label="Close viewer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/40 text-white transition-colors hover:bg-white hover:text-black"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+          <div
+            className="flex min-h-0 flex-1 items-center justify-center py-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={lightbox.src}
+              alt={lightbox.caption}
+              className="max-h-[75vh] max-w-full rounded-lg object-contain"
+            />
+          </div>
+          <div className="mx-auto w-full max-w-3xl text-sm text-white/85">
+            <span className="font-display mr-2 font-bold text-blue-400">{lightbox.year}</span>
+            <span>{lightbox.caption}</span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
