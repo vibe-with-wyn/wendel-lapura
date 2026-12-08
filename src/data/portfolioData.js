@@ -17,7 +17,12 @@ import lactoPhasesImg from '../assets/projects/lactofeedmoo/lactation-phases.web
 import lactoCorrelationImg from '../assets/projects/lactofeedmoo/feed-correlation.webp';
 import lactoVetDiagImg from '../assets/projects/lactofeedmoo/vet-diagnosis.webp';
 import lactoAdminDashImg from '../assets/projects/lactofeedmoo/admin-dashboard.webp';
-import scholarPortalPreview from '../assets/projects/scholar-portal.webp';
+import harayaLandingImg from '../assets/projects/haraya/landing.webp';
+import harayaChatbotImg from '../assets/projects/haraya/ai-legal-chatbot.webp';
+import harayaDashboardImg from '../assets/projects/haraya/dashboard-sos.webp';
+import harayaLockerImg from '../assets/projects/haraya/evidence-locker.webp';
+import harayaCamouflageImg from '../assets/projects/haraya/notes-camouflage.webp';
+import harayaHotlinesImg from '../assets/projects/haraya/emergency-hotlines.webp';
 import inventoryPosPreview from '../assets/projects/inventory-pos.webp';
 import devfestCert from '../assets/certificates/devfest-2026.webp';
 
@@ -264,44 +269,76 @@ export const portfolioData = {
       demoNote: 'Java 25 + Spring Boot 4 · Farmer, Vet & Admin Portals',
     },
     {
-      id: 'placeholder-org-portal',
-      title: 'Scholar & Event Management Portal',
-      category: 'Full-Stack',
-      featured: false,
-      isPlaceholder: true,
-      period: 'Sample Slot',
-      context: 'Placeholder Project — Swap with a real web app repo',
-      role: 'Full-Stack Developer',
-      badge: 'Placeholder',
+      id: 'haraya',
+      title: 'Haraya — Private Safety & AI Legal Aid PWA',
+      category: 'AI & PWA',
+      featured: true,
+      period: '2026',
+      context: 'Privacy-First Safety PWA for Survivors in the Philippines · Live on Vercel',
+      role: 'Full-Stack & Security-Focused Developer',
+      badge: 'Live · AI + Zero-Knowledge PWA',
       shortDesc:
-        'Sample slot for a web platform managing student organization events, attendance tracking, and scholar announcements.',
+        'Stealthy offline-first safety PWA with Notes Disguise Mode, PBKDF2 + AES-GCM encrypted evidence locker, one-tap SOS, and a PII-sanitizing Gemini AI legal triage chatbot.',
       problem:
-        'Replace this placeholder with the real workflow problem from a course system, commission, or student organization tool.',
+        'Survivors facing domestic abuse, stalking, or online sextortion in the Philippines risk retaliation if abusers inspect their phone history, hesitate to share sensitive details online due to privacy fears, and often lack reliable signal during emergencies.',
       approach:
-        'Explain why you structured the relational MySQL schema and PHP/JS views this way to fit the end users.',
+        'Engineered a zero-knowledge React 18 PWA disguised as a Quick Notes checklist when installed, protected by a 6-digit PIN and instant Quick Exit redirect. Built a hybrid AI Legal Triage chatbot backed by Vercel Serverless Gemini endpoints (/api/chat) paired with client-side PII redaction (stripping PH mobile numbers, IDs, emails, and addresses before transmission), an offline legal template engine for RA 9262/9995/10175/11313, AES-256-GCM IndexedDB evidence encryption, and 4-language UI support (EN, TL, CEB, ILO).',
       whatBroke:
-        'Describe a real bug, form validation edge case, or deployment hiccup you hit and how you debugged it.',
+        'Sending raw survivor chat messages directly to an external LLM risked leaking phone numbers or identities, while spotty signal caused online-only API calls to stall. Introducing a mandatory client-side PiiSanitizer pass, multi-key/model Gemini fallback with an 8s timeout, and offline curated Philippine legal templates kept emergency guidance safe and responsive.',
       whatIdDoDifferently:
-        'Share what you would refactor or re-architect today if you rebuilt this project from scratch.',
-      stack: ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3'],
-      previewImage: scholarPortalPreview,
+        'Add hardware-backed WebAuthn biometrics alongside the 6-digit PIN for faster stealth unlock under stress, and explore on-device small language models (WebGPU) so natural-language Q&A runs completely locally with zero network egress.',
+      stack: [
+        'React.js',
+        'PWA',
+        'Web Crypto API',
+        'IndexedDB',
+        'Gemini AI',
+        'Vercel',
+        'Vitest',
+      ],
+      previewImage: harayaLandingImg,
       gallery: [
         {
-          src: scholarPortalPreview,
-          label: 'Portal Overview',
-          caption: 'Scholar events & announcement portal preview.',
+          src: harayaLandingImg,
+          label: 'Safety Landing & Quick Exit',
+          caption:
+            'Entry view with instant Google Quick Exit banner, Hide in Notes camouflage toggle, 911/177 crisis alert bar, and 4-language switcher.',
         },
         {
-          src: null,
-          label: 'Attendance Module',
-          caption: 'Add attendance table or mobile check-in screenshot here.',
-          placeholderTitle: 'Add Attendance View Screenshot',
+          src: harayaChatbotImg,
+          label: 'AI Legal Triage Chatbot',
+          caption:
+            'Hybrid Gemini + offline Philippine law assistant (RA 9262, RA 9995, RA 10175, RA 11313) with automatic client-side PII redaction across EN/TL/Bisaya.',
+        },
+        {
+          src: harayaDashboardImg,
+          label: 'Private Session & SOS',
+          caption:
+            'Offline-ready safety hub featuring one-tap emergency SOS dispatch (SMS with live GPS), locker shortcut, and private session isolation.',
+        },
+        {
+          src: harayaLockerImg,
+          label: 'AES-GCM Evidence Locker',
+          caption:
+            'Zero-knowledge IndexedDB storage (PBKDF2 + AES-256-GCM) for photos, voice memos, incident statements, and password-encrypted backups.',
+        },
+        {
+          src: harayaCamouflageImg,
+          label: 'Notes Camouflage Mode',
+          caption:
+            'Stealth Quick Notes disguise that masks the app as an everyday checklist and clears active triage chat state when hiding or locking.',
+        },
+        {
+          src: harayaHotlinesImg,
+          label: 'PH Emergency Hotlines',
+          caption:
+            'Verified 24/7 one-tap calling directory for 911 National Emergency, PNP WCPC (177), DSWD Crisis Line (1343), and PAO Free Legal Aid.',
         },
       ],
       githubUrl: 'https://github.com/vibe-with-wyn',
-      liveUrl: '',
-      videoUrl: '',
-      demoNote: 'Placeholder — Replace with your repo',
+      liveUrl: 'https://haraya-eta.vercel.app/',
+      videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
+      demoNote: 'Live at haraya-eta.vercel.app · Stealth AI Safety PWA',
     },
     {
       id: 'placeholder-inventory-pos',
