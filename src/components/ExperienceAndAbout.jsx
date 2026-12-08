@@ -77,7 +77,10 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
   return (
     <>
       {/* 02 · Experience & Leadership Carousel + 3D Flip Cards */}
-      <section id="experience" className="border-b border-[var(--border-subtle)] py-16 sm:py-24">
+      <section
+        id="experience"
+        className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -263,7 +266,10 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
       </section>
 
       {/* About & Journey Showcase Card */}
-      <section id="about" className="border-b border-[var(--border-subtle)] py-16 sm:py-24">
+      <section
+        id="about"
+        className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-blue-500">
             About Me
@@ -339,7 +345,10 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
       </section>
 
       {/* 04 · Tech Stack */}
-      <section id="stack" className="border-b border-[var(--border-subtle)] py-16 sm:py-24">
+      <section
+        id="stack"
+        className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-blue-500">
             Tech Stack

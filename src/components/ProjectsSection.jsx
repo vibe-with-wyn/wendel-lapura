@@ -101,12 +101,12 @@ function ProjectCard({ project, onOpenProject }) {
 
             {/* Screen label + slide count pills */}
             <div className="pointer-events-none absolute right-3 bottom-2.5 left-3 flex items-center justify-between gap-2">
-              <span className="font-mono-code max-w-[65%] truncate rounded-full border border-white/15 bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+              <span className="font-mono-code max-w-[65%] truncate rounded-full border border-white/15 bg-slate-950/85 px-2.5 py-0.5 text-[10px] font-semibold text-white">
                 {currentSlide.label || 'Preview'}
               </span>
 
               {hasMultipleSlides && (
-                <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/15 bg-black/65 px-2 py-1 backdrop-blur-sm">
+                <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/15 bg-slate-950/85 px-2 py-1">
                   {slides.map((s, idx) => (
                     <button
                       key={`${s.label || idx}`}
@@ -132,7 +132,7 @@ function ProjectCard({ project, onOpenProject }) {
                   type="button"
                   onClick={prevSlide}
                   aria-label="Previous project screenshot"
-                  className="absolute top-1/2 left-2.5 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white opacity-85 backdrop-blur-sm transition-all duration-150 hover:bg-blue-600 md:opacity-0 md:group-hover:opacity-100"
+                  className="absolute top-1/2 left-2.5 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-950/80 text-white opacity-90 transition-all duration-150 hover:bg-blue-600 md:opacity-0 md:group-hover:opacity-100"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -140,7 +140,7 @@ function ProjectCard({ project, onOpenProject }) {
                   type="button"
                   onClick={nextSlide}
                   aria-label="Next project screenshot"
-                  className="absolute top-1/2 right-2.5 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white opacity-85 backdrop-blur-sm transition-all duration-150 hover:bg-blue-600 md:opacity-0 md:group-hover:opacity-100"
+                  className="absolute top-1/2 right-2.5 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-950/80 text-white opacity-90 transition-all duration-150 hover:bg-blue-600 md:opacity-0 md:group-hover:opacity-100"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -243,7 +243,10 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
     hasMore && !showAll ? filtered.slice(0, INITIAL_VISIBLE_COUNT) : filtered;
 
   return (
-    <section id="projects" className="border-b border-[var(--border-subtle)] py-16 sm:py-24">
+    <section
+      id="projects"
+      className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>

@@ -2,12 +2,12 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { portfolioData } from './data/portfolioData';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import ProjectsSection from './components/ProjectsSection';
-import ExperienceAndAbout from './components/ExperienceAndAbout';
-import AwardsAndContact from './components/AwardsAndContact';
-import WelcomeModal from './components/WelcomeModal';
-import Footer from './components/Footer';
 
+const ProjectsSection = lazy(() => import('./components/ProjectsSection'));
+const ExperienceAndAbout = lazy(() => import('./components/ExperienceAndAbout'));
+const AwardsAndContact = lazy(() => import('./components/AwardsAndContact'));
+const Footer = lazy(() => import('./components/Footer'));
+const WelcomeModal = lazy(() => import('./components/WelcomeModal'));
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
 const JourneyPage = lazy(() => import('./components/JourneyPage'));
 const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage'));
@@ -162,40 +162,45 @@ export default function App() {
 
       <main>
         <Hero profile={portfolioData.profile} />
-        <ProjectsSection
-          projects={portfolioData.projects}
-          githubUrl={portfolioData.contact.github}
-          githubHandle={portfolioData.contact.githubHandle}
+        <Suspense fallback={<div id="projects" className="min-h-[600px]" />}>
+          <ProjectsSection
+            projects={portfolioData.projects}
+            githubUrl={portfolioData.contact.github}
+            githubHandle={portfolioData.contact.githubHandle}
+            onOpenProject={navigateToProject}
+          />
+        </Suspense>
+        <Suspense fallback={<div id="experience" className="min-h-[600px]" />}>
+          <ExperienceAndAbout
+            experience={portfolioData.experience}
+            timeline={portfolioData.timeline}
+            techStack={portfolioData.techStack}
+            onOpenJourney={navigateToJourney}
+          />
+        </Suspense>
+        <Suspense fallback={<div id="awards" className="min-h-[600px]" />}>
+          <AwardsAndContact
+            education={portfolioData.education}
+            credentials={portfolioData.credentials}
+            contact={portfolioData.contact}
+            resumePath={portfolioData.profile.resumePath}
+          />
+        </Suspense>
+      </main>
+
+      <Suspense fallback={null}>
+        <Footer
+          profile={portfolioData.profile}
+          contact={portfolioData.contact}
+          onOpenJourney={navigateToJourney}
           onOpenProject={navigateToProject}
         />
-        <ExperienceAndAbout
-          experience={portfolioData.experience}
-          timeline={portfolioData.timeline}
-          techStack={portfolioData.techStack}
-          onOpenJourney={navigateToJourney}
-        />
-        <AwardsAndContact
-          education={portfolioData.education}
-          credentials={portfolioData.credentials}
+        <ChatWidget data={portfolioData} />
+        <WelcomeModal
           contact={portfolioData.contact}
           resumePath={portfolioData.profile.resumePath}
         />
-      </main>
-
-      <Footer
-        profile={portfolioData.profile}
-        contact={portfolioData.contact}
-        onOpenJourney={navigateToJourney}
-        onOpenProject={navigateToProject}
-      />
-
-      <Suspense fallback={null}>
-        <ChatWidget data={portfolioData} />
       </Suspense>
-      <WelcomeModal
-        contact={portfolioData.contact}
-        resumePath={portfolioData.profile.resumePath}
-      />
     </div>
   );
 }

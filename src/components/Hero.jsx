@@ -1,18 +1,32 @@
-import { useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowRight, FileDown, MapPin } from 'lucide-react';
 import ParticleRingBackground from './ParticleRingBackground';
-import HeroLiquidWarp from './HeroLiquidWarp';
+
+const HeroLiquidWarp = lazy(() => import('./HeroLiquidWarp'));
 
 export default function Hero({ profile }) {
   const [imgError, setImgError] = useState(false);
+  const [enableWarp, setEnableWarp] = useState(false);
   const sectionRef = useRef(null);
   const heroVisualRef = useRef(null);
+
+  useEffect(() => {
+    if (enableWarp) return undefined;
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(() => setEnableWarp(true), { timeout: 1400 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(() => setEnableWarp(true), 800);
+    return () => window.clearTimeout(timer);
+  }, [enableWarp]);
 
   return (
     <section
       id="top"
       ref={sectionRef}
       onDragStart={(e) => e.preventDefault()}
+      onPointerEnter={() => !enableWarp && setEnableWarp(true)}
+      onPointerDown={() => !enableWarp && setEnableWarp(true)}
       className="relative flex min-h-[calc(100dvh-65px)] cursor-grab flex-col justify-end overflow-hidden border-b border-[var(--border-subtle)] select-none touch-pan-y active:cursor-grabbing"
     >
       {/* Subtle AI Studio ambient glow + Random Small Coding Symbol Particles */}
@@ -22,8 +36,12 @@ export default function Hero({ profile }) {
       />
       <ParticleRingBackground variant="codeMorph" intensity={0.9} />
 
-      {/* Elastic WebGL Liquify Overlay on cursor drag */}
-      <HeroLiquidWarp sectionRef={sectionRef} contentRef={heroVisualRef} />
+      {/* Elastic WebGL Liquify Overlay deferred until idle/hover to keep initial paint fast */}
+      {enableWarp && (
+        <Suspense fallback={null}>
+          <HeroLiquidWarp sectionRef={sectionRef} contentRef={heroVisualRef} />
+        </Suspense>
+      )}
 
       <div
         ref={heroVisualRef}
@@ -104,7 +122,7 @@ export default function Hero({ profile }) {
                 alt={profile.name}
                 data-liquid-portrait="true"
                 fetchPriority="high"
-                decoding="async"
+                decoding="sync"
                 draggable={false}
                 onError={() => setImgError(true)}
                 className="relative z-10 block h-80 w-auto max-w-none object-contain object-bottom drop-shadow-[0_20px_42px_rgba(0,0,0,0.38)] sm:h-[26rem] lg:h-[30rem] xl:h-[33rem]"

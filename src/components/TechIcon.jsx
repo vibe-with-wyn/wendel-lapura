@@ -64,7 +64,10 @@ export default function TechIcon({ name }) {
         src={url}
         alt=""
         aria-hidden="true"
+        width="14"
+        height="14"
         loading="lazy"
+        decoding="async"
         onError={() => setFailed(true)}
         className={`h-3.5 w-3.5 shrink-0 object-contain ${
           name === 'Vercel' ? 'invert dark:invert-0' : ''

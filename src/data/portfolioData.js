@@ -42,7 +42,12 @@ import ciscoIoTCourse from '../assets/certificates/cisco/cisco-cert-2.webp';
 import ciscoNetworkingBasics from '../assets/certificates/cisco/cisco-cert-3.webp';
 import ciscoAddressing from '../assets/certificates/cisco/cisco-cert-4.webp';
 import ciscoDevicesConfig from '../assets/certificates/cisco/cisco-cert-5.webp';
-import devfestCert from '../assets/certificates/devfest-2026.webp';
+import innovateFeatureImg from '../assets/certificates/intelliswine/innovate-feature.webp';
+import innovateWinnersImg from '../assets/certificates/intelliswine/innovate-winners.webp';
+import innovateCampusesImg from '../assets/certificates/intelliswine/innovate-campuses.webp';
+import incubationEventImg from '../assets/certificates/incubation/incubation-event.webp';
+import devfestCert from '../assets/certificates/devfest/devfest-2026.webp';
+import devfestEventImg from '../assets/certificates/devfest/devfest-event.webp';
 
 export const portfolioData = {
   profile: {
@@ -690,14 +695,32 @@ export const portfolioData = {
       kind: 'award',
       gallery: [
         {
-          src: null,
-          label: 'Certificate / Award',
-          caption: 'Official GDG USTP Solution Challenge 2nd Runner-Up certificate placeholder.',
+          src: innovateFeatureImg,
+          label: 'Award & USTP Feature',
+          caption:
+            'USTP Strategic Communication feature highlighting BSIT Balubal students winning 2nd Runner-Up with GDG On Campus – USTP Certificate of Recognition (April 30, 2026).',
         },
         {
-          src: null,
-          label: 'Event Photo',
-          caption: 'Live pitching & awarding ceremony photo placeholder.',
+          src: innovateWinnersImg,
+          label: 'Official Winners',
+          caption:
+            'Official GDG On Campus – USTP Solution Challenge results naming IntelliSwine as 2nd Runner-Up.',
+        },
+        {
+          src: innovateCampusesImg,
+          label: 'Inter-Campus Roster',
+          caption:
+            'GDG On Campus – USTP Innovate cohort featuring 40 participants across Alubijid, Balubal, CDO, Claveria, and Panaon campuses.',
+        },
+      ],
+      links: [
+        {
+          label: 'USTP News Feature',
+          url: 'https://www.ustp.edu.ph/ustp-balubal-bsit-students-secure-2nd-runner-up-in-gdg-oc-innovation-challenge/',
+        },
+        {
+          label: 'Facebook Highlight',
+          url: 'https://www.facebook.com/share/p/1LPmToaPtF/',
         },
       ],
       detail:
@@ -711,14 +734,15 @@ export const portfolioData = {
       kind: 'incubation',
       gallery: [
         {
-          src: null,
-          label: 'Completion Certificate',
-          caption: '10-Week Trailblazer Startup Lab completion certificate placeholder.',
+          src: incubationEventImg,
+          label: 'Top 20 Completers',
+          caption:
+            'USTP Center for Entrepreneurship and Technology — Student Bootcamp Top 20 Completers awarding with certificate holder Wendel T. Lapura.',
         },
         {
           src: null,
-          label: 'Demo Day Photo',
-          caption: 'Startup Lab pitch & incubation cohort photo placeholder.',
+          label: 'Incubation Certificate',
+          caption: '10-Week Trailblazer Startup Lab close-up certificate scan placeholder.',
         },
       ],
       detail:
@@ -738,9 +762,10 @@ export const portfolioData = {
           caption: 'GDG Cagayan de Oro — DevFest 2026 Buildathon Roadshow Certificate (ID: 9WDD-FKC5).',
         },
         {
-          src: null,
+          src: devfestEventImg,
           label: 'Event Photo',
-          caption: 'DevFest 2026 Bukidnon Stop buildathon event photo placeholder.',
+          caption:
+            'Google Developer Group Cagayan de Oro — DevFest 2026 community and builders group stage photo.',
         },
       ],
       detail:

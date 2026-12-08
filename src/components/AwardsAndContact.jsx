@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  ArrowUpRight,
   Award,
   Camera,
   ChevronDown,
@@ -89,7 +90,7 @@ function CredentialCard({ cred, onInspect }) {
         )}
 
         {/* Active Media Tag */}
-        <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/75 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-md">
+        <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/85 px-2.5 py-1 text-[10px] font-medium text-white">
           <span>{activeSlide.label}</span>
           {hasMultiple && (
             <span className="font-mono-code text-blue-300">
@@ -103,7 +104,7 @@ function CredentialCard({ cred, onInspect }) {
           type="button"
           onClick={() => onInspect(cred, slideIdx)}
           aria-label={`Enlarge ${activeSlide.label}`}
-          className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md transition-colors duration-200 hover:bg-blue-600"
+          className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/85 px-2.5 py-1 text-[11px] font-medium text-white transition-colors duration-200 hover:bg-blue-600"
         >
           <Maximize2 className="h-3 w-3" />
           <span>{activeSlide.src ? 'Inspect' : 'Details'}</span>
@@ -116,7 +117,7 @@ function CredentialCard({ cred, onInspect }) {
               type="button"
               onClick={(e) => stepSlide(e, -1)}
               aria-label="Previous award photo"
-              className="absolute top-1/2 left-2.5 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-950/70 text-white backdrop-blur-md transition-colors hover:bg-blue-600"
+              className="absolute top-1/2 left-2.5 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-950/80 text-white transition-colors hover:bg-blue-600"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
@@ -124,12 +125,12 @@ function CredentialCard({ cred, onInspect }) {
               type="button"
               onClick={(e) => stepSlide(e, 1)}
               aria-label="Next award photo"
-              className="absolute top-1/2 right-2.5 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-950/70 text-white backdrop-blur-md transition-colors hover:bg-blue-600"
+              className="absolute top-1/2 right-2.5 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-950/80 text-white transition-colors hover:bg-blue-600"
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
 
-            <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-slate-950/60 px-2 py-1 backdrop-blur-md">
+            <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-slate-950/80 px-2 py-1">
               {slides.map((s, i) => (
                 <button
                   key={`${s.label}-${i}`}
@@ -172,11 +173,32 @@ function CredentialCard({ cred, onInspect }) {
           </p>
         </div>
 
-        {cred.verifyId && (
-          <p className="font-mono-code mt-4 border-t border-[var(--border-subtle)] pt-3 text-[11px] text-[var(--text-secondary)]">
-            Certificate Verify ID:{' '}
-            <span className="font-semibold text-blue-500">{cred.verifyId}</span>
-          </p>
+        {(cred.verifyId || cred.links?.length > 0) && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
+            {cred.verifyId && (
+              <p className="font-mono-code text-[11px] text-[var(--text-secondary)]">
+                Certificate Verify ID:{' '}
+                <span className="font-semibold text-blue-500">{cred.verifyId}</span>
+              </p>
+            )}
+
+            {cred.links?.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                {cred.links.map((item) => (
+                  <a
+                    key={item.url}
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 text-[11px] font-semibold text-blue-500 transition-colors hover:bg-blue-600 hover:text-white"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         )}
       </div>
     </article>
@@ -219,7 +241,10 @@ export default function AwardsAndContact({ education, credentials, contact, resu
   return (
     <>
       {/* Education, Awards & Visual Certifications (Option A Gallery Grid) */}
-      <section id="awards" className="border-b border-[var(--border-subtle)] py-16 sm:py-24">
+      <section
+        id="awards"
+        className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-blue-500">
             Education &amp; Recognition
@@ -402,14 +427,28 @@ export default function AwardsAndContact({ education, credentials, contact, resu
               )}
             </div>
 
-            {activeSlide.caption && (
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] px-5 py-3 text-xs text-[var(--text-secondary)]">
+            {(activeSlide.caption || lightbox.cred.links?.length > 0) && (
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-5 py-3 text-xs text-[var(--text-secondary)]">
                 <span>{activeSlide.caption}</span>
-                {lightboxSlides.length > 1 && (
-                  <span className="font-mono-code text-blue-500">
-                    {lightbox.index + 1} / {lightboxSlides.length}
-                  </span>
-                )}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {lightbox.cred.links?.map((item) => (
+                    <a
+                      key={item.url}
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-full border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 text-[11px] font-semibold text-blue-500 transition-colors hover:bg-blue-600 hover:text-white"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  ))}
+                  {lightboxSlides.length > 1 && (
+                    <span className="font-mono-code text-blue-500">
+                      {lightbox.index + 1} / {lightboxSlides.length}
+                    </span>
+                  )}
+                </div>
               </div>
             )}
           </div>

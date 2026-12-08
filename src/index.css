@@ -40,9 +40,10 @@ html {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-.font-editorial-italic {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-style: italic;
+/* Defer layout & paint for off-screen landing sections until scrolled near */
+.section-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
 }
 
 /* Google AI Studio / Google One signature gradient text */

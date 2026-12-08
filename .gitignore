@@ -4,6 +4,7 @@ node_modules/
 # Production build output
 dist/
 dist-ssr/
+_raw_assets_archive/
 
 # Local environment variables (e.g., future AI chatbot / Brevo API keys)
 .env
