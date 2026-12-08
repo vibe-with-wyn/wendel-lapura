@@ -10,7 +10,13 @@ import swineFeedReorderImg from '../assets/projects/swinefattening/feed-reorder.
 import swineAdminImg from '../assets/projects/swinefattening/admin-overview.webp';
 import intelliswineMonitoringImg from '../assets/projects/intelliswine/monitoring-alerts.webp';
 import intelliswineAnalyticsImg from '../assets/projects/intelliswine/growth-analytics.webp';
-import enterpriseApiPreview from '../assets/projects/enterprise-api.webp';
+import lactoFarmerDashImg from '../assets/projects/lactofeedmoo/farmer-dashboard.webp';
+import lactoCowMgmtImg from '../assets/projects/lactofeedmoo/cow-management.webp';
+import lactoMilkYieldImg from '../assets/projects/lactofeedmoo/milk-yield.webp';
+import lactoPhasesImg from '../assets/projects/lactofeedmoo/lactation-phases.webp';
+import lactoCorrelationImg from '../assets/projects/lactofeedmoo/feed-correlation.webp';
+import lactoVetDiagImg from '../assets/projects/lactofeedmoo/vet-diagnosis.webp';
+import lactoAdminDashImg from '../assets/projects/lactofeedmoo/admin-dashboard.webp';
 import scholarPortalPreview from '../assets/projects/scholar-portal.webp';
 import inventoryPosPreview from '../assets/projects/inventory-pos.webp';
 import devfestCert from '../assets/certificates/devfest-2026.webp';
@@ -179,44 +185,83 @@ export const portfolioData = {
       demoNote: 'GDG Solution Challenge Prototype (Predecessor to SwineFattening)',
     },
     {
-      id: 'placeholder-api',
-      title: 'Enterprise REST API & Auth Starter',
+      id: 'lactofeedmoo',
+      title: 'LactoFeedMoo — Smart Dairy Management',
       category: 'Backend / API',
-      featured: false,
-      isPlaceholder: true,
-      period: 'Sample Slot',
-      context: 'Placeholder Project — Swap with a real backend/API repo',
-      role: 'Backend Developer',
-      badge: 'Placeholder',
+      featured: true,
+      period: '2026',
+      context: 'Role-Based Smart Dairy Platform · Java 25, Spring Boot 4 & Thymeleaf/REST API',
+      role: 'Lead Backend & Full-Stack Developer',
+      badge: 'Java 25 · Spring Boot 4',
       shortDesc:
-        'Sample slot for an ASP.NET Core or Spring Boot backend service featuring JWT authentication, Redis caching, and Brevo email notifications.',
+        'Role-based smart dairy platform unifying feed monitoring, lactation-phase milk yield tracking, scheduled health anomaly alerts, vet diagnoses, and CSV/PDF reporting.',
       problem:
-        'Replace this placeholder with the real bottleneck or security/performance constraint your backend project solved.',
+        'Small- and medium-scale dairy farms managing Bos taurus herds relied on manual paper notebooks for daily feed intake and milk yield across early, mid, and late lactation—delaying early detection of mastitis, ketosis, and reproductive disorders.',
       approach:
-        'Explain why you chose C# / ASP.NET Core (or Spring Boot), SQL Server, JWT auth, and Redis caching over simpler alternatives.',
+        'Built a layered Java 25 + Spring Boot 4.0.2 MVC and JSON REST application secured with Spring Security (BCrypt, forced temporary password changes, and Admin/Farmer/Veterinarian RBAC). Implemented @Scheduled daily health anomaly detection comparing cow baselines against 1.0 kg feed and 3.0 L milk thresholds, Chart.js lactation analytics, SMTP alerts, and Apache PDFBox/POI exports.',
       whatBroke:
-        'Describe a real bug, token expiration edge case, cache invalidation issue, or N+1 query that broke and how you fixed it.',
+        'Enforcing clinical workflow boundaries between farmers and veterinarians required strict server-side state validation—OPEN or ACKNOWLEDGED alerts cannot transition to UNDER_TREATMENT or RESOLVED without a linked veterinary diagnosis record, and lactation phase overrides needed non-destructive tracking across historical records.',
       whatIdDoDifferently:
-        'Share one architectural improvement (e.g., integration test containers, rate limiting, or cleaner DTO boundaries) you would apply in v2.',
-      stack: ['C#', 'ASP.NET Core', 'SQL Server', 'Redis', 'JWT', 'Brevo Email API'],
-      previewImage: enterpriseApiPreview,
+        'For production rollout beyond local/demo H2 in-memory storage, I would migrate to persistent PostgreSQL with Flyway versioned migrations, externalize all SMTP secrets, and add integration tests covering multi-farm RBAC and concurrent scheduled anomaly jobs.',
+      stack: [
+        'Java',
+        'Spring Boot',
+        'Spring Security',
+        'Thymeleaf',
+        'Hibernate',
+        'H2',
+        'Chart.js',
+        'REST API',
+      ],
+      previewImage: lactoFarmerDashImg,
       gallery: [
         {
-          src: enterpriseApiPreview,
-          label: 'API Architecture',
-          caption: 'Swagger / REST service visual preview.',
+          src: lactoFarmerDashImg,
+          label: 'Farmer Overview',
+          caption:
+            '30-day dairy dashboard tracking total herd milk yield (2,460.32 L), feed intake (567.07 kg), feed efficiency (4.339 L/kg), and milk trend chart.',
         },
         {
-          src: null,
-          label: 'Auth & Caching Flow',
-          caption: 'Add JWT + Redis flow or Swagger screenshot when swapping this slot.',
-          placeholderTitle: 'Add Endpoint / Schema Screenshot',
+          src: lactoCowMgmtImg,
+          label: 'Cow & Herd Registry',
+          caption:
+            'Farm herd directory tracking cow tags (Holstein, Jersey, Brown Swiss), calving dates, lactation phases, dry-off workflow, and health statuses.',
+        },
+        {
+          src: lactoMilkYieldImg,
+          label: 'Milk Yield Tracking',
+          caption:
+            'Daily yield bar summaries and 7-day rolling averages with date-range and lactation-phase filtering.',
+        },
+        {
+          src: lactoPhasesImg,
+          label: 'Lactation Phases',
+          caption:
+            'Automated Days-in-Milk phase classification (Early 0–100, Mid 101–200, Late >200 DIM) with audited manual farmer override support.',
+        },
+        {
+          src: lactoCorrelationImg,
+          label: 'Feed-to-Yield Analytics',
+          caption:
+            'Weighted feed-to-yield correlation analysis (r = 0.6860) and phase-level efficiency metrics across early, mid, and late stages.',
+        },
+        {
+          src: lactoVetDiagImg,
+          label: 'Veterinarian Portal',
+          caption:
+            'Assigned-farm clinical workspace linking suspected ketosis, mastitis, and reproductive disorder alerts to diagnoses and treatments.',
+        },
+        {
+          src: lactoAdminDashImg,
+          label: 'Admin Control & Logs',
+          caption:
+            'System administration dashboard tracking account statuses (Active, Locked, Disabled, Archived), farm assignments, and security audit logs.',
         },
       ],
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: '',
-      videoUrl: '',
-      demoNote: 'Placeholder — Replace with your repo',
+      videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
+      demoNote: 'Java 25 + Spring Boot 4 · Farmer, Vet & Admin Portals',
     },
     {
       id: 'placeholder-org-portal',
