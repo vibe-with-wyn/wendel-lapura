@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import GitHubContributions from './GitHubContributions';
 
-const categories = ['All', 'Full-Stack', 'AI & PWA', 'Backend / API'];
+const categories = ['All', 'Full-Stack', 'AI & PWA', 'Backend / API', 'Game Dev'];
 const INITIAL_VISIBLE_COUNT = 4;
 
 function getProjectSlides(project) {

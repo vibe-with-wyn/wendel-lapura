@@ -51,14 +51,14 @@ function CredentialCard({ cred, onInspect }) {
             type="button"
             onClick={() => onInspect(cred, slideIdx)}
             aria-label={`Inspect ${cred.title} — ${activeSlide.label}`}
-            className="block h-full w-full cursor-zoom-in bg-[#0b101b] text-left focus:outline-none"
+            className="block h-full w-full cursor-zoom-in bg-slate-100 text-left focus:outline-none dark:bg-[#0b101b]"
           >
             <img
               src={activeSlide.src}
               alt={`${cred.title} — ${activeSlide.label}`}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              className="h-full w-full object-contain object-center transition-opacity duration-200 group-hover:opacity-95"
             />
           </button>
         ) : (

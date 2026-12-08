@@ -23,7 +23,25 @@ import harayaDashboardImg from '../assets/projects/haraya/dashboard-sos.webp';
 import harayaLockerImg from '../assets/projects/haraya/evidence-locker.webp';
 import harayaCamouflageImg from '../assets/projects/haraya/notes-camouflage.webp';
 import harayaHotlinesImg from '../assets/projects/haraya/emergency-hotlines.webp';
-import inventoryPosPreview from '../assets/projects/inventory-pos.webp';
+import cqHeroSelectImg from '../assets/projects/codequest/hero-select.webp';
+import cqQuestLogImg from '../assets/projects/codequest/quest-log.webp';
+import cqSkullCaveImg from '../assets/projects/codequest/skull-cave-boss.webp';
+import cqArinImg from '../assets/projects/codequest/oak-woods-arin.webp';
+import cqRunesImg from '../assets/projects/codequest/elemental-runes.webp';
+import cqTrialImg from '../assets/projects/codequest/rune-coding-trial.webp';
+import cqDungeonImg from '../assets/projects/codequest/dungeon-combat.webp';
+import cqCombatImg from '../assets/projects/codequest/oak-woods-combat.webp';
+import cqGolemImg from '../assets/projects/codequest/cavern-golem.webp';
+import sdTitleMenuImg from '../assets/projects/slimedash/title-menu.webp';
+import sdGameplay1Img from '../assets/projects/slimedash/gameplay-1.webp';
+import sdGameplay2Img from '../assets/projects/slimedash/gameplay-2.webp';
+import sdGameplay3Img from '../assets/projects/slimedash/gameplay-3.webp';
+import sdGameplay4Img from '../assets/projects/slimedash/gameplay-4.webp';
+import ciscoIoTCredential from '../assets/certificates/cisco/cisco-cert-1.webp';
+import ciscoIoTCourse from '../assets/certificates/cisco/cisco-cert-2.webp';
+import ciscoNetworkingBasics from '../assets/certificates/cisco/cisco-cert-3.webp';
+import ciscoAddressing from '../assets/certificates/cisco/cisco-cert-4.webp';
+import ciscoDevicesConfig from '../assets/certificates/cisco/cisco-cert-5.webp';
 import devfestCert from '../assets/certificates/devfest-2026.webp';
 
 export const portfolioData = {
@@ -190,6 +208,218 @@ export const portfolioData = {
       demoNote: 'GDG Solution Challenge Prototype (Predecessor to SwineFattening)',
     },
     {
+      id: 'codequest-chronicles-of-code',
+      title: 'CodeQuest: Chronicles of Code',
+      category: 'Game Dev',
+      featured: false,
+      period: '2025',
+      context: 'Unity 2022.3 LTS 2D Platformer RPG · Android & WebGL (itch.io & GitHub)',
+      role: 'Solo Game & Systems Developer',
+      badge: 'itch.io · Unity & C#',
+      shortDesc:
+        'Educational 2D Unity platformer built in C# (.NET Framework 4.7.1) where you play as Roran, guided by mentor Arin, mastering Java fundamentals through Oak Woods quests and boss battles.',
+      problem:
+        'Introductory Java learners often lose motivation reading static syntax drills—making variables, data types, String declarations, and console output feel abstract rather than rewarding.',
+      approach:
+        'Built a cross-platform 2D side-scrolling action RPG in Unity 2022.3 LTS using C# (.NET Framework 4.7.1) and custom ShaderLab/HLSL effects, compiled for both WebGL (~57 MB compressed on itch.io) and Android ARM64 (~115 MB APK, API 24–33). Wove interactive coding trials (variables, primitives, String syntax, System.out.println), hero classes, elemental rune hunts, and touch/mobile combat directly into quest progression.',
+      whatBroke:
+        'Shipping a single Unity C# codebase across both WebGL desktop browsers and Android touchscreens caused movement-to-UI input bleed during coding quiz dialogs and Shader/compression bloat—resolved by locking player movement during dialogue/trial states and tuning asset/WebGL compression settings.',
+      whatIdDoDifferently:
+        'Modularize each programming topic (Java Basics, Data Types, Variables, Strings, Output) into ScriptableObject quest configs so new chapters and adaptive hint pools can expand without touching core gameplay scripts.',
+      stack: ['Unity', 'C#', '.NET Framework', 'ShaderLab', 'WebGL', 'Android APK'],
+      previewImage: cqHeroSelectImg,
+      gallery: [
+        {
+          src: cqHeroSelectImg,
+          label: 'Hero Class Selection',
+          caption:
+            'Opening hero selection screen allowing players to enter CodeQuest as Swordsman, Mage, or Archer.',
+        },
+        {
+          src: cqTrialImg,
+          label: 'Trial of the Water Rune',
+          caption:
+            'Interactive Java syntax trial testing String declaration quotes and capitalization with real-time hint feedback to claim Elemental Runes.',
+        },
+        {
+          src: cqArinImg,
+          label: 'Oak Woods & Mentor Arin',
+          caption:
+            'Dialogue tutorial in Oak Woods where mentor Arin introduces System.out.println() output examples alongside RPG storytelling.',
+        },
+        {
+          src: cqRunesImg,
+          label: 'Elemental Rune Trails',
+          caption:
+            'Platforming progression in Oak Woods featuring Fire, Air, and Ice runes with custom particle aura effects and mobile touch controls.',
+        },
+        {
+          src: cqQuestLogImg,
+          label: 'Quest Log HUD',
+          caption:
+            'Multi-step quest tracker ("Into the Skull Cave") guiding players to find the cavern, aid the Water Magician, and confront Night Borne.',
+        },
+        {
+          src: cqSkullCaveImg,
+          label: 'Skull Cave Boss Fight',
+          caption:
+            'Boss battle encounter in Skull Cave featuring Roran, the Water Magician, and the Night Borne with cooldown-based elemental abilities.',
+        },
+        {
+          src: cqDungeonImg,
+          label: 'Dungeon Necromancer',
+          caption:
+            'Dark dungeon encounter showcasing custom ShaderLab magic effects, animated combat abilities, and skill cooldown HUD.',
+        },
+        {
+          src: cqCombatImg,
+          label: 'Oak Woods Combat',
+          caption:
+            'Real-time melee & fire skill combat against skeleton enemies along the Oak Woods village path.',
+        },
+        {
+          src: cqGolemImg,
+          label: 'Cavern Stone Golem',
+          caption:
+            'Subterranean stone platformer level featuring rock golem combat and virtual touch D-pad / skill cluster for Android gameplay.',
+        },
+      ],
+      githubUrl: 'https://github.com/vibe-with-wyn/codequest-chronicles-of-code',
+      liveUrl: 'https://vibe-with-wyn.itch.io/codequest-chronicles-of-code',
+      videoUrl: '', // Paste gameplay walkthrough video URL here
+      demoNote: 'Playable on itch.io (WebGL) & Android APK · Unity 2022.3 LTS',
+    },
+    {
+      id: 'haraya',
+      title: 'Haraya — Private Safety & AI Legal Aid PWA',
+      category: 'AI & PWA',
+      featured: true,
+      period: '2026',
+      context: 'Privacy-First Safety PWA for Survivors in the Philippines · Live on Vercel',
+      role: 'Full-Stack & Security-Focused Developer',
+      badge: 'Live · AI + Zero-Knowledge PWA',
+      shortDesc:
+        'Stealthy offline-first safety PWA with Notes Disguise Mode, PBKDF2 + AES-GCM encrypted evidence locker, one-tap SOS, and a PII-sanitizing Gemini AI legal triage chatbot.',
+      problem:
+        'Survivors facing domestic abuse, stalking, or online sextortion in the Philippines risk retaliation if abusers inspect their phone history, hesitate to share sensitive details online due to privacy fears, and often lack reliable signal during emergencies.',
+      approach:
+        'Engineered a zero-knowledge React 18 PWA disguised as a Quick Notes checklist when installed, protected by a 6-digit PIN and instant Quick Exit redirect. Built a hybrid AI Legal Triage chatbot backed by Vercel Serverless Gemini endpoints (/api/chat) paired with client-side PII redaction (stripping PH mobile numbers, IDs, emails, and addresses before transmission), an offline legal template engine for RA 9262/9995/10175/11313, AES-256-GCM IndexedDB evidence encryption, and 4-language UI support (EN, TL, CEB, ILO).',
+      whatBroke:
+        'Sending raw survivor chat messages directly to an external LLM risked leaking phone numbers or identities, while spotty signal caused online-only API calls to stall. Introducing a mandatory client-side PiiSanitizer pass, multi-key/model Gemini fallback with an 8s timeout, and offline curated Philippine legal templates kept emergency guidance safe and responsive.',
+      whatIdDoDifferently:
+        'Add hardware-backed WebAuthn biometrics alongside the 6-digit PIN for faster stealth unlock under stress, and explore on-device small language models (WebGPU) so natural-language Q&A runs completely locally with zero network egress.',
+      stack: [
+        'React.js',
+        'PWA',
+        'Web Crypto API',
+        'IndexedDB',
+        'Gemini AI',
+        'Vercel',
+        'Vitest',
+      ],
+      previewImage: harayaLandingImg,
+      gallery: [
+        {
+          src: harayaLandingImg,
+          label: 'Safety Landing & Quick Exit',
+          caption:
+            'Entry view with instant Google Quick Exit banner, Hide in Notes camouflage toggle, 911/177 crisis alert bar, and 4-language switcher.',
+        },
+        {
+          src: harayaChatbotImg,
+          label: 'AI Legal Triage Chatbot',
+          caption:
+            'Hybrid Gemini + offline Philippine law assistant (RA 9262, RA 9995, RA 10175, RA 11313) with automatic client-side PII redaction across EN/TL/Bisaya.',
+        },
+        {
+          src: harayaDashboardImg,
+          label: 'Private Session & SOS',
+          caption:
+            'Offline-ready safety hub featuring one-tap emergency SOS dispatch (SMS with live GPS), locker shortcut, and private session isolation.',
+        },
+        {
+          src: harayaLockerImg,
+          label: 'AES-GCM Evidence Locker',
+          caption:
+            'Zero-knowledge IndexedDB storage (PBKDF2 + AES-256-GCM) for photos, voice memos, incident statements, and password-encrypted backups.',
+        },
+        {
+          src: harayaCamouflageImg,
+          label: 'Notes Camouflage Mode',
+          caption:
+            'Stealth Quick Notes disguise that masks the app as an everyday checklist and clears active triage chat state when hiding or locking.',
+        },
+        {
+          src: harayaHotlinesImg,
+          label: 'PH Emergency Hotlines',
+          caption:
+            'Verified 24/7 one-tap calling directory for 911 National Emergency, PNP WCPC (177), DSWD Crisis Line (1343), and PAO Free Legal Aid.',
+        },
+      ],
+      githubUrl: 'https://github.com/vibe-with-wyn',
+      liveUrl: 'https://haraya-eta.vercel.app/',
+      videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
+      demoNote: 'Live at haraya-eta.vercel.app · Stealth AI Safety PWA',
+    },
+    {
+      id: 'slime-dash',
+      title: 'Slime Dash — 2D Precision Platformer',
+      category: 'Game Dev',
+      featured: false,
+      period: '2025',
+      context: 'Unity 2D Pixel-Art Platformer · Mobile & WebGL (itch.io & GitHub)',
+      role: 'Solo Game & Physics Developer',
+      badge: 'itch.io · Unity & C#',
+      shortDesc:
+        'Fast-paced 2D pixel-art platformer built in Unity & C# where players guide a bouncing slime past cavern spikes, collect coins, hit checkpoints, and reach stage portals.',
+      problem:
+        'Precision 2D platformers feel sluggish on touchscreens when jump buffering, air control, and hazard forgiveness rely on rigid box colliders rather than forgiving game feel and clear checkpoint loops.',
+      approach:
+        'Engineered responsive C# 2D movement controllers with squash-and-stretch slime animations, floating stone platforms, spike hazards, coin collection tracking, a 3-heart survival & checkpoint respawn system, and animated shader/portal transitions built in Unity and deployed on itch.io.',
+      whatBroke:
+        'Early cavern jumps felt punishing when jumping a frame late off platform ledges and touch D-pad releases dropped horizontal momentum—fixed by tuning coyote-time / jump responsiveness, shrinking spike hitboxes slightly below visual sprites, and adding fair mid-level checkpoints.',
+      whatIdDoDifferently:
+        'Add speedrun level timers with local best-time splits per stage plus optional gamepad/keyboard rebinding cues alongside the mobile touch HUD.',
+      stack: ['Unity', 'C#', 'ShaderLab', 'WebGL', '2D Game Dev', 'itch.io'],
+      previewImage: sdTitleMenuImg,
+      gallery: [
+        {
+          src: sdTitleMenuImg,
+          label: 'Title Menu & Cave Setting',
+          caption:
+            'Dark cavern pixel-art opening menu with Start Game and interactive Tutorial entry.',
+        },
+        {
+          src: sdGameplay1Img,
+          label: 'Stage Start & HUD',
+          caption:
+            'Opening cavern stage showcasing the 3-heart lives HUD, coin counter, pause control, and mobile virtual directional/jump pads.',
+        },
+        {
+          src: sdGameplay2Img,
+          label: 'Squash Physics & Hazards',
+          caption:
+            'Expressive squash-and-stretch slime movement timing jumps over floor spikes toward stage coins.',
+        },
+        {
+          src: sdGameplay3Img,
+          label: 'Platforming & Checkpoints',
+          caption:
+            'Mid-stage floating stone chasm navigation with statue checkpoint markers.',
+        },
+        {
+          src: sdGameplay4Img,
+          label: 'Stage Exit Portal',
+          caption:
+            'Final stretch approaching the glowing blue teleportation portal after collecting stage coins.',
+        },
+      ],
+      githubUrl: 'https://github.com/vibe-with-wyn/slime-dash',
+      liveUrl: 'https://vibe-with-wyn.itch.io/slime-dash',
+      videoUrl: '', // Paste gameplay clip URL here
+      demoNote: 'Playable on itch.io · Source on GitHub',
+    },
+    {
       id: 'lactofeedmoo',
       title: 'LactoFeedMoo — Smart Dairy Management',
       category: 'Backend / API',
@@ -267,118 +497,6 @@ export const portfolioData = {
       liveUrl: '',
       videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
       demoNote: 'Java 25 + Spring Boot 4 · Farmer, Vet & Admin Portals',
-    },
-    {
-      id: 'haraya',
-      title: 'Haraya — Private Safety & AI Legal Aid PWA',
-      category: 'AI & PWA',
-      featured: true,
-      period: '2026',
-      context: 'Privacy-First Safety PWA for Survivors in the Philippines · Live on Vercel',
-      role: 'Full-Stack & Security-Focused Developer',
-      badge: 'Live · AI + Zero-Knowledge PWA',
-      shortDesc:
-        'Stealthy offline-first safety PWA with Notes Disguise Mode, PBKDF2 + AES-GCM encrypted evidence locker, one-tap SOS, and a PII-sanitizing Gemini AI legal triage chatbot.',
-      problem:
-        'Survivors facing domestic abuse, stalking, or online sextortion in the Philippines risk retaliation if abusers inspect their phone history, hesitate to share sensitive details online due to privacy fears, and often lack reliable signal during emergencies.',
-      approach:
-        'Engineered a zero-knowledge React 18 PWA disguised as a Quick Notes checklist when installed, protected by a 6-digit PIN and instant Quick Exit redirect. Built a hybrid AI Legal Triage chatbot backed by Vercel Serverless Gemini endpoints (/api/chat) paired with client-side PII redaction (stripping PH mobile numbers, IDs, emails, and addresses before transmission), an offline legal template engine for RA 9262/9995/10175/11313, AES-256-GCM IndexedDB evidence encryption, and 4-language UI support (EN, TL, CEB, ILO).',
-      whatBroke:
-        'Sending raw survivor chat messages directly to an external LLM risked leaking phone numbers or identities, while spotty signal caused online-only API calls to stall. Introducing a mandatory client-side PiiSanitizer pass, multi-key/model Gemini fallback with an 8s timeout, and offline curated Philippine legal templates kept emergency guidance safe and responsive.',
-      whatIdDoDifferently:
-        'Add hardware-backed WebAuthn biometrics alongside the 6-digit PIN for faster stealth unlock under stress, and explore on-device small language models (WebGPU) so natural-language Q&A runs completely locally with zero network egress.',
-      stack: [
-        'React.js',
-        'PWA',
-        'Web Crypto API',
-        'IndexedDB',
-        'Gemini AI',
-        'Vercel',
-        'Vitest',
-      ],
-      previewImage: harayaLandingImg,
-      gallery: [
-        {
-          src: harayaLandingImg,
-          label: 'Safety Landing & Quick Exit',
-          caption:
-            'Entry view with instant Google Quick Exit banner, Hide in Notes camouflage toggle, 911/177 crisis alert bar, and 4-language switcher.',
-        },
-        {
-          src: harayaChatbotImg,
-          label: 'AI Legal Triage Chatbot',
-          caption:
-            'Hybrid Gemini + offline Philippine law assistant (RA 9262, RA 9995, RA 10175, RA 11313) with automatic client-side PII redaction across EN/TL/Bisaya.',
-        },
-        {
-          src: harayaDashboardImg,
-          label: 'Private Session & SOS',
-          caption:
-            'Offline-ready safety hub featuring one-tap emergency SOS dispatch (SMS with live GPS), locker shortcut, and private session isolation.',
-        },
-        {
-          src: harayaLockerImg,
-          label: 'AES-GCM Evidence Locker',
-          caption:
-            'Zero-knowledge IndexedDB storage (PBKDF2 + AES-256-GCM) for photos, voice memos, incident statements, and password-encrypted backups.',
-        },
-        {
-          src: harayaCamouflageImg,
-          label: 'Notes Camouflage Mode',
-          caption:
-            'Stealth Quick Notes disguise that masks the app as an everyday checklist and clears active triage chat state when hiding or locking.',
-        },
-        {
-          src: harayaHotlinesImg,
-          label: 'PH Emergency Hotlines',
-          caption:
-            'Verified 24/7 one-tap calling directory for 911 National Emergency, PNP WCPC (177), DSWD Crisis Line (1343), and PAO Free Legal Aid.',
-        },
-      ],
-      githubUrl: 'https://github.com/vibe-with-wyn',
-      liveUrl: 'https://haraya-eta.vercel.app/',
-      videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
-      demoNote: 'Live at haraya-eta.vercel.app · Stealth AI Safety PWA',
-    },
-    {
-      id: 'placeholder-inventory-pos',
-      title: 'Smart Inventory & POS Suite',
-      category: 'Full-Stack',
-      featured: false,
-      isPlaceholder: true,
-      period: 'Sample Slot',
-      context: 'Placeholder Project — Swap with a real business/freelance repo',
-      role: 'Full-Stack Developer',
-      badge: 'Placeholder',
-      shortDesc:
-        'Sample slot for a retail inventory & point-of-sale system tracking real-time SKU stock levels, reorder alerts, and offline checkout queues.',
-      problem:
-        'Replace this placeholder with the real stock-tracking bottleneck, reconciliation mismatch, or checkout delay your system solved.',
-      approach:
-        'Explain why you designed the transactional React + PostgreSQL/REST schema with optimistic UI updates and low-stock triggers.',
-      whatBroke:
-        'Describe a concurrency race condition, stock deduction bug, or receipt formatting edge case you hit and resolved.',
-      whatIdDoDifferently:
-        'Share one v2 architectural upgrade such as barcode scanner shortcuts, multi-branch stock transfers, or audit trail snapshots.',
-      stack: ['React.js', 'Java', 'Spring Boot', 'PostgreSQL', 'REST API'],
-      previewImage: inventoryPosPreview,
-      gallery: [
-        {
-          src: inventoryPosPreview,
-          label: 'POS Checkout & Stock',
-          caption: 'Retail SKU inventory & checkout suite mockup.',
-        },
-        {
-          src: null,
-          label: 'Reorder Alerts',
-          caption: 'Add low-stock alert or receipt printer view screenshot here.',
-          placeholderTitle: 'Add Stock & Receipt View',
-        },
-      ],
-      githubUrl: 'https://github.com/vibe-with-wyn',
-      liveUrl: '',
-      videoUrl: '',
-      demoNote: 'Placeholder — Replace with your repo',
     },
   ],
 
@@ -631,23 +749,42 @@ export const portfolioData = {
     {
       title: 'Cisco Networking Academy (NetAcad): Network Technician Career Path',
       issuer: 'Cisco Networking Academy',
-      date: 'Certified',
-      badge: '6 Completed Modules',
+      date: 'January – February 2025',
+      badge: '5 Verified Certificates',
       kind: 'training',
       gallery: [
         {
-          src: null,
-          label: 'NetAcad Certificate',
-          caption: 'Cisco NetAcad Network Technician Career Path certificate placeholder.',
+          src: ciscoNetworkingBasics,
+          label: 'Networking Basics',
+          caption: 'Cisco NetAcad — Networking Basics (Completed Feb 5, 2025).',
         },
         {
-          src: null,
-          label: 'Course Badges',
-          caption: 'Completed 6 NetAcad module badges placeholder.',
+          src: ciscoDevicesConfig,
+          label: 'Devices & Configuration',
+          caption:
+            'Cisco NetAcad — Networking Devices and Initial Configuration (Completed Feb 9, 2025).',
+        },
+        {
+          src: ciscoAddressing,
+          label: 'Addressing & Troubleshooting',
+          caption:
+            'Cisco NetAcad — Network Addressing and Basic Troubleshooting (Completed Feb 10, 2025).',
+        },
+        {
+          src: ciscoIoTCourse,
+          label: 'IoT & Digital Transformation',
+          caption:
+            'Cisco NetAcad — Introduction to IoT and Digital Transformation (Completed Jan 26, 2025).',
+        },
+        {
+          src: ciscoIoTCredential,
+          label: 'Verified IoT Credential',
+          caption:
+            'Cisco Networking Academy Student Level Credential & QR Verification — Introduction to Internet of Things (Issued Jan 26, 2025).',
         },
       ],
       detail:
-        'Completed 6 modules covering Computer Networking, Device Configuration, Network Addressing, Security, IoT, and Troubleshooting.',
+        'Completed Cisco Networking Academy training covering Networking Basics, Networking Devices & Initial Configuration, Network Addressing & Troubleshooting, and IoT & Digital Transformation.',
     },
     {
       title: 'First Honor Awardee — Academic Excellence Standing (GPA: 1.08)',
