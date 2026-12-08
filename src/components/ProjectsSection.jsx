@@ -1,9 +1,214 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronDown, ChevronUp, Code2, Search, Layers } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Code2,
+  Images,
+  Layers,
+  Search,
+} from 'lucide-react';
 import GitHubContributions from './GitHubContributions';
 
 const categories = ['All', 'Full-Stack', 'AI & PWA', 'Backend / API'];
 const INITIAL_VISIBLE_COUNT = 4;
+
+function getProjectSlides(project) {
+  if (Array.isArray(project.gallery) && project.gallery.length > 0) {
+    return project.gallery;
+  }
+  if (project.previewImage) {
+    return [{ src: project.previewImage, label: 'System Overview' }];
+  }
+  return [];
+}
+
+function ProjectCard({ project, onOpenProject }) {
+  const slides = useMemo(() => getProjectSlides(project), [project]);
+  const [slideIdx, setSlideIdx] = useState(0);
+  const currentSlide = slides[slideIdx] || slides[0];
+  const hasMultipleSlides = slides.length > 1;
+
+  const handleOpen = (e) => {
+    // Allow Ctrl/Cmd/Middle-click to open in a new tab naturally
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    onOpenProject?.(project.id);
+  };
+
+  const prevSlide = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const nextSlide = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setSlideIdx((prev) => (prev + 1) % slides.length);
+  };
+
+  return (
+    <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] transition-all duration-200 ease-snappy hover:-translate-y-[1.5px] hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/12 dark:hover:border-blue-400/80 dark:hover:shadow-blue-500/15">
+      {/* Subtle ambient top-right blue glow on hover */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 -right-20 h-44 w-44 rounded-full bg-blue-500/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100 dark:bg-blue-400/15"
+      />
+
+      <div className="relative">
+        {/* Multi-image interactive visual banner */}
+        {currentSlide && (
+          <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-slate-100 dark:bg-[#0b101b]">
+            <a
+              href={`/projects/${project.id}`}
+              onClick={handleOpen}
+              aria-label={`Open ${project.title} case study`}
+              className="block h-full w-full"
+            >
+              {currentSlide.src ? (
+                <img
+                  src={currentSlide.src}
+                  alt={`${project.title} — ${currentSlide.label || 'System preview'}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-contain object-center transition-opacity duration-200 group-hover:opacity-95"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center bg-[#0b101b] bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.16),transparent_60%)] px-6 text-center">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
+                    <Images className="h-5 w-5" />
+                  </span>
+                  <p className="mt-2.5 text-xs font-semibold text-white">
+                    {currentSlide.placeholderTitle || 'Add Screenshot'}
+                  </p>
+                  {currentSlide.caption && (
+                    <p className="mt-1 max-w-xs text-[11px] leading-snug text-slate-400">
+                      {currentSlide.caption}
+                    </p>
+                  )}
+                </div>
+              )}
+            </a>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-11 bg-gradient-to-t from-black/40 to-transparent"
+            />
+
+            {/* Screen label + slide count pills */}
+            <div className="pointer-events-none absolute right-3 bottom-2.5 left-3 flex items-center justify-between gap-2">
+              <span className="font-mono-code max-w-[65%] truncate rounded-full border border-white/15 bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+                {currentSlide.label || 'Preview'}
+              </span>
+
+              {hasMultipleSlides && (
+                <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/15 bg-black/65 px-2 py-1 backdrop-blur-sm">
+                  {slides.map((s, idx) => (
+                    <button
+                      key={`${s.label || idx}`}
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSlideIdx(idx);
+                      }}
+                      aria-label={`View screenshot ${idx + 1}: ${s.label || 'Preview'}`}
+                      className={`h-1.5 rounded-full transition-all duration-150 ${
+                        idx === slideIdx ? 'w-3.5 bg-blue-400' : 'w-1.5 bg-white/45 hover:bg-white/75'
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {hasMultipleSlides && (
+              <>
+                <button
+                  type="button"
+                  onClick={prevSlide}
+                  aria-label="Previous project screenshot"
+                  className="absolute top-1/2 left-2.5 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white opacity-85 backdrop-blur-sm transition-all duration-150 hover:bg-blue-600 md:opacity-0 md:group-hover:opacity-100"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextSlide}
+                  aria-label="Next project screenshot"
+                  className="absolute top-1/2 right-2.5 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white opacity-85 backdrop-blur-sm transition-all duration-150 hover:bg-blue-600 md:opacity-0 md:group-hover:opacity-100"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </>
+            )}
+          </div>
+        )}
+
+        <a
+          href={`/projects/${project.id}`}
+          onClick={handleOpen}
+          className="block px-6 pt-5 no-underline"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono-code text-[11px] font-medium text-blue-500">
+              {project.category} · {project.period}
+            </span>
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-200 ${
+                project.isPlaceholder
+                  ? 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] group-hover:border-blue-500/40 group-hover:text-blue-500'
+                  : 'bg-blue-500/10 text-blue-500 group-hover:bg-blue-500/20'
+              }`}
+            >
+              {project.badge}
+            </span>
+          </div>
+
+          <h3 className="font-display mt-3 text-xl font-bold text-[var(--text-primary)] transition-colors duration-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+            {project.title}
+          </h3>
+          <p className="mt-1 text-xs font-medium text-[var(--text-secondary)]">{project.role}</p>
+
+          <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {project.shortDesc}
+          </p>
+        </a>
+      </div>
+
+      <a
+        href={`/projects/${project.id}`}
+        onClick={handleOpen}
+        className="relative mt-5 block px-6 pb-6 no-underline"
+      >
+        <div className="flex flex-wrap gap-1.5">
+          {project.stack.map((tech) => (
+            <span
+              key={tech}
+              className="font-mono-code rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] text-[var(--text-secondary)] transition-colors duration-200 group-hover:border-blue-500/30 group-hover:text-[var(--text-primary)]"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold text-blue-500 transition-colors duration-200 group-hover:border-blue-500/25">
+          <span className="inline-flex items-center gap-1.5">
+            <Layers className="h-3.5 w-3.5" />
+            View project{hasMultipleSlides ? ` · ${slides.length} screens` : ''}
+          </span>
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all duration-200 ease-snappy group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
+            <ArrowUpRight className="h-4 w-4" />
+          </span>
+        </div>
+      </a>
+    </article>
+  );
+}
 
 export default function ProjectsSection({ projects, githubUrl, githubHandle, onOpenProject }) {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -127,95 +332,9 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
           <>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               {visibleProjects.map((project) => (
-              <a
-                key={project.id}
-                href={`/projects/${project.id}`}
-                onClick={(e) => {
-                  // Allow Ctrl/Cmd/Middle-click to open in a new tab naturally
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-                  e.preventDefault();
-                  onOpenProject?.(project.id);
-                }}
-                className="group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] no-underline transition-all duration-200 ease-snappy hover:-translate-y-[1.5px] hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/12 dark:hover:border-blue-400/80 dark:hover:shadow-blue-500/15"
-              >
-                {/* Subtle ambient top-right blue glow on hover */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-20 -right-20 h-44 w-44 rounded-full bg-blue-500/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100 dark:bg-blue-400/15"
-                />
-
-                <div className="relative">
-                  {/* System / App Visual Mockup Banner (danielzanbaltazar.com inspired) */}
-                  {project.previewImage && (
-                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#0b101b]">
-                      <img
-                        src={project.previewImage}
-                        alt={`${project.title} system preview`}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/35 to-transparent"
-                      />
-                    </div>
-                  )}
-
-                  <div className="px-6 pt-5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono-code text-[11px] font-medium text-blue-500">
-                        {project.category} · {project.period}
-                      </span>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-200 ${
-                          project.isPlaceholder
-                            ? 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] group-hover:border-blue-500/40 group-hover:text-blue-500'
-                            : 'bg-blue-500/10 text-blue-500 group-hover:bg-blue-500/20'
-                        }`}
-                      >
-                        {project.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display mt-3 text-xl font-bold text-[var(--text-primary)] transition-colors duration-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 text-xs font-medium text-[var(--text-secondary)]">
-                      {project.role}
-                    </p>
-
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {project.shortDesc}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="relative mt-5 px-6 pb-6">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="font-mono-code rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] text-[var(--text-secondary)] transition-colors duration-200 group-hover:border-blue-500/30 group-hover:text-[var(--text-primary)]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold text-blue-500 transition-colors duration-200 group-hover:border-blue-500/25">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Layers className="h-3.5 w-3.5" />
-                      View project
-                    </span>
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all duration-200 ease-snappy group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
+                <ProjectCard key={project.id} project={project} onOpenProject={onOpenProject} />
+              ))}
+            </div>
 
             {hasMore && (
               <div className="mt-7 flex justify-center">

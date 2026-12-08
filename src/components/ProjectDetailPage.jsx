@@ -1,11 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Images,
   Layers,
   AlertCircle,
   Cpu,
+  Maximize2,
   Wrench,
   Lightbulb,
   Play,
@@ -15,6 +19,16 @@ import {
 } from 'lucide-react';
 import TechIcon from './TechIcon';
 
+function getProjectSlides(project) {
+  if (Array.isArray(project.gallery) && project.gallery.length > 0) {
+    return project.gallery;
+  }
+  if (project.previewImage) {
+    return [{ src: project.previewImage, label: 'System Overview' }];
+  }
+  return [];
+}
+
 export default function ProjectDetailPage({
   project,
   nextProject,
@@ -23,12 +37,35 @@ export default function ProjectDetailPage({
   onContactClick,
 }) {
   const [previewMode, setPreviewMode] = useState(null); // null | 'live' | 'video'
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const previewRef = useRef(null);
+
+  const slides = useMemo(() => getProjectSlides(project), [project]);
+  const currentSlide = slides[slideIdx] || slides[0];
+  const hasMultipleSlides = slides.length > 1;
 
   useEffect(() => {
     setPreviewMode(null);
+    setSlideIdx(0);
+    setLightboxOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [project.id]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setLightboxOpen(false);
+      } else if (e.key === 'ArrowRight' && hasMultipleSlides) {
+        setSlideIdx((prev) => (prev + 1) % slides.length);
+      } else if (e.key === 'ArrowLeft' && hasMultipleSlides) {
+        setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxOpen, hasMultipleSlides, slides.length]);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
@@ -184,9 +221,24 @@ export default function ProjectDetailPage({
               <X className="h-3.5 w-3.5" />
             </button>
           ) : (
-            <span className="font-mono-code shrink-0 text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
-              System Preview
-            </span>
+            <div className="flex items-center gap-2.5">
+              {hasMultipleSlides && (
+                <span className="font-mono-code shrink-0 text-[10px] font-semibold uppercase tracking-wider text-blue-500">
+                  {slideIdx + 1} / {slides.length} · {currentSlide?.label}
+                </span>
+              )}
+              {currentSlide?.src && (
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label="Expand screenshot"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-[10px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-blue-500/40 hover:text-[var(--text-primary)]"
+                >
+                  <Maximize2 className="h-3 w-3" />
+                  <span className="hidden sm:inline">Expand</span>
+                </button>
+              )}
+            </div>
           )}
         </div>
 
@@ -234,13 +286,109 @@ export default function ProjectDetailPage({
               recording is ready.
             </p>
           </div>
-        ) : project.previewImage ? (
-          <img
-            src={project.previewImage}
-            alt={`${project.title} preview`}
-            decoding="async"
-            className="aspect-[16/9] w-full object-cover"
-          />
+        ) : currentSlide ? (
+          <div>
+            <div className="relative bg-slate-100 dark:bg-[#0b101b]">
+              {currentSlide.src ? (
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label={`Inspect ${currentSlide.label || project.title} full screen`}
+                  className="group relative block w-full cursor-zoom-in overflow-hidden focus:outline-none"
+                >
+                  <img
+                    src={currentSlide.src}
+                    alt={`${project.title} — ${currentSlide.label || 'System preview'}`}
+                    decoding="async"
+                    className="mx-auto block h-auto max-h-[600px] w-full object-contain transition-opacity duration-200 group-hover:opacity-95"
+                  />
+                </button>
+              ) : (
+                <div className="flex aspect-[16/9] w-full flex-col items-center justify-center bg-[#0b101b] bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.16),transparent_60%)] px-6 text-center">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
+                    <Images className="h-6 w-6" />
+                  </span>
+                  <p className="mt-3 text-sm font-bold text-white">
+                    {currentSlide.placeholderTitle || 'Add Screenshot Slot'}
+                  </p>
+                  {currentSlide.caption && (
+                    <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-400">
+                      {currentSlide.caption}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {hasMultipleSlides && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)
+                    }
+                    aria-label="Previous screenshot"
+                    className="absolute top-1/2 left-3 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-blue-600"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSlideIdx((prev) => (prev + 1) % slides.length)}
+                    aria-label="Next screenshot"
+                    className="absolute top-1/2 right-3 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-blue-600"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {(currentSlide.caption || hasMultipleSlides) && (
+              <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-4">
+                {currentSlide.caption && (
+                  <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                    <span className="font-semibold text-[var(--text-primary)]">
+                      {currentSlide.label}:{' '}
+                    </span>
+                    {currentSlide.caption}
+                  </p>
+                )}
+
+                {hasMultipleSlides && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {slides.map((s, idx) => {
+                      const active = idx === slideIdx;
+                      return (
+                        <button
+                          key={`${s.label || idx}`}
+                          type="button"
+                          onClick={() => setSlideIdx(idx)}
+                          className={`inline-flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-left text-[11px] font-semibold transition-all duration-150 ${
+                            active
+                              ? 'border-blue-500 bg-blue-500/10 text-blue-500'
+                              : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-blue-500/40 hover:text-[var(--text-primary)]'
+                          }`}
+                        >
+                          {s.src ? (
+                            <img
+                              src={s.src}
+                              alt=""
+                              className="h-6 w-10 rounded border border-black/15 object-cover object-top"
+                            />
+                          ) : (
+                            <span className="inline-flex h-6 w-10 items-center justify-center rounded border border-dashed border-[var(--border-subtle)] text-[9px] text-[var(--text-secondary)]">
+                              Slot
+                            </span>
+                          )}
+                          <span>{s.label || `Screen ${idx + 1}`}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         ) : (
           <div className="relative overflow-hidden px-6 py-12 sm:px-12 sm:py-16">
             <div
@@ -392,6 +540,71 @@ export default function ProjectDetailPage({
           </div>
         </a>
       </nav>
+
+      {/* Fullscreen Lightbox for Detailed Screenshot Inspection */}
+      {lightboxOpen && currentSlide?.src && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.title} screenshot viewer`}
+          onClick={() => setLightboxOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-8"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b101b] shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 text-white">
+              <div className="min-w-0">
+                <p className="font-mono-code truncate text-[11px] font-semibold uppercase tracking-wider text-blue-400">
+                  {project.title} · {currentSlide.label} ({slideIdx + 1}/{slides.length})
+                </p>
+                {currentSlide.caption && (
+                  <p className="mt-0.5 truncate text-xs text-slate-300">{currentSlide.caption}</p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close lightbox"
+                className="ml-4 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:bg-white/15"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="relative flex flex-1 items-center justify-center overflow-auto p-3 sm:p-5">
+              <img
+                src={currentSlide.src}
+                alt={`${project.title} — ${currentSlide.label || 'Screenshot'}`}
+                className="max-h-[75vh] w-auto max-w-full rounded-xl object-contain"
+              />
+              {hasMultipleSlides && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)
+                    }
+                    aria-label="Previous screenshot"
+                    className="absolute top-1/2 left-4 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white hover:bg-blue-600"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSlideIdx((prev) => (prev + 1) % slides.length)}
+                    aria-label="Next screenshot"
+                    className="absolute top-1/2 right-4 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white hover:bg-blue-600"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

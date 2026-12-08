@@ -1,7 +1,15 @@
 import avatarWebp from '../assets/profile.webp';
 import cutoutWebp from '../assets/profile-without-bg.webp';
-import swineDssPreview from '../assets/projects/swinefattening-dss.webp';
-import intelliswinePreview from '../assets/projects/intelliswine.webp';
+import swineDashboardImg from '../assets/projects/swinefattening/dashboard.webp';
+import swineGrowthImg from '../assets/projects/swinefattening/growth-analytics.webp';
+import swineFeedingPlanImg from '../assets/projects/swinefattening/feeding-plan.webp';
+import swinePenCapacityImg from '../assets/projects/swinefattening/pen-capacity.webp';
+import swineLogbookImg from '../assets/projects/swinefattening/logbook.webp';
+import swineOfflineSyncImg from '../assets/projects/swinefattening/offline-sync.webp';
+import swineFeedReorderImg from '../assets/projects/swinefattening/feed-reorder.webp';
+import swineAdminImg from '../assets/projects/swinefattening/admin-overview.webp';
+import intelliswineMonitoringImg from '../assets/projects/intelliswine/monitoring-alerts.webp';
+import intelliswineAnalyticsImg from '../assets/projects/intelliswine/growth-analytics.webp';
 import enterpriseApiPreview from '../assets/projects/enterprise-api.webp';
 import scholarPortalPreview from '../assets/projects/scholar-portal.webp';
 import inventoryPosPreview from '../assets/projects/inventory-pos.webp';
@@ -49,26 +57,85 @@ export const portfolioData = {
       title: 'SwineFattening Decision Support System',
       category: 'Full-Stack',
       featured: true,
-      period: '2025 – Present',
+      period: '2025 – 2026',
       context: 'BSIT Capstone Project & USTP 10-Week Startup Incubation · Barangay Balubal, CDO',
       role: 'Team Leader & Lead Full-Stack Developer',
-      badge: '1.00 Startup Lab Grade',
+      badge: 'Live · 1.00 Startup Lab',
       shortDesc:
-        'Offline-first Progressive Web App (PWA) digitizing farm tracking and automating feeding and growth analytics without needing constant internet access.',
+        'Offline-first Progressive Web App (PWA) & Decision Support System with Gompertz growth projection, adaptive feeding plans, PAES 401 pen capacity checks, and market-readiness analytics.',
       problem:
-        'Swine farmers in Barangay Balubal relied on paper notebooks and mental estimates to track feed consumption and pig weight—and because farm areas had spotty mobile signal, standard cloud-only web apps would fail right inside the piggery.',
+        'Smallholder and semi-commercial swine raisers in Barangay Balubal relied on paper notebooks, wall calendars, and visual estimates (tantiya) to track feed rations and weight—causing pen overcrowding, feed waste, missed ADG/FCR visibility, and frequent signal drops inside rural barns.',
       approach:
-        'Chose an offline-first Progressive Web App (PWA) in React paired with a Java (Spring Boot) REST API, PostgreSQL, and Flyway migrations—allowing farmers to log weights and feed rations offline on any phone while syncing and computing decision-support analytics once back online.',
+        'Evolved from our earlier IntelliSwine prototype—replacing AI estimation with calibrated mathematical Gompertz growth modeling and rebuilding into an offline-first React 19 PWA + Java 21 (Spring Boot) + PostgreSQL system on Render and Vercel. Added IndexedDB local sync queues alongside PAES 401:2001 pen capacity rules and PCAARRD/BAI/NRC adaptive feeding targets.',
       whatBroke:
-        'Mid-development, concurrent offline edits and evolving database tables caused sync mismatches across teammates’ local environments. Introducing strict Flyway versioned migrations and an ordered client-side sync queue stabilized both team sprints and field syncing.',
+        'Mid-development, concurrent offline edits clashed with evolving schemas across teammates’ environments. During N = 60 field testing in Balubal, functionality & offline reliability scored 84.40% (M = 4.22, Strongly Agree), while a 54.04 SUS score revealed first-time digital onboarding friction for rural farmers. Introducing strict Flyway versioned migrations and an ordered IndexedDB upload queue stabilized multi-device syncing.',
       whatIdDoDifferently:
-        'In v2, I would design idempotency keys and conflict-resolution timestamps into the offline payload schema from day one rather than retrofitting them after the online CRUD endpoints were already built.',
-      stack: ['Java', 'Spring Boot', 'React.js', 'PostgreSQL', 'PWA', 'Flyway'],
-      previewImage: swineDssPreview,
+        'In v2, I would design idempotency keys and conflict-resolution timestamps into the offline IndexedDB schema from day one, and add a guided Bisaya/Cebuano onboarding walkthrough, Bluetooth scale integration, and least-cost feed formulation.',
+      stack: [
+        'Java',
+        'Spring Boot',
+        'React.js',
+        'PostgreSQL',
+        'PWA',
+        'IndexedDB',
+        'Flyway',
+        'JWT',
+      ],
+      previewImage: swineDashboardImg,
+      gallery: [
+        {
+          src: swineDashboardImg,
+          label: 'Farmer Overview',
+          caption:
+            'Real-time batch summary showing average weight, ADG, ADFI, FCR, mortality rate, and pen-level comparisons.',
+        },
+        {
+          src: swineGrowthImg,
+          label: 'Gompertz Growth Curve',
+          caption:
+            'Pen-level Gompertz weight projection curve comparing actual scale weights against target bands across starter, grower, and finisher stages.',
+        },
+        {
+          src: swineFeedingPlanImg,
+          label: 'Adaptive Feeding Plan',
+          caption:
+            'Stage-by-stage nutrition breakdown (Pre-Starter, Starter, Grower, Finisher) with CP%, ME kcal targets, and 50kg sack requirements.',
+        },
+        {
+          src: swineFeedReorderImg,
+          label: 'Performance & Reorder Guide',
+          caption:
+            'Pen performance bar chart, feed stage distribution, and 7-day feed supply & bodega reorder shortage alerts.',
+        },
+        {
+          src: swinePenCapacityImg,
+          label: 'PAES 401 Pen Capacity',
+          caption:
+            'Top-down interactive pig pen visualizer enforcing PAES 401:2001 floor-space allowances (0.35 / 0.55 / 0.75 m² per head) to prevent overcrowding.',
+        },
+        {
+          src: swineLogbookImg,
+          label: 'Daily Farm Logbook',
+          caption:
+            'Low-friction mobile workflow for logging daily feeding, sample weights, mortality, deworming, and vaccination events offline.',
+        },
+        {
+          src: swineOfflineSyncImg,
+          label: 'Offline Sync Queue',
+          caption:
+            'IndexedDB local-first queue storing barn records with type filters and automatic upload synchronization once signal returns.',
+        },
+        {
+          src: swineAdminImg,
+          label: 'Admin & Standards Control',
+          caption:
+            'Platform Support & Maintenance control panel for managing farmer accounts, feeding rules, genetics profiles, and audit trails.',
+        },
+      ],
       githubUrl: 'https://github.com/vibe-with-wyn',
-      liveUrl: '',
+      liveUrl: 'https://swinefattening.app/',
       videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
-      demoNote: 'Capstone & Startup Incubation',
+      demoNote: 'Live at swinefattening.app · BSIT Capstone & Incubation',
     },
     {
       id: 'intelliswine',
@@ -76,25 +143,40 @@ export const portfolioData = {
       category: 'AI & PWA',
       featured: true,
       period: 'April 2026',
-      context: 'Google Developer Groups (GDG) On Campus – USTP · "INNOVATE: A Solution Challenge"',
+      context:
+        'GDG On Campus – USTP "INNOVATE: A Solution Challenge" · Predecessor to SwineFattening',
       role: 'Team Leader & Lead Full-Stack Developer',
       badge: '2nd Runner-Up · GDG USTP',
       shortDesc:
-        'AI-assisted monitoring app that tracks pig growth and sends early alerts for growth delays, helping farmers prevent production losses.',
+        'Early AI-assisted prototype that inspired SwineFattening—focused on tracking pig growth, rule-based monitoring signals, and early delay & mortality alerts with a streamlined feature set.',
       problem:
         'Smallholder swine raisers often notice growth delays only near market day—after weeks of feed have already been wasted on underperforming batches without early intervention.',
       approach:
-        'Built an AI-assisted monitoring workflow in React + RESTful APIs that compares logged growth curves against expected stage benchmarks and triggers clear, early-warning alerts for delayed pigs.',
+        'Built a focused online MVP in React + RESTful APIs using AI-assisted monitoring and rule-based alerts across core modules (Dashboard, Tasks, Production Logs, Analytics, Monitoring & Alerts, Batches, Health Records). Testing this lean scope later guided our full SwineFattening rebuild with calibrated Gompertz curves and offline PWA support.',
       whatBroke:
-        'Under GDG Solution Challenge deadlines, noisy or incomplete weight entries initially triggered false-positive delay alerts, and trying to ship too many dashboard widgets risked breaking our live demo flow—forcing us to tighten input validation and ruthlessly trim non-essential screens.',
+        'Under GDG Solution Challenge deadlines, noisy or incomplete weight entries initially triggered false-positive delay alerts, and trying to pack advanced feed formulation or pen capacity calculators risked breaking our live pitch—forcing us to focus strictly on high-signal growth & mortality alerts.',
       whatIdDoDifferently:
-        'I would decouple the anomaly-scoring logic into a dedicated background evaluation service with synthetic edge-case test datasets upfront, making threshold tuning much faster before live judging.',
+        'In the evolution to SwineFattening, we applied these lessons directly: replacing black-box AI growth predictions with transparent mathematical Gompertz curves, adding offline-first IndexedDB storage for rural barns, and expanding into adaptive feed mixing and PAES 401 pen planning.',
       stack: ['React.js', 'RESTful APIs', 'AI Integration', 'JavaScript'],
-      previewImage: intelliswinePreview,
+      previewImage: intelliswineMonitoringImg,
+      gallery: [
+        {
+          src: intelliswineMonitoringImg,
+          label: 'Monitoring & Alerts',
+          caption:
+            'Rule-based monitoring signals for herd uniformity (92%), pen space allocation (0.78 sqm/pig), mortality rate, and critical growth-lag alerts.',
+        },
+        {
+          src: intelliswineAnalyticsImg,
+          label: 'AI Growth Analytics',
+          caption:
+            'Early prototype weight curve tracking actual batch weigh-ins (Day 38, 62.8 kg avg) against expected target market trajectories.',
+        },
+      ],
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: '',
       videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
-      demoNote: 'GDG Solution Challenge Entry',
+      demoNote: 'GDG Solution Challenge Prototype (Predecessor to SwineFattening)',
     },
     {
       id: 'placeholder-api',
@@ -118,6 +200,19 @@ export const portfolioData = {
         'Share one architectural improvement (e.g., integration test containers, rate limiting, or cleaner DTO boundaries) you would apply in v2.',
       stack: ['C#', 'ASP.NET Core', 'SQL Server', 'Redis', 'JWT', 'Brevo Email API'],
       previewImage: enterpriseApiPreview,
+      gallery: [
+        {
+          src: enterpriseApiPreview,
+          label: 'API Architecture',
+          caption: 'Swagger / REST service visual preview.',
+        },
+        {
+          src: null,
+          label: 'Auth & Caching Flow',
+          caption: 'Add JWT + Redis flow or Swagger screenshot when swapping this slot.',
+          placeholderTitle: 'Add Endpoint / Schema Screenshot',
+        },
+      ],
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: '',
       videoUrl: '',
@@ -145,6 +240,19 @@ export const portfolioData = {
         'Share what you would refactor or re-architect today if you rebuilt this project from scratch.',
       stack: ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3'],
       previewImage: scholarPortalPreview,
+      gallery: [
+        {
+          src: scholarPortalPreview,
+          label: 'Portal Overview',
+          caption: 'Scholar events & announcement portal preview.',
+        },
+        {
+          src: null,
+          label: 'Attendance Module',
+          caption: 'Add attendance table or mobile check-in screenshot here.',
+          placeholderTitle: 'Add Attendance View Screenshot',
+        },
+      ],
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: '',
       videoUrl: '',
@@ -172,6 +280,19 @@ export const portfolioData = {
         'Share one v2 architectural upgrade such as barcode scanner shortcuts, multi-branch stock transfers, or audit trail snapshots.',
       stack: ['React.js', 'Java', 'Spring Boot', 'PostgreSQL', 'REST API'],
       previewImage: inventoryPosPreview,
+      gallery: [
+        {
+          src: inventoryPosPreview,
+          label: 'POS Checkout & Stock',
+          caption: 'Retail SKU inventory & checkout suite mockup.',
+        },
+        {
+          src: null,
+          label: 'Reorder Alerts',
+          caption: 'Add low-stock alert or receipt printer view screenshot here.',
+          placeholderTitle: 'Add Stock & Receipt View',
+        },
+      ],
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: '',
       videoUrl: '',
