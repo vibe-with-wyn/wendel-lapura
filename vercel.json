@@ -10,7 +10,16 @@
       ]
     },
     {
-      "source": "/(favicon\\.png|Wendel_Lapura_Resume\\.pdf)",
+      "source": "/(sw\\.js|registerSW\\.js|manifest\\.webmanifest|workbox-.*\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(favicon\\.png|apple-touch-icon\\.png|pwa-.*\\.png|Wendel_Lapura_Resume\\.pdf)",
       "headers": [
         {
           "key": "Cache-Control",
