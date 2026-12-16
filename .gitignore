@@ -5,6 +5,7 @@ node_modules/
 dist/
 dist-ssr/
 _raw_assets_archive/
+graphify-out/
 
 # Local environment variables (e.g., future AI chatbot / Brevo API keys)
 .env

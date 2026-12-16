@@ -9,12 +9,147 @@ import {
   ChevronLeft,
   ChevronRight,
   CheckCircle2,
+  AlertCircle,
+  Loader2,
   FileDown,
   Briefcase,
   Sparkles,
   Video,
 } from 'lucide-react';
 import ParticleRingBackground from './ParticleRingBackground';
+import ModernSelect from './ModernSelect';
+
+const ROLE_TYPE_OPTIONS = [
+  'OJT / Internship (486 hrs)',
+  'Junior Full-Stack Developer',
+  'Junior Backend / API Developer',
+  'Junior Frontend Developer',
+  'Part-Time Developer',
+];
+
+const WORK_SETUP_OPTIONS = [
+  'On-site · Cagayan de Oro / Hybrid',
+  'Remote',
+  'Hybrid',
+  'On-site (Relocation / Discuss)',
+];
+
+const PROJECT_NEED_OPTIONS = [
+  'Full-Stack Web Application',
+  'Offline-First PWA',
+  'Backend / REST API',
+  'Business Website',
+  'Custom System / Integration',
+  'Not sure yet',
+];
+
+const BUDGET_OPTIONS = [
+  'Open / Let’s discuss',
+  'Under PHP 15,000',
+  'PHP 15,000 to 40,000',
+  'PHP 40,000 to 100,000',
+  'Over PHP 100,000',
+];
+
+const TIMELINE_OPTIONS = [
+  'As soon as possible',
+  'Within a month',
+  'In 1 to 3 months',
+  'Flexible / No fixed date',
+];
+
+const WEB3FORMS_ACCESS_KEY = '99dba132-ea06-4381-b22c-67c38784a09b';
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+
+async function submitWithFallback({
+  subject,
+  fromName,
+  name,
+  email,
+  message,
+  fields = {},
+  recipientEmail,
+}) {
+  // 1. Primary: Web3Forms
+  const web3Controller = new AbortController();
+  const web3Timer = window.setTimeout(() => web3Controller.abort(), 12000);
+  try {
+    const formData = new FormData();
+    formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+    formData.append('subject', subject);
+    formData.append('from_name', fromName || name);
+    formData.append('name', name);
+    formData.append('email', email);
+    formData.append('replyto', email);
+    formData.append('message', message);
+    formData.append('botcheck', '');
+    Object.entries(fields).forEach(([key, val]) => {
+      if (val) formData.append(key, String(val));
+    });
+
+    const res = await fetch(WEB3FORMS_ENDPOINT, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: formData,
+      signal: web3Controller.signal,
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.success) {
+      return { ok: true, provider: 'Web3Forms' };
+    }
+  } catch {
+    // Fall through to secondary provider
+  } finally {
+    window.clearTimeout(web3Timer);
+  }
+
+  // 2. Secondary fallback: FormSubmit
+  if (!recipientEmail) {
+    return { ok: false, error: 'Submission failed and no fallback email is configured.' };
+  }
+
+  const fsController = new AbortController();
+  const fsTimer = window.setTimeout(() => fsController.abort(), 12000);
+  try {
+    const res = await fetch(
+      `https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: subject,
+          _template: 'box',
+          _captcha: 'false',
+          _replyto: email,
+          _honey: '',
+          Name: name,
+          Email: email,
+          ...fields,
+          Message: message,
+        }),
+        signal: fsController.signal,
+      }
+    );
+    const data = await res.json().catch(() => null);
+    if (res.ok && (data?.success === true || data?.success === 'true')) {
+      return { ok: true, provider: 'FormSubmit' };
+    }
+    return {
+      ok: false,
+      error: data?.message || 'Unable to send automatically right now.',
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'Connection issue—please send via your email app below or try again.',
+    };
+  } finally {
+    window.clearTimeout(fsTimer);
+  }
+}
 
 const WEEKDAYS = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
 const TIME_SLOTS = [
@@ -80,6 +215,8 @@ export default function ContactSection({ contact, resumePath }) {
   const [callPurpose, setCallPurpose] = useState('OJT / Employment Interview');
   const [callFormat, setCallFormat] = useState('Google Meet');
   const [bookForm, setBookForm] = useState({ name: '', email: '', phoneOrNote: '' });
+  const [bookSubmitting, setBookSubmitting] = useState(false);
+  const [bookError, setBookError] = useState(null);
   const [bookedSummary, setBookedSummary] = useState(null);
 
   // Inquiry state
@@ -95,6 +232,8 @@ export default function ContactSection({ contact, resumePath }) {
     email: '',
     message: '',
   });
+  const [inquirySubmitting, setInquirySubmitting] = useState(false);
+  const [inquiryError, setInquiryError] = useState(null);
   const [inquirySubmitted, setInquirySubmitted] = useState(null);
 
   // Build calendar cells (Monday-first grid)
@@ -132,54 +271,129 @@ export default function ContactSection({ contact, resumePath }) {
     setViewMonth(next.getMonth());
   };
 
-  const handleBookSubmit = (e) => {
+  const handleBookSubmit = async (e) => {
     e.preventDefault();
-    if (!selectedDate || !selectedTime) return;
+    if (!selectedDate || !selectedTime || bookSubmitting) return;
+
+    setBookSubmitting(true);
+    setBookError(null);
 
     const dateLabel = formatShortDate(selectedDate);
-    const subject = encodeURIComponent(
-      `[Call Booking] ${callPurpose} — ${dateLabel} at ${selectedTime} PHT`
-    );
-    const body = encodeURIComponent(
-      `Hi Wendel,\n\nI'd like to schedule a 15-minute call:\n` +
-        `• Purpose: ${callPurpose}\n` +
-        `• Date & Time: ${dateLabel} (${selectedDate.getFullYear()}) at ${selectedTime} PHT\n` +
-        `• Format: ${callFormat}\n` +
-        `• Name: ${bookForm.name}\n` +
-        `• Email: ${bookForm.email}\n` +
-        `• Phone / Notes: ${bookForm.phoneOrNote || 'N/A'}\n`
-    );
+    const plainSubject = `[Call Booking] ${callPurpose} — ${dateLabel} at ${selectedTime} PHT`;
+    const plainBody =
+      `Call Booking Request\n` +
+      `• Purpose: ${callPurpose}\n` +
+      `• Date & Time: ${dateLabel} (${selectedDate.getFullYear()}) at ${selectedTime} PHT\n` +
+      `• Format: ${callFormat}\n` +
+      `• Name: ${bookForm.name}\n` +
+      `• Email: ${bookForm.email}\n` +
+      `• Phone / Notes: ${bookForm.phoneOrNote || 'N/A'}\n`;
 
-    setBookedSummary({
-      dateLabel,
-      time: selectedTime,
-      purpose: callPurpose,
-      format: callFormat,
+    const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(
+      plainSubject
+    )}&body=${encodeURIComponent(`Hi Wendel,\n\nI'd like to schedule a 15-minute call:\n${plainBody}`)}`;
+
+    const result = await submitWithFallback({
+      subject: plainSubject,
+      fromName: `${bookForm.name} · Portfolio`,
       name: bookForm.name,
-      mailto: `mailto:${contact.email}?subject=${subject}&body=${body}`,
+      email: bookForm.email,
+      message:
+        bookForm.phoneOrNote.trim() ||
+        `Requested a 15-minute ${callFormat} call (${callPurpose}).`,
+      fields: {
+        Purpose: callPurpose,
+        Schedule: `${dateLabel} ${selectedDate.getFullYear()} · ${selectedTime} PHT`,
+        'Call Format': callFormat,
+      },
+      recipientEmail: contact.email,
     });
+
+    setBookSubmitting(false);
+
+    if (result.ok) {
+      setBookedSummary({
+        dateLabel,
+        time: selectedTime,
+        purpose: callPurpose,
+        format: callFormat,
+        name: bookForm.name,
+        provider: result.provider,
+        mailto,
+      });
+      setBookForm({ name: '', email: '', phoneOrNote: '' });
+    } else {
+      setBookError({ message: result.error, mailto });
+    }
   };
 
-  const handleInquirySubmit = (e) => {
+  const handleInquirySubmit = async (e) => {
     e.preventDefault();
+    if (inquirySubmitting) return;
+
+    setInquirySubmitting(true);
+    setInquiryError(null);
+
     const isHiring = inquiryTrack === 'employment';
-    const subject = encodeURIComponent(
-      isHiring
-        ? `[Hiring / OJT Inquiry] ${inquiryForm.roleType} — ${inquiryForm.orgOrBusiness || inquiryForm.name}`
-        : `[Project Inquiry] ${inquiryForm.projectNeed} — ${inquiryForm.orgOrBusiness || inquiryForm.name}`
-    );
+    const plainSubject = isHiring
+      ? `[Hiring / OJT Inquiry] ${inquiryForm.roleType} — ${inquiryForm.orgOrBusiness || inquiryForm.name}`
+      : `[Project Inquiry] ${inquiryForm.projectNeed} — ${inquiryForm.orgOrBusiness || inquiryForm.name}`;
+
     const details = isHiring
       ? `• Company / Org: ${inquiryForm.orgOrBusiness}\n• Opportunity: ${inquiryForm.roleType}\n• Setup: ${inquiryForm.workSetup}`
       : `• Business / Project: ${inquiryForm.orgOrBusiness}\n• Service Needed: ${inquiryForm.projectNeed}\n• Budget: ${inquiryForm.budget}\n• Timeline: ${inquiryForm.timeline}`;
 
-    const body = encodeURIComponent(
-      `Hi Wendel,\n\n${details}\n• Name: ${inquiryForm.name}\n• Email: ${inquiryForm.email}\n\nMessage:\n${inquiryForm.message}\n`
-    );
+    const plainBody =
+      `${details}\n• Name: ${inquiryForm.name}\n• Email: ${inquiryForm.email}\n\nMessage:\n${inquiryForm.message}\n`;
 
-    setInquirySubmitted({
-      track: inquiryTrack,
-      mailto: `mailto:${contact.email}?subject=${subject}&body=${body}`,
+    const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(
+      plainSubject
+    )}&body=${encodeURIComponent(`Hi Wendel,\n\n${plainBody}`)}`;
+
+    const fields = isHiring
+      ? {
+          'Inquiry Type': 'OJT / Employment',
+          Organization: inquiryForm.orgOrBusiness,
+          Role: inquiryForm.roleType,
+          'Work Setup': inquiryForm.workSetup,
+        }
+      : {
+          'Inquiry Type': 'Freelance / Custom Project',
+          'Business / Project': inquiryForm.orgOrBusiness,
+          'Service Needed': inquiryForm.projectNeed,
+          'Budget Range': inquiryForm.budget,
+          'Target Timeline': inquiryForm.timeline,
+        };
+
+    const result = await submitWithFallback({
+      subject: plainSubject,
+      fromName: `${inquiryForm.name} · Portfolio`,
+      name: inquiryForm.name,
+      email: inquiryForm.email,
+      message: inquiryForm.message,
+      fields,
+      recipientEmail: contact.email,
     });
+
+    setInquirySubmitting(false);
+
+    if (result.ok) {
+      setInquirySubmitted({
+        track: inquiryTrack,
+        name: inquiryForm.name,
+        provider: result.provider,
+        mailto,
+      });
+      setInquiryForm((prev) => ({
+        ...prev,
+        orgOrBusiness: '',
+        name: '',
+        email: '',
+        message: '',
+      }));
+    } else {
+      setInquiryError({ message: result.error, mailto });
+    }
   };
 
   return (
@@ -417,29 +631,27 @@ export default function ContactSection({ contact, resumePath }) {
                         <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
                         <div>
                           <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
-                            Call slot prepared for {bookedSummary.dateLabel} at{' '}
-                            {bookedSummary.time} PHT
+                            Call request sent for {bookedSummary.dateLabel} at{' '}
+                            {bookedSummary.time} PHT!
                           </h3>
                           <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                             Purpose: <strong>{bookedSummary.purpose}</strong> ({bookedSummary.format}
-                            ). Click below to send the calendar confirmation directly to Wendel’s
-                            inbox.
+                            ). Sent directly to Wendel’s inbox—I’ll confirm shortly.
                           </p>
                           <div className="mt-4 flex flex-wrap items-center gap-3">
-                            <a
-                              href={bookedSummary.mailto}
-                              className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-blue-500"
-                            >
-                              <Mail className="h-3.5 w-3.5" />
-                              <span>Confirm via Email</span>
-                            </a>
                             <button
                               type="button"
                               onClick={() => setBookedSummary(null)}
+                              className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-blue-500"
+                            >
+                              <span>Book another slot</span>
+                            </button>
+                            <a
+                              href={bookedSummary.mailto}
                               className="text-xs font-medium text-[var(--text-secondary)] underline hover:text-[var(--text-primary)]"
                             >
-                              Pick another time
-                            </button>
+                              Or open in email app
+                            </a>
                           </div>
                         </div>
                       </div>
@@ -639,6 +851,21 @@ export default function ContactSection({ contact, resumePath }) {
                           />
                         </div>
 
+                        {bookError && (
+                          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-300">
+                            <span className="inline-flex items-center gap-2">
+                              <AlertCircle className="h-4 w-4 shrink-0 text-amber-400" />
+                              <span>{bookError.message}</span>
+                            </span>
+                            <a
+                              href={bookError.mailto}
+                              className="font-semibold text-blue-400 underline hover:text-blue-300"
+                            >
+                              Send via Email app
+                            </a>
+                          </div>
+                        )}
+
                         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                           <p className="font-mono-code text-[11px] text-[var(--text-secondary)]">
                             {selectedDate && selectedTime
@@ -647,11 +874,20 @@ export default function ContactSection({ contact, resumePath }) {
                           </p>
                           <button
                             type="submit"
-                            disabled={!selectedDate || !selectedTime}
+                            disabled={!selectedDate || !selectedTime || bookSubmitting}
                             className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-2.5 text-xs font-semibold text-white transition-all duration-150 ease-snappy hover:bg-blue-500 disabled:opacity-50"
                           >
-                            <span>Book this call</span>
-                            <ArrowRight className="h-3.5 w-3.5" />
+                            {bookSubmitting ? (
+                              <>
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                <span>Sending...</span>
+                              </>
+                            ) : (
+                              <>
+                                <span>Book this call</span>
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </>
+                            )}
                           </button>
                         </div>
                       </div>
@@ -669,27 +905,26 @@ export default function ContactSection({ contact, resumePath }) {
                         <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
                         <div>
                           <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
-                            Inquiry ready to send!
+                            Inquiry sent!
                           </h3>
                           <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                            Click below to launch your pre-filled inquiry straight to{' '}
-                            <strong>{contact.email}</strong>—I reply within one working day.
+                            Your message has been delivered to <strong>{contact.email}</strong>—I
+                            reply within one working day.
                           </p>
                           <div className="mt-4 flex flex-wrap items-center gap-3">
-                            <a
-                              href={inquirySubmitted.mailto}
-                              className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-blue-500"
-                            >
-                              <Mail className="h-3.5 w-3.5" />
-                              <span>Send via Email</span>
-                            </a>
                             <button
                               type="button"
                               onClick={() => setInquirySubmitted(null)}
+                              className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-blue-500"
+                            >
+                              <span>Send another inquiry</span>
+                            </button>
+                            <a
+                              href={inquirySubmitted.mailto}
                               className="text-xs font-medium text-[var(--text-secondary)] underline hover:text-[var(--text-primary)]"
                             >
-                              Edit details
-                            </button>
+                              Or open in email app
+                            </a>
                           </div>
                         </div>
                       </div>
@@ -747,39 +982,36 @@ export default function ContactSection({ contact, resumePath }) {
                             />
                           </div>
                           <div>
-                            <label className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]">
+                            <label
+                              htmlFor="inquiry-role-type"
+                              className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]"
+                            >
                               Opportunity Type
                             </label>
-                            <select
+                            <ModernSelect
+                              id="inquiry-role-type"
                               value={inquiryForm.roleType}
-                              onChange={(e) =>
-                                setInquiryForm({ ...inquiryForm, roleType: e.target.value })
+                              options={ROLE_TYPE_OPTIONS}
+                              onChange={(val) =>
+                                setInquiryForm({ ...inquiryForm, roleType: val })
                               }
-                              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs text-[var(--text-primary)] focus:border-blue-500 focus:outline-none"
-                            >
-                              <option>OJT / Internship (486 hrs)</option>
-                              <option>Junior Full-Stack Developer</option>
-                              <option>Junior Backend / API Developer</option>
-                              <option>Junior Frontend Developer</option>
-                              <option>Part-Time Developer</option>
-                            </select>
+                            />
                           </div>
                           <div>
-                            <label className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]">
+                            <label
+                              htmlFor="inquiry-work-setup"
+                              className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]"
+                            >
                               Work Setup
                             </label>
-                            <select
+                            <ModernSelect
+                              id="inquiry-work-setup"
                               value={inquiryForm.workSetup}
-                              onChange={(e) =>
-                                setInquiryForm({ ...inquiryForm, workSetup: e.target.value })
+                              options={WORK_SETUP_OPTIONS}
+                              onChange={(val) =>
+                                setInquiryForm({ ...inquiryForm, workSetup: val })
                               }
-                              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs text-[var(--text-primary)] focus:border-blue-500 focus:outline-none"
-                            >
-                              <option>On-site · Cagayan de Oro / Hybrid</option>
-                              <option>Remote</option>
-                              <option>Hybrid</option>
-                              <option>On-site (Relocation / Discuss)</option>
-                            </select>
+                            />
                           </div>
                         </div>
                       ) : (
@@ -800,58 +1032,52 @@ export default function ContactSection({ contact, resumePath }) {
                             />
                           </div>
                           <div>
-                            <label className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]">
+                            <label
+                              htmlFor="inquiry-project-need"
+                              className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]"
+                            >
                               What You Need
                             </label>
-                            <select
+                            <ModernSelect
+                              id="inquiry-project-need"
                               value={inquiryForm.projectNeed}
-                              onChange={(e) =>
-                                setInquiryForm({ ...inquiryForm, projectNeed: e.target.value })
+                              options={PROJECT_NEED_OPTIONS}
+                              onChange={(val) =>
+                                setInquiryForm({ ...inquiryForm, projectNeed: val })
                               }
-                              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs text-[var(--text-primary)] focus:border-blue-500 focus:outline-none"
-                            >
-                              <option>Full-Stack Web Application</option>
-                              <option>Offline-First PWA</option>
-                              <option>Backend / REST API</option>
-                              <option>Business Website</option>
-                              <option>Custom System / Integration</option>
-                              <option>Not sure yet</option>
-                            </select>
+                            />
                           </div>
                           <div>
-                            <label className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]">
+                            <label
+                              htmlFor="inquiry-budget"
+                              className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]"
+                            >
                               Budget Range
                             </label>
-                            <select
+                            <ModernSelect
+                              id="inquiry-budget"
                               value={inquiryForm.budget}
-                              onChange={(e) =>
-                                setInquiryForm({ ...inquiryForm, budget: e.target.value })
+                              options={BUDGET_OPTIONS}
+                              onChange={(val) =>
+                                setInquiryForm({ ...inquiryForm, budget: val })
                               }
-                              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs text-[var(--text-primary)] focus:border-blue-500 focus:outline-none"
-                            >
-                              <option>Open / Let’s discuss</option>
-                              <option>Under PHP 15,000</option>
-                              <option>PHP 15,000 to 40,000</option>
-                              <option>PHP 40,000 to 100,000</option>
-                              <option>Over PHP 100,000</option>
-                            </select>
+                            />
                           </div>
                           <div>
-                            <label className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]">
+                            <label
+                              htmlFor="inquiry-timeline"
+                              className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]"
+                            >
                               Target Timeline
                             </label>
-                            <select
+                            <ModernSelect
+                              id="inquiry-timeline"
                               value={inquiryForm.timeline}
-                              onChange={(e) =>
-                                setInquiryForm({ ...inquiryForm, timeline: e.target.value })
+                              options={TIMELINE_OPTIONS}
+                              onChange={(val) =>
+                                setInquiryForm({ ...inquiryForm, timeline: val })
                               }
-                              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs text-[var(--text-primary)] focus:border-blue-500 focus:outline-none"
-                            >
-                              <option>As soon as possible</option>
-                              <option>Within a month</option>
-                              <option>In 1 to 3 months</option>
-                              <option>Flexible / No fixed date</option>
-                            </select>
+                            />
                           </div>
                         </div>
                       )}
@@ -911,16 +1137,41 @@ export default function ContactSection({ contact, resumePath }) {
                         />
                       </div>
 
+                      {inquiryError && (
+                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-300">
+                          <span className="inline-flex items-center gap-2">
+                            <AlertCircle className="h-4 w-4 shrink-0 text-amber-400" />
+                            <span>{inquiryError.message}</span>
+                          </span>
+                          <a
+                            href={inquiryError.mailto}
+                            className="font-semibold text-blue-400 underline hover:text-blue-300"
+                          >
+                            Send via Email app
+                          </a>
+                        </div>
+                      )}
+
                       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                         <p className="text-[11px] text-[var(--text-secondary)]">
                           I reply by email within one working day.
                         </p>
                         <button
                           type="submit"
-                          className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-2.5 text-xs font-semibold text-white transition-all duration-150 ease-snappy hover:bg-blue-500"
+                          disabled={inquirySubmitting}
+                          className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-2.5 text-xs font-semibold text-white transition-all duration-150 ease-snappy hover:bg-blue-500 disabled:opacity-50"
                         >
-                          <span>Send inquiry</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
+                          {inquirySubmitting ? (
+                            <>
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              <span>Sending...</span>
+                            </>
+                          ) : (
+                            <>
+                              <span>Send inquiry</span>
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </>
+                          )}
                         </button>
                       </div>
                     </form>
