@@ -48,6 +48,20 @@ import innovateCampusesImg from '../assets/certificates/intelliswine/innovate-ca
 import incubationEventImg from '../assets/certificates/incubation/incubation-event.webp';
 import devfestCert from '../assets/certificates/devfest/devfest-2026.webp';
 import devfestEventImg from '../assets/certificates/devfest/devfest-event.webp';
+import kerlsHeroImg from '../assets/projects/kerls/hero.webp';
+import kerlsSoundGateImg from '../assets/projects/kerls/sound-gate.webp';
+import kerlsAboutImg from '../assets/projects/kerls/about-liner.webp';
+import kerlsVinylImg from '../assets/projects/kerls/vinyl-turntable.webp';
+import kerlsGalleryImg from '../assets/projects/kerls/visuals-gallery.webp';
+import kerlsBookingImg from '../assets/projects/kerls/booking-calendar.webp';
+import kerlsJourneyImg from '../assets/projects/kerls/artist-journey.webp';
+import hrldHeroImg from '../assets/projects/hrldvicada/hero.webp';
+import hrldSoundGateImg from '../assets/projects/hrldvicada/sound-gate-3d.webp';
+import hrldReleasesImg from '../assets/projects/hrldvicada/releases-7665.webp';
+import hrldMvsImg from '../assets/projects/hrldvicada/performance-mvs.webp';
+import hrldStickersImg from '../assets/projects/hrldvicada/sticker-wall.webp';
+import hrldGalleryImg from '../assets/projects/hrldvicada/press-gallery.webp';
+import hrldBookingImg from '../assets/projects/hrldvicada/booking-modal.webp';
 
 export const portfolioData = {
   profile: {
@@ -427,7 +441,7 @@ export const portfolioData = {
     {
       id: 'lactofeedmoo',
       title: 'LactoFeedMoo — Smart Dairy Management',
-      category: 'Backend / API',
+      category: 'Full-Stack',
       featured: true,
       period: '2026',
       context: 'Role-Based Smart Dairy Platform · Java 25, Spring Boot 4 & Thymeleaf/REST API',
@@ -502,6 +516,164 @@ export const portfolioData = {
       liveUrl: '',
       videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
       demoNote: 'Java 25 + Spring Boot 4 · Farmer, Vet & Admin Portals',
+    },
+    {
+      id: 'kerls-music-portfolio',
+      title: 'Kerls — Alternative R&B Artist Portfolio',
+      category: 'Client Web',
+      featured: true,
+      period: '2026',
+      context: 'Client Artist Website · Cagayan de Oro · React 19, TypeScript & Interactive Audio Stage',
+      role: 'Lead Frontend & Creative Developer (Client Project)',
+      badge: 'Client Build · React 19',
+      shortDesc:
+        'Bespoke artist portfolio and listening room built for Cagayan de Oro Alternative R&B musician Kerls, pairing a draggable vinyl turntable, twilight ocean canvas, persistent AudioDock, and live show booking.',
+      problem:
+        'Independent local R&B artists rely on scattered social links and streaming profiles that fail to convey their visual identity or streamline live show and collaboration inquiries for event organizers.',
+      approach:
+        'Designed and built a React 19 + TypeScript editorial experience with Motion transitions, a neon cursive sound-gate preloader, a persistent bottom AudioDock synced across routes (/ and /journey), Side A/B listening modes (Record Wall turntable & lazy-loaded Studio Lounge), hold-to-read liner notes, and a calendar + city/venue autocomplete booking flow backed by Web3Forms.',
+      whatBroke:
+        'Driving circular vinyl scrubbing directly via React state caused frame drops on mobile and clashed with continuous spin rotation, and mobile browsers blocked unprompted autoplay without an explicit user gesture.',
+      whatIdDoDifferently:
+        'Moved vinyl rotation into a compositor-driven requestAnimationFrame loop mutating transform refs directly with pointer angle math while pausing cleanly during drags, and added the dual "Enter with Sound" / "Enter Without Sound" preloader gate. In v2, I would move catalog tracks and event dates to a lightweight headless CMS for zero-deploy updates.',
+      stack: [
+        'React.js',
+        'TypeScript',
+        'Tailwind CSS',
+        'Motion',
+        'HTML5 Canvas',
+        'Web Audio API',
+        'Web3Forms',
+        'Vercel',
+      ],
+      previewImage: kerlsSoundGateImg,
+      gallery: [
+        {
+          src: kerlsSoundGateImg,
+          label: 'Neon Sound Gate',
+          caption:
+            'Animated neon cursive "Kerls" signature preloader gating browser autoplay behind explicit Enter with Sound or muted entry.',
+        },
+        {
+          src: kerlsHeroImg,
+          label: 'Twilight Ocean Hero',
+          caption:
+            'Full-bleed coastal midnight hero with twilight ocean canvas, event CTA controls, and persistent AudioDock pinned to the viewport.',
+        },
+        {
+          src: kerlsAboutImg,
+          label: 'Artist Bio & Liner Note',
+          caption:
+            'Editorial biography introducing Kerls from Cagayan de Oro City and Dranoel Beatz Collective, paired with an interactive press-and-hold liner note.',
+        },
+        {
+          src: kerlsVinylImg,
+          label: 'Interactive Vinyl Turntable',
+          caption:
+            'Circular drag-to-scrub turntable with tonearm animation showcasing the 8-track debut album Unrequited Love alongside Singles.',
+        },
+        {
+          src: kerlsGalleryImg,
+          label: 'Visuals & Stills Rail',
+          caption:
+            'Curated exhibition still gallery featuring coastal shoot portraits with interactive lightbox inspection.',
+        },
+        {
+          src: kerlsBookingImg,
+          label: 'Event Booking & Venues',
+          caption:
+            'Split calendar availability selector, inquiry type/budget configuration, city/venue search, and Web3Forms delivery.',
+        },
+        {
+          src: kerlsJourneyImg,
+          label: 'Artist Journey (/journey)',
+          caption:
+            'Dedicated narrative route chronicling Kerls’s songwriting journey and hometown creative roots while preserving audio playback.',
+        },
+      ],
+      githubUrl: '',
+      liveUrl: 'https://kerlscgy.vercel.app/',
+      videoUrl: '',
+      demoNote: 'Client Commission · Cagayan de Oro Alternative R&B Artist',
+    },
+    {
+      id: 'hrld-vicada-portfolio',
+      title: 'HRLD VICADA — 3D Music & Visual Portfolio',
+      category: 'Client Web',
+      featured: true,
+      period: '2026',
+      context: 'Client Artist Website · Cagayan de Oro · Three.js, React 18, Lenis & Service Worker Audio',
+      role: 'Lead Creative & Full-Stack Frontend Developer (Client Project)',
+      badge: 'Client Build · Three.js & 3D',
+      shortDesc:
+        '3D-powered artist hub for Cagayan de Oro hip-hop/rap artist HRLD VICADA, featuring a WebGL sculpted bust sound gate, audio-reactive 3D vinyl, drag-and-play sticker wall, MV reels grid, and booking modal.',
+      problem:
+        'Standard music link pages could not match HRLD VICADA’s street-art aesthetic or stream heavy multi-album MP3 and music video assets reliably on browsers without WebGL or on slow mobile connections.',
+      approach:
+        'Built an interactive showcase using React 18, TypeScript, Three.js (@react-three/fiber & drei), Framer Motion, and Lenis smooth scrolling—featuring a 3D bust SoundGate with progressive resource preloading, an audio-reactive 3D vinyl stage driven by Web Audio frequency bins, a Service Worker handling HTTP byte-range caching (sw.js), a filterable MV reel wall, a draggable CDO 9000 sticker wall, and an InquiryModal with Web3Forms + FormSubmit fallback.',
+      whatBroke:
+        'Safari and low-end Android WebViews suffered audio seeking stalls without HTTP 206 Partial Content range support from Service Worker caches, and devices lacking WebGL threw hard Canvas initialization errors.',
+      whatIdDoDifferently:
+        'Implemented custom handleRangeFromCache() byte-range slicing inside sw.js and paired runtime detectWebGLSupport() checks plus a WebGLErrorBoundary with a 28-bar HTML5 Canvas CSS-3D fallback (Css3DVinylFallback). In v2, I would migrate audio streaming to adaptive HLS segments and add an admin upload pipeline.',
+      stack: [
+        'React.js',
+        'TypeScript',
+        'Three.js',
+        'Framer Motion',
+        'Lenis',
+        'Tailwind CSS',
+        'Service Worker',
+        'Vercel',
+      ],
+      previewImage: hrldSoundGateImg,
+      gallery: [
+        {
+          src: hrldSoundGateImg,
+          label: '3D Bust Sound Gate',
+          caption:
+            'Real-time Three.js sculpted artist bust flanked by custom gothic display lettering and progressive preload progress gate.',
+        },
+        {
+          src: hrldHeroImg,
+          label: 'Editorial Hero & Top Player',
+          caption:
+            'High-contrast CDO concrete-and-gold hero paired with a sticky top audio capsule, streaming links, and 7665 Album spotlight.',
+        },
+        {
+          src: hrldReleasesImg,
+          label: '7665 Album & 3D Vinyl',
+          caption:
+            '7-track 7665 LP player featuring an orbiting photo collar, audio-reactive visualizer, and full Album/EP/Single catalog switcher.',
+        },
+        {
+          src: hrldMvsImg,
+          label: 'Performance & MVs Grid',
+          caption:
+            'CDO 9000 // REELS bento grid with MV Clip / Live Performance filters and tap-to-sound-on video previews.',
+        },
+        {
+          src: hrldStickersImg,
+          label: 'CDO 9000 Sticker Wall',
+          caption:
+            'Interactive slap-sticker archive where visitors can drag graphics freely or double-click release stickers to spin tracks.',
+        },
+        {
+          src: hrldGalleryImg,
+          label: 'Press & Street Frames',
+          caption:
+            'Paginated editorial photography grid blending CDO street flash frames and monochrome portraits with lightbox view.',
+        },
+        {
+          src: hrldBookingImg,
+          label: 'Booking & Venues Modal',
+          caption:
+            'Show and feature inquiry dialog with calendar picker, OpenMeteo/Nominatim/Photon venue autocomplete, and Web3Forms + FormSubmit redundancy.',
+        },
+      ],
+      githubUrl: '',
+      liveUrl: 'https://hrldvicada.vercel.app/',
+      videoUrl: '',
+      demoNote: 'Client Commission · Cagayan de Oro Artist & 3D Web Experience',
     },
   ],
 
