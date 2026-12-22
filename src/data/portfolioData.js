@@ -68,25 +68,19 @@ export const portfolioData = {
     name: 'Wendel T. Lapura',
     shortName: 'Wendel Lapura',
     role: 'Full-Stack Software Developer',
-    subtitle: '4th-Year BS Information Technology Student · USTP Balubal Campus',
+    subtitle: 'Full-Stack & Freelance Developer · Cagayan de Oro City',
     location: 'Cagayan de Oro City, Northern Mindanao, Philippines',
     tagline: 'Developing Solutions, Not Just Software!',
     headlinePrefix: 'Software engineered to',
     headlineHighlight: 'ship, scale,',
     headlineSuffix: 'and stay online.',
     summary:
-      '4th-year BSIT honor awardee (1.08 GPA) turning real-world bottlenecks into offline-first web apps and production-ready APIs with Java (Spring Boot), C# (.NET), React, and PostgreSQL.',
+      'I build offline-first web applications, backend APIs, and interactive client websites using Java (Spring Boot), C# (.NET), React, TypeScript, and PostgreSQL.',
     story:
-      'From graduating with honors in TVL Agri-Fishery Arts to leading full-stack software teams at USTP – Balubal Campus, I focus on building practical systems that solve real community and business problems. Alongside my academics and City Scholarship (CEDO) leadership at ISDA Balubal Association, I am now ready to contribute through a 486-hour OJT / software engineering internship.',
+      'My path started in Agri-Fishery Arts before moving into software development at USTP Balubal. Today I build practical systems for local farms, privacy-focused web tools, 2D Unity games, and bespoke sites for independent artists in Cagayan de Oro.',
     avatarPath: avatarWebp,
     cutoutPath: cutoutWebp,
-    resumePath: '/Wendel_Lapura_Resume.pdf', // Place your PDF resume in public/Wendel_Lapura_Resume.pdf
-    stats: [
-      { value: '486 hrs', label: 'OJT / Internship Ready' },
-      { value: '1.08', label: 'Best Sem GPA (1st Honor)' },
-      { value: '1.00', label: 'USTP Startup Lab Grade' },
-      { value: '2nd', label: 'Runner-Up, GDG Challenge' },
-    ],
+    resumePath: '/Wendel_Lapura_Resume.pdf',
   },
 
   contact: {
@@ -110,13 +104,13 @@ export const portfolioData = {
       role: 'Team Leader & Lead Full-Stack Developer',
       badge: 'Live · 1.00 Startup Lab',
       shortDesc:
-        'Offline-first Progressive Web App (PWA) & Decision Support System with Gompertz growth projection, adaptive feeding plans, PAES 401 pen capacity checks, and market-readiness analytics.',
+        'Offline-first PWA and decision support system with Gompertz growth modeling, adaptive feeding plans, PAES 401 pen capacity checks, and market-readiness analytics.',
       problem:
-        'Smallholder and semi-commercial swine raisers in Barangay Balubal relied on paper notebooks, wall calendars, and visual estimates (tantiya) to track feed rations and weight—causing pen overcrowding, feed waste, missed ADG/FCR visibility, and frequent signal drops inside rural barns.',
+        'Smallholder and semi-commercial swine raisers in Barangay Balubal relied on notebooks, wall calendars, and visual estimates (tantiya) for feed rations and weight tracking. That guesswork led to overcrowded pens, wasted feed, missing ADG/FCR visibility, and lost records whenever signal dropped inside rural barns.',
       approach:
-        'Evolved from our earlier IntelliSwine prototype—replacing AI estimation with calibrated mathematical Gompertz growth modeling and rebuilding into an offline-first React 19 PWA + Java 21 (Spring Boot) + PostgreSQL system on Render and Vercel. Added IndexedDB local sync queues alongside PAES 401:2001 pen capacity rules and PCAARRD/BAI/NRC adaptive feeding targets.',
+        'Rebuilt from our earlier IntelliSwine prototype by replacing AI estimation with calibrated Gompertz growth curves inside an offline-first React 19 PWA backed by Java 21 (Spring Boot) and PostgreSQL on Render and Vercel. Added IndexedDB local sync queues, PAES 401:2001 pen capacity rules, and PCAARRD/BAI/NRC adaptive feeding targets.',
       whatBroke:
-        'Mid-development, concurrent offline edits clashed with evolving schemas across teammates’ environments. During N = 60 field testing in Balubal, functionality & offline reliability scored 84.40% (M = 4.22, Strongly Agree), while a 54.04 SUS score revealed first-time digital onboarding friction for rural farmers. Introducing strict Flyway versioned migrations and an ordered IndexedDB upload queue stabilized multi-device syncing.',
+        'Mid-development, concurrent offline edits clashed with schema changes across teammate environments. Field testing with 60 users in Balubal confirmed strong functionality and offline reliability (84.40%, M = 4.22), while a 54.04 SUS score exposed first-time onboarding friction for rural farmers. Adding strict Flyway migrations and an ordered IndexedDB upload queue stabilized multi-device syncing.',
       whatIdDoDifferently:
         'In v2, I would design idempotency keys and conflict-resolution timestamps into the offline IndexedDB schema from day one, and add a guided Bisaya/Cebuano onboarding walkthrough, Bluetooth scale integration, and least-cost feed formulation.',
       stack: [
@@ -196,13 +190,13 @@ export const portfolioData = {
       role: 'Team Leader & Lead Full-Stack Developer',
       badge: '2nd Runner-Up · GDG USTP',
       shortDesc:
-        'Early AI-assisted prototype that inspired SwineFattening—focused on tracking pig growth, rule-based monitoring signals, and early delay & mortality alerts with a streamlined feature set.',
+        'Early AI-assisted prototype that inspired SwineFattening, focused on pig growth tracking, rule-based monitoring signals, and early delay and mortality alerts.',
       problem:
-        'Smallholder swine raisers often notice growth delays only near market day—after weeks of feed have already been wasted on underperforming batches without early intervention.',
+        'Smallholder swine raisers often catch growth delays only near market day, after weeks of feed have already been spent on underperforming batches without early warning.',
       approach:
-        'Built a focused online MVP in React + RESTful APIs using AI-assisted monitoring and rule-based alerts across core modules (Dashboard, Tasks, Production Logs, Analytics, Monitoring & Alerts, Batches, Health Records). Testing this lean scope later guided our full SwineFattening rebuild with calibrated Gompertz curves and offline PWA support.',
+        'Built a focused online MVP in React and RESTful APIs using AI-assisted monitoring and rule-based alerts across Dashboard, Tasks, Production Logs, Analytics, Monitoring & Alerts, Batches, and Health Records. Testing this lean scope later guided our full SwineFattening rebuild with calibrated Gompertz curves and offline PWA support.',
       whatBroke:
-        'Under GDG Solution Challenge deadlines, noisy or incomplete weight entries initially triggered false-positive delay alerts, and trying to pack advanced feed formulation or pen capacity calculators risked breaking our live pitch—forcing us to focus strictly on high-signal growth & mortality alerts.',
+        'Under GDG Solution Challenge deadlines, noisy or incomplete weight logs initially triggered false-positive delay alerts. Packing in feed formulation or pen capacity calculators also risked destabilizing the live pitch, so we tightened the scope strictly around high-signal growth and mortality alerts.',
       whatIdDoDifferently:
         'In the evolution to SwineFattening, we applied these lessons directly: replacing black-box AI growth predictions with transparent mathematical Gompertz curves, adding offline-first IndexedDB storage for rural barns, and expanding into adaptive feed mixing and PAES 401 pen planning.',
       stack: ['React.js', 'RESTful APIs', 'AI Integration', 'JavaScript'],
@@ -238,11 +232,11 @@ export const portfolioData = {
       shortDesc:
         'Educational 2D Unity platformer built in C# (.NET Framework 4.7.1) where you play as Roran, guided by mentor Arin, mastering Java fundamentals through Oak Woods quests and boss battles.',
       problem:
-        'Introductory Java learners often lose motivation reading static syntax drills—making variables, data types, String declarations, and console output feel abstract rather than rewarding.',
+        'Introductory Java learners often lose momentum reading static syntax drills, making variables, data types, String declarations, and console output feel abstract instead of rewarding.',
       approach:
-        'Built a cross-platform 2D side-scrolling action RPG in Unity 2022.3 LTS using C# (.NET Framework 4.7.1) and custom ShaderLab/HLSL effects, compiled for both WebGL (~57 MB compressed on itch.io) and Android ARM64 (~115 MB APK, API 24–33). Wove interactive coding trials (variables, primitives, String syntax, System.out.println), hero classes, elemental rune hunts, and touch/mobile combat directly into quest progression.',
+        'Built a cross-platform 2D side-scrolling action RPG in Unity 2022.3 LTS using C# (.NET Framework 4.7.1) and custom ShaderLab/HLSL effects, compiled for WebGL (~57 MB compressed on itch.io) and Android ARM64 (~115 MB APK, API 24-33). Wove interactive coding trials (variables, primitives, String syntax, System.out.println), hero classes, elemental rune hunts, and mobile combat directly into quest progression.',
       whatBroke:
-        'Shipping a single Unity C# codebase across both WebGL desktop browsers and Android touchscreens caused movement-to-UI input bleed during coding quiz dialogs and Shader/compression bloat—resolved by locking player movement during dialogue/trial states and tuning asset/WebGL compression settings.',
+        'Shipping one Unity C# codebase across WebGL desktop browsers and Android touchscreens caused movement-to-UI input bleed during coding dialogs alongside shader and compression bloat. I fixed this by locking player movement during dialogue/trial states and tuning WebGL asset compression.',
       whatIdDoDifferently:
         'Modularize each programming topic (Java Basics, Data Types, Variables, Strings, Output) into ScriptableObject quest configs so new chapters and adaptive hint pools can expand without touching core gameplay scripts.',
       stack: ['Unity', 'C#', '.NET Framework', 'ShaderLab', 'WebGL', 'Android APK'],
@@ -310,7 +304,7 @@ export const portfolioData = {
     },
     {
       id: 'haraya',
-      title: 'Haraya — Private Safety & AI Legal Aid PWA',
+      title: 'Haraya: Private Safety & AI Legal Aid PWA',
       category: 'AI & PWA',
       featured: true,
       period: '2026',
@@ -382,7 +376,7 @@ export const portfolioData = {
     },
     {
       id: 'slime-dash',
-      title: 'Slime Dash — 2D Precision Platformer',
+      title: 'Slime Dash: 2D Precision Platformer',
       category: 'Game Dev',
       featured: false,
       period: '2025',
@@ -396,7 +390,7 @@ export const portfolioData = {
       approach:
         'Engineered responsive C# 2D movement controllers with squash-and-stretch slime animations, floating stone platforms, spike hazards, coin collection tracking, a 3-heart survival & checkpoint respawn system, and animated shader/portal transitions built in Unity and deployed on itch.io.',
       whatBroke:
-        'Early cavern jumps felt punishing when jumping a frame late off platform ledges and touch D-pad releases dropped horizontal momentum—fixed by tuning coyote-time / jump responsiveness, shrinking spike hitboxes slightly below visual sprites, and adding fair mid-level checkpoints.',
+        'Early cavern jumps felt punishing when players jumped a frame late off platform ledges, and releasing the touch D-pad dropped horizontal momentum abruptly. Tuning coyote time, tightening spike hitboxes slightly inside visual sprites, and adding fair mid-level checkpoints made runs feel responsive.',
       whatIdDoDifferently:
         'Add speedrun level timers with local best-time splits per stage plus optional gamepad/keyboard rebinding cues alongside the mobile touch HUD.',
       stack: ['Unity', 'C#', 'ShaderLab', 'WebGL', '2D Game Dev', 'itch.io'],
@@ -440,7 +434,7 @@ export const portfolioData = {
     },
     {
       id: 'lactofeedmoo',
-      title: 'LactoFeedMoo — Smart Dairy Management',
+      title: 'LactoFeedMoo: Smart Dairy Management',
       category: 'Full-Stack',
       featured: true,
       period: '2026',
@@ -448,13 +442,13 @@ export const portfolioData = {
       role: 'Lead Backend & Full-Stack Developer',
       badge: 'Java 25 · Spring Boot 4',
       shortDesc:
-        'Role-based smart dairy platform unifying feed monitoring, lactation-phase milk yield tracking, scheduled health anomaly alerts, vet diagnoses, and CSV/PDF reporting.',
+        'Role-based smart dairy system unifying feed monitoring, lactation-phase milk yield tracking, scheduled health anomaly alerts, vet diagnoses, and CSV/PDF reports.',
       problem:
-        'Small- and medium-scale dairy farms managing Bos taurus herds relied on manual paper notebooks for daily feed intake and milk yield across early, mid, and late lactation—delaying early detection of mastitis, ketosis, and reproductive disorders.',
+        'Small- and medium-scale dairy farms managing Bos taurus herds relied on paper notebooks for daily feed intake and milk yield across early, mid, and late lactation, delaying early detection of mastitis, ketosis, and reproductive disorders.',
       approach:
-        'Built a layered Java 25 + Spring Boot 4.0.2 MVC and JSON REST application secured with Spring Security (BCrypt, forced temporary password changes, and Admin/Farmer/Veterinarian RBAC). Implemented @Scheduled daily health anomaly detection comparing cow baselines against 1.0 kg feed and 3.0 L milk thresholds, Chart.js lactation analytics, SMTP alerts, and Apache PDFBox/POI exports.',
+        'Built a layered Java 25 + Spring Boot 4.0.2 MVC and JSON REST application secured with Spring Security (BCrypt, forced temporary password changes, and Admin/Farmer/Veterinarian RBAC). Implemented @Scheduled daily anomaly checks comparing cow baselines against 1.0 kg feed and 3.0 L milk thresholds, Chart.js lactation analytics, SMTP alerts, and Apache PDFBox/POI exports.',
       whatBroke:
-        'Enforcing clinical workflow boundaries between farmers and veterinarians required strict server-side state validation—OPEN or ACKNOWLEDGED alerts cannot transition to UNDER_TREATMENT or RESOLVED without a linked veterinary diagnosis record, and lactation phase overrides needed non-destructive tracking across historical records.',
+        'Enforcing clinical workflow boundaries between farmers and veterinarians required strict server-side state validation. OPEN or ACKNOWLEDGED alerts cannot move to UNDER_TREATMENT or RESOLVED without a linked vet diagnosis, and lactation phase overrides needed non-destructive history tracking.',
       whatIdDoDifferently:
         'For production rollout beyond local/demo H2 in-memory storage, I would migrate to persistent PostgreSQL with Flyway versioned migrations, externalize all SMTP secrets, and add integration tests covering multi-farm RBAC and concurrent scheduled anomaly jobs.',
       stack: [
@@ -519,7 +513,7 @@ export const portfolioData = {
     },
     {
       id: 'kerls-music-portfolio',
-      title: 'Kerls — Alternative R&B Artist Portfolio',
+      title: 'Kerls: Alternative R&B Artist Portfolio',
       category: 'Client Web',
       featured: true,
       period: '2026',
@@ -598,7 +592,7 @@ export const portfolioData = {
     },
     {
       id: 'hrld-vicada-portfolio',
-      title: 'HRLD VICADA — 3D Music & Visual Portfolio',
+      title: 'HRLD VICADA: 3D Music & Visual Portfolio',
       category: 'Client Web',
       featured: true,
       period: '2026',
@@ -610,7 +604,7 @@ export const portfolioData = {
       problem:
         'Standard music link pages could not match HRLD VICADA’s street-art aesthetic or stream heavy multi-album MP3 and music video assets reliably on browsers without WebGL or on slow mobile connections.',
       approach:
-        'Built an interactive showcase using React 18, TypeScript, Three.js (@react-three/fiber & drei), Framer Motion, and Lenis smooth scrolling—featuring a 3D bust SoundGate with progressive resource preloading, an audio-reactive 3D vinyl stage driven by Web Audio frequency bins, a Service Worker handling HTTP byte-range caching (sw.js), a filterable MV reel wall, a draggable CDO 9000 sticker wall, and an InquiryModal with Web3Forms + FormSubmit fallback.',
+        'Built an interactive showcase using React 18, TypeScript, Three.js (@react-three/fiber & drei), Framer Motion, and Lenis smooth scrolling. Key pieces include a 3D bust SoundGate with progressive preloading, an audio-reactive 3D vinyl driven by Web Audio frequency bins, HTTP byte-range Service Worker caching (sw.js), a filterable MV reel wall, a draggable CDO 9000 sticker wall, and an InquiryModal with Web3Forms + FormSubmit fallback.',
       whatBroke:
         'Safari and low-end Android WebViews suffered audio seeking stalls without HTTP 206 Partial Content range support from Service Worker caches, and devices lacking WebGL threw hard Canvas initialization errors.',
       whatIdDoDifferently:
@@ -679,99 +673,99 @@ export const portfolioData = {
 
   experience: [
     {
+      role: 'Freelance Web & Creative Developer',
+      organization: 'Independent Client Commissions · Cagayan de Oro',
+      period: '2026 · Active',
+      type: 'Client Work',
+      summary:
+        'Design and launch custom websites for local artists and independent clients, taking each project from concept to live release.',
+      outcome: '2 Live Artist Sites Shipped (Kerls & HRLD VICADA)',
+      highlights:
+        'Owned client discovery, interactive audio and Three.js visuals, booking forms with dual delivery fallback, and mobile performance optimization on Vercel.',
+      skills: ['React & TypeScript', 'Three.js', 'Motion', 'Client Delivery'],
+    },
+    {
+      role: 'Product & Full-Stack Team Lead',
+      organization: 'USTP Trailblazer Startup Lab & Capstone Engineering',
+      period: '2025 - 2026',
+      type: 'Product Lead',
+      summary:
+        'Led a student product team from rural farmer interviews in Barangay Balubal through product design, field testing, and 10-week startup incubation.',
+      outcome: '1.00 Startup Lab Grade · 60-User Field Validation',
+      highlights:
+        'Coordinated database migrations, sprint scope, and offline-first web engineering so teammates could ship cleanly without breaking local schemas.',
+      skills: ['System Architecture', 'Sprint Ownership', 'Field Research', 'Spring Boot'],
+    },
+    {
       role: 'Head of Events & Management',
-      organization: 'ISDA Balubal Association · CEDO (City Scholarship Office, Cagayan de Oro)',
-      period: 'City Scholar Leadership',
+      organization: 'ISDA Balubal Association · CEDO City Scholars',
+      period: 'Community Leadership',
       type: 'Leadership',
       summary:
-        'Leads event planning, logistics, and coordination for Cagayan de Oro City scholars in Barangay Balubal—turning plans into organized community initiatives.',
+        'Leads event planning, logistics, and committee coordination for Cagayan de Oro City scholars in Barangay Balubal.',
       outcome: 'Community & Scholar Initiative Delivery',
       highlights:
-        'Coordinated scholar assemblies, logistics schedules, and cross-committee execution for Cagayan de Oro City scholars in Barangay Balubal.',
+        'Managed program timelines, volunteer committees, and on-ground execution for scholar assemblies and barangay activities.',
       skills: ['Event Logistics', 'Team Coordination', 'Community Leadership'],
     },
     {
-      role: 'Team Leader & Lead Full-Stack Developer',
-      organization: 'USTP 10-Week Trailblazer Startup Lab Midyear Incubation',
-      period: '2026 · Final Grade: 1.00',
-      type: 'Startup Incubation',
+      role: 'Hackathon & Rapid Prototyping Lead',
+      organization: 'GDG On Campus USTP & GDG Cagayan de Oro',
+      period: '2026',
+      type: 'Hackathons',
       summary:
-        'Led product engineering and startup validation for the SwineFattening Decision Support System, earning the highest possible final grade (1.00).',
-      outcome: '1.00 Final Grade · Startup Validated',
+        'Builds and demos working prototypes under tight event deadlines, keeping scope focused on problems that hold up under live judging.',
+      outcome: '2nd Runner-Up (GDG Solution Challenge) · DevFest Builder',
       highlights:
-        'Directed sprint execution, farmer problem discovery, and end-to-end delivery of the offline-first decision support system.',
-      skills: ['Product Leadership', 'Full-Stack Architecture', 'Startup Validation'],
-    },
-    {
-      role: 'Team Leader & Lead Full-Stack Developer',
-      organization: 'GDG On Campus – USTP · "INNOVATE: A Solution Challenge"',
-      period: 'April 2026 · 2nd Runner-Up',
-      type: 'Hackathon / GDG',
-      summary:
-        'Led team development and architecture for IntelliSwine—an AI-assisted growth monitoring and early-alert app engineered under competition deadlines.',
-      outcome: '2nd Runner-Up · GDG USTP Challenge',
-      highlights:
-        'Built AI-assisted growth-curve comparison and early delay alert flows in React + REST APIs while keeping demo scope focused and resilient.',
-      skills: ['React.js', 'RESTful APIs', 'AI Integration', 'Team Lead'],
-    },
-    {
-      role: 'Team Leader & Lead Full-Stack Developer',
-      organization: 'BSIT Capstone Research · USTP – Balubal Campus',
-      period: '2025 – Present',
-      type: 'Capstone',
-      summary:
-        'Architected an offline-first PWA using Java (Spring Boot), React, and PostgreSQL, coordinating sprint tasks, database design, and deployment.',
-      outcome: 'Offline-First Production Architecture',
-      highlights:
-        'Engineered ordered client-side offline sync queues, Flyway database migrations, and Spring Boot REST endpoints.',
-      skills: ['Java', 'Spring Boot', 'PostgreSQL', 'PWA'],
+        'Shipped rapid MVPs across AI monitoring and agentic web tooling while coordinating pitch narratives and resilient demo flows.',
+      skills: ['Rapid Prototyping', 'Live Pitching', 'React & APIs', 'AI Tooling'],
     },
   ],
 
   timeline: [
     {
       year: '2023',
-      shortTitle: 'Agri-Fishery roots, With Honors, and a leap into IT.',
+      shortTitle: 'Agri-Fishery roots and a leap into software.',
       label: 'Where it started',
-      title: 'Agri-Fishery roots, With Honors, and a leap into IT.',
+      title: 'Agri-Fishery roots and a leap into software.',
       paragraphs: [
-        'In 2023 I graduated With Honors from the Technical-Vocational-Livelihood – Agri-Fishery Arts (TVL-AFA) strand at Balubal National High School in Cagayan de Oro City. Growing up around agriculture showed me how much daily farm decisions still relied on guesswork and paper notebooks.',
-        'When I entered the BS Information Technology program at USTP – Balubal Campus as a Cagayan de Oro City Scholar (CEDO), I started from the fundamentals—programming logic, HTML, CSS, and Java—with one clear goal: learn how to build software that people in my community could actually use.',
+        'In 2023 I graduated With Honors from the TVL Agri-Fishery Arts strand at Balubal National High School in Cagayan de Oro City. Spending time around agriculture showed me how many everyday farm decisions still depended on guesswork and paper notebooks.',
+        'When I entered BS Information Technology at USTP Balubal Campus as a Cagayan de Oro City Scholar (CEDO), I started from the basics: programming logic, HTML, CSS, and Java. My goal was simple from day one: learn how to build software that people around me could actually use.',
       ],
-      highlight: 'Graduated With Honors (TVL-AFA) · Entered BSIT at USTP Balubal',
+      highlight: 'TVL Agri-Fishery Arts · Started BSIT at USTP Balubal',
     },
     {
       year: '2024',
-      shortTitle: 'First Honor standing (1.08 GPA) and core backend foundations.',
+      shortTitle: 'Turning syntax into real systems and backend fundamentals.',
       label: 'Building the foundation',
-      title: 'First Honor standing (1.08 GPA) and core backend foundations.',
+      title: 'Turning syntax into real systems and backend fundamentals.',
       paragraphs: [
-        'Second year is when code stopped being just syntax and started becoming systems. I dove deep into object-oriented programming in Java and C#, relational database design across PostgreSQL, MySQL, and SQL Server, and computer networking through the Cisco Networking Academy (NetAcad) Career Path.',
-        'Balancing heavy lab coursework with consistent discipline paid off—earning Consistent First & Second Honor Awardee standing and reaching a 1.08 GPA in the 1st Semester of AY 2024–2025.',
+        'Second year is when code stopped feeling like class exercises and started becoming real systems. I dug into object-oriented design in Java and C#, relational databases across PostgreSQL, MySQL, and SQL Server, and networking fundamentals through Cisco NetAcad.',
+        'Staying consistent across heavy lab work paid off, earning First Honor standing with a 1.08 semester GPA and laying the technical habits I still lean on today.',
       ],
-      highlight: '1.08 Semester GPA (First Honor Awardee) · 6 Cisco NetAcad Modules',
+      highlight: '1.08 Semester GPA · 5 Cisco NetAcad Certificates',
     },
     {
       year: '2025',
-      shortTitle: 'Offline-first PWA capstone & leading full-stack sprints.',
+      shortTitle: 'Offline-first engineering, game dev, and leading a team.',
       label: 'Stepping up to lead',
-      title: 'Offline-first PWA capstone & leading full-stack sprints.',
+      title: 'Offline-first engineering, game dev, and leading a team.',
       paragraphs: [
-        'In 2025 my TVL Agri-Fishery background and BSIT training came full circle. Serving as Team Leader and Lead Full-Stack Developer, I architected the SwineFattening Decision Support System for farmers in Barangay Balubal.',
-        'Farms do not always have stable signal, so a normal web app was not enough. We engineered an offline-first Progressive Web App (PWA) using Java (Spring Boot), React, PostgreSQL, and Flyway migrations—automating feeding and growth analytics even without constant internet access.',
+        'In 2025 my Agri-Fishery roots and software skills finally intersected. Stepping up as team lead, I architected the SwineFattening Decision Support System for raisers in Barangay Balubal, built offline-first with Spring Boot, React, PostgreSQL, and Flyway because barn signal is never guaranteed.',
+        'Outside web systems, I also shipped two 2D Unity games in C# (CodeQuest and Slime Dash) to itch.io and Android, sharpening my feel for responsive UI, state machines, and cross-platform builds.',
       ],
-      highlight: 'Team Leader & Lead Developer · Spring Boot + React + Offline-First PWA',
+      highlight: 'Offline-First PWA Architecture · Unity 2D Games Shipped',
     },
     {
       year: '2026',
-      shortTitle: 'GDG 2nd Runner-Up, 1.00 Startup Lab, and ready for OJT.',
-      label: 'Stages, Startup Lab & OJT',
-      title: 'GDG 2nd Runner-Up, 1.00 Startup Lab, and ready for OJT.',
+      shortTitle: 'Startup Lab, GDG stages, and real client launches.',
+      label: 'Shipping in the wild',
+      title: 'Startup Lab, GDG stages, and real client launches.',
       paragraphs: [
-        'In April 2026, our team built IntelliSwine—an AI-assisted swine growth monitoring and early-alert app—winning 2nd Runner-Up at Google Developer Groups (GDG) On Campus – USTP’s "INNOVATE: A Solution Challenge." By August, we completed the 10-Week Trailblazer Startup Lab Midyear Incubation Program with the highest possible final grade of 1.00.',
-        'In November 2026, I also joined Google Developer Group (GDG) Cagayan de Oro’s DevFest 2026 Buildathon Roadshow (Bukidnon Stop at Northern Bukidnon State College), building with Google technologies in the Agentic Era. Outside the code editor, I serve as Head of Events & Management for ISDA Balubal Association (CEDO), and with 1,800+ GitHub contributions in 2026, I am ready for a 486-hour OJT / software engineering internship.',
+        '2026 pushed my work outside the classroom. Our team placed 2nd Runner-Up at GDG On Campus USTP with IntelliSwine, completed USTP’s 10-Week Trailblazer Startup Lab with a 1.00 grade, and joined GDG Cagayan de Oro’s DevFest Buildathon Roadshow.',
+        'I also expanded into privacy-first PWA tooling with Haraya, built a full Spring Boot 4 dairy platform (LactoFeedMoo), and launched bespoke music portfolios for local Cagayan de Oro artists Kerls and HRLD VICADA. Alongside serving as Events Head for ISDA Balubal scholars, I kept shipping daily with 1,800+ GitHub contributions.',
       ],
-      highlight: '2nd Runner-Up GDG Solution Challenge · 1.00 Startup Lab · 1,800+ Contributions',
+      highlight: 'Client Launches · GDG 2nd Runner-Up · 1.00 Startup Lab',
     },
   ],
 
@@ -779,39 +773,49 @@ export const portfolioData = {
     {
       lead: 'Build for real conditions,',
       accent: 'not ideal Wi-Fi.',
-      body: 'Designing for Barangay Balubal farms taught me that reliability means handling offline states, sync queues, and edge cases gracefully.',
+      body: 'Designing for Barangay Balubal farms taught me that reliability means handling offline states, sync queues, and bad connections gracefully.',
     },
     {
-      lead: 'Domain knowledge is an',
+      lead: 'Domain context is an',
       accent: 'unfair advantage.',
-      body: 'Starting in Agri-Fishery Arts before BSIT helped me translate real farmer problems into database schemas and analytics that actually make sense.',
+      body: 'Starting in Agri-Fishery Arts before IT helped me translate real farmer habits into schemas and interfaces that make sense on the first try.',
     },
     {
       lead: 'Consistency shows up in the',
       accent: 'commit graph.',
-      body: 'Showing up daily—across Spring Boot APIs, ASP.NET Core services, and React interfaces—compounds faster than cramming before deadlines.',
+      body: 'Showing up daily across web apps, backend systems, and client builds compounds much faster than cramming before deadlines.',
     },
     {
       lead: 'Lead by unblocking',
       accent: 'your teammates.',
-      body: 'As capstone and hackathon team lead, clean API contracts, Flyway migrations, and clear task breakdowns kept everyone shipping together.',
+      body: 'Clear structure, shared agreements, and honest communication kept our capstone and hackathon teams shipping smoothly.',
     },
     {
       lead: 'Test your work',
       accent: 'outside the classroom.',
-      body: 'Pitching at GDG Solution Challenge and USTP’s 10-Week Startup Lab forced our code to stand up to live judging and real user scrutiny.',
+      body: 'Live client launches, GDG judging panels, and 60-user field tests force software to hold up against real scrutiny.',
     },
     {
       lead: 'Turn plans into',
       accent: 'moments that matter.',
-      body: 'Leading events for ISDA Balubal city scholars taught me communication, ownership, and logistics—skills that matter just as much in engineering teams.',
+      body: 'Running events for ISDA Balubal city scholars sharpened my communication and ownership, which matter just as much on engineering teams.',
     },
   ],
 
   techStack: [
     {
       category: 'Frontend',
-      items: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Progressive Web App (PWA)'],
+      items: [
+        'React.js',
+        'TypeScript',
+        'JavaScript',
+        'Tailwind CSS',
+        'Three.js',
+        'Framer Motion',
+        'HTML5',
+        'CSS3',
+        'Progressive Web App (PWA)',
+      ],
     },
     {
       category: 'Backend & APIs',
@@ -819,7 +823,7 @@ export const portfolioData = {
     },
     {
       category: 'Databases & Caching',
-      items: ['PostgreSQL', 'SQL Server', 'MySQL', 'H2', 'Redis', 'Flyway'],
+      items: ['PostgreSQL', 'SQL Server', 'MySQL', 'H2', 'Redis', 'Flyway', 'IndexedDB'],
     },
     {
       category: 'Cloud, DevOps & Tools',
@@ -827,14 +831,12 @@ export const portfolioData = {
         'Docker',
         'Render',
         'Vercel',
+        'Unity',
         'Custom Domain & DNS',
         'Brevo Email API',
         'Git & GitHub',
         'Postman',
         'Bruno',
-        'VS Code',
-        'Visual Studio',
-        'Antigravity IDE',
       ],
     },
   ],
@@ -842,26 +844,26 @@ export const portfolioData = {
   education: [
     {
       degree: 'Bachelor of Science in Information Technology',
-      school: 'University of Science and Technology of Southern Philippines (USTP) – Balubal Campus, Cagayan de Oro City',
+      school: 'University of Science and Technology of Southern Philippines (USTP) · Balubal Campus, Cagayan de Oro',
       period: 'Expected 2027',
       details: [
-        'Consistent First & Second Honor Awardee (1st Year – Present)',
-        'First Honor Awardee (1st Semester AY 2024–2025, GPA: 1.08)',
-        'Relevant Coursework: Software Engineering, Web Systems & Technologies, Database Management, System Administration & Maintenance, Computer Networking, Capstone Research',
+        'Consistent First & Second Honor Awardee (1st Year to Present)',
+        'First Honor Awardee (1st Semester AY 2024-2025, GPA: 1.08)',
+        'Cagayan de Oro City Scholar (CEDO)',
       ],
     },
     {
-      degree: 'Senior High School | TVL – Agri-Fishery Arts (TVL-AFA)',
+      degree: 'Senior High School · TVL Agri-Fishery Arts (TVL-AFA)',
       school: 'Balubal National High School, Cagayan de Oro City',
-      period: '2022 – 2023',
+      period: '2022 - 2023',
       details: ['Graduated With Honors'],
     },
   ],
 
   credentials: [
     {
-      title: '2nd Runner-Up — "INNOVATE: A Solution Challenge" (IntelliSwine)',
-      issuer: 'Google Developer Groups (GDG) On Campus – USTP',
+      title: '2nd Runner-Up: "INNOVATE: A Solution Challenge" (IntelliSwine)',
+      issuer: 'Google Developer Groups (GDG) On Campus · USTP',
       date: 'April 2026',
       badge: '2nd Runner-Up',
       kind: 'award',
@@ -870,19 +872,19 @@ export const portfolioData = {
           src: innovateFeatureImg,
           label: 'Award & USTP Feature',
           caption:
-            'USTP Strategic Communication feature highlighting BSIT Balubal students winning 2nd Runner-Up with GDG On Campus – USTP Certificate of Recognition (April 30, 2026).',
+            'USTP Strategic Communication feature highlighting BSIT Balubal students winning 2nd Runner-Up with GDG On Campus USTP Certificate of Recognition (April 30, 2026).',
         },
         {
           src: innovateWinnersImg,
           label: 'Official Winners',
           caption:
-            'Official GDG On Campus – USTP Solution Challenge results naming IntelliSwine as 2nd Runner-Up.',
+            'Official GDG On Campus USTP Solution Challenge results naming IntelliSwine as 2nd Runner-Up.',
         },
         {
           src: innovateCampusesImg,
           label: 'Inter-Campus Roster',
           caption:
-            'GDG On Campus – USTP Innovate cohort featuring 40 participants across Alubijid, Balubal, CDO, Claveria, and Panaon campuses.',
+            'GDG On Campus USTP Innovate cohort featuring 40 participants across Alubijid, Balubal, CDO, Claveria, and Panaon campuses.',
         },
       ],
       links: [
@@ -899,7 +901,7 @@ export const portfolioData = {
         'Recognized for leading the development of IntelliSwine, an AI-assisted swine growth monitoring and early-alert application.',
     },
     {
-      title: '10-Week Trailblazer Startup Lab Midyear Incubation Program (Grade: 1.00)',
+      title: '10-Week Trailblazer Startup Lab Midyear Incubation (Grade: 1.00)',
       issuer: 'USTP Center for Entrepreneurship and Technology',
       date: 'August 2026',
       badge: 'Final Grade: 1.00',
@@ -909,12 +911,12 @@ export const portfolioData = {
           src: incubationEventImg,
           label: 'Top 20 Completers',
           caption:
-            'USTP Center for Entrepreneurship and Technology — Student Bootcamp Top 20 Completers awarding with certificate holder Wendel T. Lapura.',
+            'USTP Center for Entrepreneurship and Technology Student Bootcamp Top 20 Completers awarding with certificate holder Wendel T. Lapura.',
         },
         {
           src: null,
           label: 'Incubation Certificate',
-          caption: '10-Week Trailblazer Startup Lab close-up certificate scan placeholder.',
+          caption: '10-Week Trailblazer Startup Lab close-up certificate scan.',
         },
       ],
       detail:
@@ -931,79 +933,57 @@ export const portfolioData = {
         {
           src: devfestCert,
           label: 'Certificate',
-          caption: 'GDG Cagayan de Oro — DevFest 2026 Buildathon Roadshow Certificate (ID: 9WDD-FKC5).',
+          caption: 'GDG Cagayan de Oro: DevFest 2026 Buildathon Roadshow Certificate (ID: 9WDD-FKC5).',
         },
         {
           src: devfestEventImg,
           label: 'Event Photo',
           caption:
-            'Google Developer Group Cagayan de Oro — DevFest 2026 community and builders group stage photo.',
+            'Google Developer Group Cagayan de Oro DevFest 2026 community and builders group stage photo.',
         },
       ],
       detail:
-        'Actively participated in building and innovating with Google technologies in the Agentic Era while contributing to the Northern Mindanao tech community.',
+        'Built and collaborated with Google technologies in the Agentic Era alongside Northern Mindanao developers.',
     },
     {
       title: 'Cisco Networking Academy (NetAcad): Network Technician Career Path',
       issuer: 'Cisco Networking Academy',
-      date: 'January – February 2025',
+      date: 'January - February 2025',
       badge: '5 Verified Certificates',
       kind: 'training',
       gallery: [
         {
           src: ciscoNetworkingBasics,
           label: 'Networking Basics',
-          caption: 'Cisco NetAcad — Networking Basics (Completed Feb 5, 2025).',
+          caption: 'Cisco NetAcad: Networking Basics (Completed Feb 5, 2025).',
         },
         {
           src: ciscoDevicesConfig,
           label: 'Devices & Configuration',
           caption:
-            'Cisco NetAcad — Networking Devices and Initial Configuration (Completed Feb 9, 2025).',
+            'Cisco NetAcad: Networking Devices and Initial Configuration (Completed Feb 9, 2025).',
         },
         {
           src: ciscoAddressing,
           label: 'Addressing & Troubleshooting',
           caption:
-            'Cisco NetAcad — Network Addressing and Basic Troubleshooting (Completed Feb 10, 2025).',
+            'Cisco NetAcad: Network Addressing and Basic Troubleshooting (Completed Feb 10, 2025).',
         },
         {
           src: ciscoIoTCourse,
           label: 'IoT & Digital Transformation',
           caption:
-            'Cisco NetAcad — Introduction to IoT and Digital Transformation (Completed Jan 26, 2025).',
+            'Cisco NetAcad: Introduction to IoT and Digital Transformation (Completed Jan 26, 2025).',
         },
         {
           src: ciscoIoTCredential,
           label: 'Verified IoT Credential',
           caption:
-            'Cisco Networking Academy Student Level Credential & QR Verification — Introduction to Internet of Things (Issued Jan 26, 2025).',
+            'Cisco Networking Academy Student Level Credential & QR Verification: Introduction to Internet of Things (Issued Jan 26, 2025).',
         },
       ],
       detail:
-        'Completed Cisco Networking Academy training covering Networking Basics, Networking Devices & Initial Configuration, Network Addressing & Troubleshooting, and IoT & Digital Transformation.',
-    },
-    {
-      title: 'First Honor Awardee — Academic Excellence Standing (GPA: 1.08)',
-      issuer: 'USTP – Balubal Campus · BS Information Technology',
-      date: 'AY 2024–2025',
-      badge: 'Academic Honor · Placeholder',
-      kind: 'award',
-      isPlaceholder: true,
-      gallery: [
-        {
-          src: null,
-          label: 'Honor Certificate',
-          caption: 'First & Second Honor Awardee certificate / Dean’s List proof placeholder.',
-        },
-        {
-          src: null,
-          label: 'Recognition Photo',
-          caption: 'Academic recognition ceremony photo placeholder.',
-        },
-      ],
-      detail:
-        'Consistent First & Second Honor Awardee from 1st Year to Present, achieving a 1.08 GPA in 1st Semester AY 2024–2025. Swap with your official certificate scan when ready.',
+        'Completed 5 verified Cisco Networking Academy credentials covering networking fundamentals, device configuration, addressing, troubleshooting, and IoT.',
     },
   ],
 };

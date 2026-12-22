@@ -38,28 +38,28 @@ function SplitWords({ text, offset = 0 }) {
 
 const milestoneReel = [
   {
+    tag: 'Client Commissions · CDO',
+    title: 'Kerls & HRLD VICADA Artist Websites',
+    role: 'Custom music portfolios built for local Cagayan de Oro artists, complete with interactive stages and booking',
+    Icon: Code2,
+  },
+  {
     tag: 'Capstone & Startup Lab · 1.00',
     title: 'SwineFattening Decision Support System',
-    role: 'Team Leader & Lead Full-Stack Developer · Spring Boot, React, PostgreSQL, Offline PWA',
+    role: 'Led product delivery of a farm management app field-tested with 60 raisers in Barangay Balubal',
     Icon: Layers,
   },
   {
     tag: 'GDG Solution Challenge · 2nd Runner-Up',
-    title: 'IntelliSwine AI Growth Monitoring',
-    role: 'Team Leader & Lead Developer · Early growth-delay alerts for local swine farmers',
+    title: 'IntelliSwine & DevFest Buildathon',
+    role: 'Rapid prototyping and live pitching across Northern Mindanao Google Developer events',
     Icon: Award,
   },
   {
     tag: 'CEDO City Scholarship · CDO',
-    title: 'ISDA Balubal Association — Events Head',
-    role: 'Organizing scholar programs & community events — "Turning plans into moments that matter"',
+    title: 'ISDA Balubal Association: Events Head',
+    role: 'Organizing scholar assemblies and community programs ("Turning plans into moments that matter")',
     Icon: Users,
-  },
-  {
-    tag: 'Academic Excellence · USTP Balubal',
-    title: '1.08 Semester GPA & Cisco NetAcad',
-    role: 'Consistent First & Second Honor Awardee + 6 Network Technician Career Path modules',
-    Icon: Code2,
   },
 ];
 
@@ -715,8 +715,9 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
             </h1>
 
             <p className="j-hero-lead" data-j-reveal="" style={{ '--i': 4 }}>
-              Four years—from Agri-Fishery Arts in Balubal to a 1.08 GPA in BSIT, offline-first
-              full-stack engineering, and GDG stages. Told in chapters, 2023 to now.
+              Four years of building, from Agri-Fishery Arts in Balubal to software used by local
+              farms, indie games, GDG stages, and custom artist websites. Told in chapters, 2023 to
+              now.
             </p>
 
             <button
@@ -746,7 +747,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                   setLightbox({
                     src: profile.avatarPath,
                     year: '2026',
-                    caption: `${profile.name}, 4th-Year BSIT & Lead Full-Stack Developer at USTP – Balubal Campus.`,
+                    caption: `${profile.name}, Full-Stack Developer based in Cagayan de Oro.`,
                   })
                 }
                 aria-label="Open portrait in viewer"
@@ -763,7 +764,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
               </button>
             </div>
             <figcaption className="mt-2.5 text-sm text-[var(--j-ink-3)]">
-              {profile.name}, 4th-Year BSIT Student at USTP – Balubal Campus. 2026.
+              {profile.name}, Full-Stack Developer · Cagayan de Oro, 2026.
             </figcaption>
           </figure>
         </div>
@@ -864,7 +865,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                       1.08
                     </span>
                     <span className="j-stat-label">
-                      First Honor semester GPA (AY 2024–2025) + 6 Cisco NetAcad modules
+                      First Honor semester GPA (AY 2024-2025) + 5 Cisco NetAcad certificates
                     </span>
                   </p>
                 </article>
@@ -887,7 +888,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                     ))}
                   </div>
                   <p className="j-pivot" data-j-reveal="">
-                    Farms don’t always have Wi-Fi—so we engineered it{' '}
+                    Farms don’t always have Wi-Fi, so we engineered it{' '}
                     <mark className="j-hl">offline-first</mark> from day one.
                   </p>
                 </article>
@@ -929,7 +930,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                             src: '/story/isda-balubal.jpg',
                             year: '2026',
                             caption:
-                              'Head of Events & Management — ISDA Balubal Association (CEDO City Scholarship Office, Cagayan de Oro City).',
+                              'Head of Events & Management, ISDA Balubal Association (CEDO City Scholarship Office, Cagayan de Oro City).',
                           })
                         }
                         aria-label="Open ISDA Balubal leadership poster"
@@ -937,7 +938,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                       >
                         <img
                           src="/story/isda-balubal.jpg"
-                          alt="Wendel Lapura — Events Head, ISDA Balubal Association (CEDO)"
+                          alt="Wendel Lapura, Events Head, ISDA Balubal Association (CEDO)"
                           loading="lazy"
                           className="h-full w-full object-cover"
                         />
@@ -947,7 +948,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                       </button>
                     </div>
                     <figcaption className="mt-2.5 text-sm text-[var(--j-ink-3)]">
-                      Serving as Events Head for ISDA Balubal Association (CEDO City Scholars) —
+                      Serving as Events Head for ISDA Balubal Association (CEDO City Scholars):
                       “Turning plans into moments that matter.”
                     </figcaption>
                   </figure>
@@ -1074,7 +1075,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
           <div>
             <p className="font-display text-lg font-bold text-[var(--j-ink)]">{profile.name}</p>
             <p className="text-sm text-[var(--j-ink-2)]">
-              Full-Stack Software Developer · BSIT, USTP – Balubal Campus.
+              Full-Stack &amp; Freelance Developer · Cagayan de Oro City.
             </p>
           </div>
           <div className="flex flex-wrap gap-5 text-sm font-medium">

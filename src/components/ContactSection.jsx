@@ -144,7 +144,7 @@ async function submitWithFallback({
   } catch {
     return {
       ok: false,
-      error: 'Connection issue—please send via your email app below or try again.',
+      error: 'Connection issue. Please send via your email app below or try again.',
     };
   } finally {
     window.clearTimeout(fsTimer);
@@ -279,7 +279,7 @@ export default function ContactSection({ contact, resumePath }) {
     setBookError(null);
 
     const dateLabel = formatShortDate(selectedDate);
-    const plainSubject = `[Call Booking] ${callPurpose} — ${dateLabel} at ${selectedTime} PHT`;
+    const plainSubject = `[Call Booking] ${callPurpose} | ${dateLabel} at ${selectedTime} PHT`;
     const plainBody =
       `Call Booking Request\n` +
       `• Purpose: ${callPurpose}\n` +
@@ -336,8 +336,8 @@ export default function ContactSection({ contact, resumePath }) {
 
     const isHiring = inquiryTrack === 'employment';
     const plainSubject = isHiring
-      ? `[Hiring / OJT Inquiry] ${inquiryForm.roleType} — ${inquiryForm.orgOrBusiness || inquiryForm.name}`
-      : `[Project Inquiry] ${inquiryForm.projectNeed} — ${inquiryForm.orgOrBusiness || inquiryForm.name}`;
+      ? `[Hiring / OJT Inquiry] ${inquiryForm.roleType} | ${inquiryForm.orgOrBusiness || inquiryForm.name}`
+      : `[Project Inquiry] ${inquiryForm.projectNeed} | ${inquiryForm.orgOrBusiness || inquiryForm.name}`;
 
     const details = isHiring
       ? `• Company / Org: ${inquiryForm.orgOrBusiness}\n• Opportunity: ${inquiryForm.roleType}\n• Setup: ${inquiryForm.workSetup}`
@@ -397,7 +397,7 @@ export default function ContactSection({ contact, resumePath }) {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden py-16 sm:py-24">
+    <section id="contact" className="relative scroll-mt-16 overflow-hidden py-16 sm:py-24">
       {/* Subtle ambient glow + Closing Particle Ribbon */}
       <div
         aria-hidden="true"
@@ -409,19 +409,15 @@ export default function ContactSection({ contact, resumePath }) {
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* LEFT COLUMN: Dual-Purpose Positioning & Direct Contact Cards */}
           <div className="lg:col-span-5">
-            <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-blue-500">
-              Contact · Open for OJT, Employment &amp; Freelance
-            </span>
-
-            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl sm:leading-[1.08]">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl sm:leading-[1.08]">
               Let’s talk about{' '}
               <span className="ai-gradient-text">your team or project.</span>
             </h2>
 
             <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Book a 15-minute call at a time that suits you, or send a quick inquiry—whether
-              you’re hiring for an <strong>OJT / junior developer role</strong> or need{' '}
-              <strong>custom web &amp; software</strong> built.
+              Book a 15-minute call at a time that works for you, or send a quick inquiry if you
+              need <strong>custom web &amp; software</strong> built or are hiring for a{' '}
+              <strong>developer or OJT role</strong>.
             </p>
 
             {/* Large Email Card (Reference layout) */}
@@ -636,7 +632,7 @@ export default function ContactSection({ contact, resumePath }) {
                           </h3>
                           <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                             Purpose: <strong>{bookedSummary.purpose}</strong> ({bookedSummary.format}
-                            ). Sent directly to Wendel’s inbox—I’ll confirm shortly.
+                            ). Sent directly to Wendel’s inbox. I’ll confirm shortly.
                           </p>
                           <div className="mt-4 flex flex-wrap items-center gap-3">
                             <button
@@ -908,7 +904,7 @@ export default function ContactSection({ contact, resumePath }) {
                             Inquiry sent!
                           </h3>
                           <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                            Your message has been delivered to <strong>{contact.email}</strong>—I
+                            Your message has been delivered to <strong>{contact.email}</strong>. I
                             reply within one working day.
                           </p>
                           <div className="mt-4 flex flex-wrap items-center gap-3">

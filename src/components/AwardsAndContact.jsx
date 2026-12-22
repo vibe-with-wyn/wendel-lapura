@@ -51,12 +51,12 @@ function CredentialCard({ cred, onInspect }) {
           <button
             type="button"
             onClick={() => onInspect(cred, slideIdx)}
-            aria-label={`Inspect ${cred.title} — ${activeSlide.label}`}
+            aria-label={`Inspect ${cred.title}: ${activeSlide.label}`}
             className="block h-full w-full cursor-zoom-in bg-slate-100 text-left focus:outline-none dark:bg-[#0b101b]"
           >
             <img
               src={activeSlide.src}
-              alt={`${cred.title} — ${activeSlide.label}`}
+              alt={`${cred.title}: ${activeSlide.label}`}
               loading="lazy"
               decoding="async"
               className="h-full w-full object-contain object-center transition-opacity duration-200 group-hover:opacity-95"
@@ -66,7 +66,7 @@ function CredentialCard({ cred, onInspect }) {
           <button
             type="button"
             onClick={() => onInspect(cred, slideIdx)}
-            aria-label={`View ${cred.title} — ${activeSlide.label}`}
+            aria-label={`View ${cred.title}: ${activeSlide.label}`}
             className="relative flex h-full w-full cursor-pointer flex-col items-center justify-center px-6 text-center focus:outline-none"
           >
             <div
@@ -246,14 +246,14 @@ export default function AwardsAndContact({ education, credentials, contact, resu
         className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-blue-500">
-            Education &amp; Recognition
-          </span>
-          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Honors, awards &amp; <span className="ai-gradient-text">certifications</span>.
           </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            Academic standing, startup incubation, and verified credentials.
+          </p>
 
-          {/* Education Top Row — Balanced 2-Column Strip */}
+          {/* Education Top Row: Balanced 2-Column Strip */}
           <div className="mt-10">
             <h3 className="font-display flex items-center gap-2 text-base font-bold text-[var(--text-primary)]">
               <GraduationCap className="h-5 w-5 text-blue-500" />
@@ -373,7 +373,7 @@ export default function AwardsAndContact({ education, credentials, contact, resu
               {activeSlide.src ? (
                 <img
                   src={activeSlide.src}
-                  alt={`${lightbox.cred.title} — ${activeSlide.label}`}
+                  alt={`${lightbox.cred.title}: ${activeSlide.label}`}
                   className="mx-auto max-h-[70vh] w-auto rounded-xl object-contain"
                 />
               ) : (

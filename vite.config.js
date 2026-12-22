@@ -19,10 +19,10 @@ export default defineConfig({
         'Wendel_Lapura_Resume.pdf',
       ],
       manifest: {
-        name: 'Wendel T. Lapura — Portfolio',
+        name: 'Wendel T. Lapura | Portfolio',
         short_name: 'Wendel Lapura',
         description:
-          'Full-Stack Software Developer portfolio showcasing SwineFattening, Haraya, CodeQuest, Slime Dash, and LactoFeedMoo.',
+          'Full-Stack & Freelance Software Developer portfolio featuring offline-first PWAs, backend systems, Unity games, and bespoke client websites.',
         theme_color: '#0e0f12',
         background_color: '#0e0f12',
         display: 'standalone',

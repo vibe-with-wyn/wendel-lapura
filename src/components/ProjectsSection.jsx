@@ -72,7 +72,7 @@ function ProjectCard({ project, onOpenProject }) {
               {currentSlide.src ? (
                 <img
                   src={currentSlide.src}
-                  alt={`${project.title} — ${currentSlide.label || 'System preview'}`}
+                  alt={`${project.title}: ${currentSlide.label || 'System preview'}`}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-contain object-center transition-opacity duration-200 group-hover:opacity-95"
@@ -250,16 +250,12 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-blue-500">
-              Selected Work · Developing Solutions, Not Just Software!
-            </span>
-            <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
               Projects built for <span className="ai-gradient-text">real-world use</span>.
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Writing code is only half the work. Each case study breaks down the real-world
-              constraint, why I chose the architecture, what broke along the way, and what I would
-              do differently in v2.
+              Each case study covers the real problem, what broke along the way, and how it
+              shipped.
             </p>
           </div>
 
@@ -323,7 +319,7 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
           </div>
         </div>
 
-        {/* Bento Grid — Each card links to its dedicated /projects/<id> page */}
+        {/* Bento Grid: Each card links to its dedicated /projects/<id> page */}
         {filtered.length === 0 ? (
           <div className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-8 text-center">
             <p className="text-sm text-[var(--text-secondary)]">
@@ -372,8 +368,8 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
               Have a project like one of these?
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Tell me the problem you are trying to solve—or the role you’re hiring for—and I’ll
-              share how I would approach it.
+              Tell me the problem you want to solve, or the role you’re hiring for, and I’ll share
+              how I would approach it.
             </p>
           </div>
 

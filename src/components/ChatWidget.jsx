@@ -2,34 +2,43 @@ import { useEffect, useState } from 'react';
 import { ArrowUp, MessageCircleQuestion, X, Send } from 'lucide-react';
 
 const quickPrompts = [
-  'Is Wendel available for OJT?',
-  'Tell me about SwineFattening DSS',
+  'What projects has Wendel built?',
+  'Tell me about his client websites',
   'What is his tech stack?',
-  'How can I contact him?',
+  'Is he open for freelance or OJT?',
 ];
 
 const bubblePrompts = [
   'Want to ask something?',
-  'Available for 486-hr OJT!',
-  'Ask about my Capstone & stack',
-  'Need my Resume or GPA?',
+  'Ask about my recent builds',
+  'Open for projects & roles',
+  'Curious about my stack?',
 ];
 
 function getGroundedReply(question, data) {
   const q = question.toLowerCase();
-  if (q.includes('ojt') || q.includes('available') || q.includes('hours') || q.includes('intern')) {
-    return `Yes! Wendel is a 4th-year BSIT student at USTP – Balubal Campus available for OJT / Internship (486 hours), based in Cagayan de Oro City or remote.`;
+  if (q.includes('client') || q.includes('artist') || q.includes('kerls') || q.includes('hrld') || q.includes('music')) {
+    return `Wendel built two live artist websites for local Cagayan de Oro musicians: Kerls (kerlscgy.vercel.app, with a draggable vinyl turntable, twilight canvas, and AudioDock) and HRLD VICADA (hrldvicada.vercel.app, featuring a Three.js sculpted bust sound gate, audio-reactive 3D vinyl, and a draggable sticker wall).`;
   }
-  if (q.includes('swine') || q.includes('capstone') || q.includes('project')) {
-    return `Wendel led the SwineFattening Decision Support System (offline-first PWA with Java Spring Boot, React, PostgreSQL & Flyway, earning a 1.00 grade in USTP Startup Lab) and IntelliSwine (2nd Runner-Up at GDG On Campus Solution Challenge, April 2026).`;
+  if (q.includes('game') || q.includes('unity') || q.includes('codequest') || q.includes('slime')) {
+    return `He shipped two 2D Unity games in C# on itch.io and GitHub: CodeQuest: Chronicles of Code (an educational RPG teaching Java fundamentals on WebGL and Android) and Slime Dash (a precision cavern platformer).`;
   }
-  if (q.includes('stack') || q.includes('skill') || q.includes('tech') || q.includes('java') || q.includes('react')) {
-    return `His core stack includes Java (Spring Boot), C# (ASP.NET Core), PHP, JavaScript, React.js, PostgreSQL, SQL Server, MySQL, H2, Redis, Flyway, Docker, Render, Vercel, Postman, and Bruno.`;
+  if (q.includes('haraya') || q.includes('safety') || q.includes('legal') || q.includes('dairy') || q.includes('lacto')) {
+    return `Haraya (haraya-eta.vercel.app) is a stealthy safety PWA with Notes Disguise Mode, AES-GCM encrypted evidence storage, and a PII-sanitizing Gemini AI legal triage chatbot. LactoFeedMoo is a full-stack Java 25 + Spring Boot 4 + Thymeleaf smart dairy system with scheduled health anomaly alerts.`;
+  }
+  if (q.includes('swine') || q.includes('intelli') || q.includes('capstone') || q.includes('project') || q.includes('build')) {
+    return `Across 8 featured builds, his highlights include SwineFattening DSS (offline-first React + Spring Boot PWA at swinefattening.app), IntelliSwine (GDG 2nd Runner-Up prototype), Haraya (AI safety PWA), LactoFeedMoo (Spring Boot 4 dairy platform), two Unity games (CodeQuest & Slime Dash), and two CDO artist sites (Kerls & HRLD VICADA).`;
+  }
+  if (q.includes('stack') || q.includes('skill') || q.includes('tech') || q.includes('java') || q.includes('react') || q.includes('three')) {
+    return `His main stack covers React, TypeScript, Tailwind CSS, Three.js, Framer Motion, Java (Spring Boot), C# (ASP.NET Core & Unity), PHP, PostgreSQL, SQL Server, MySQL, Redis, Flyway, IndexedDB, Docker, Render, and Vercel.`;
+  }
+  if (q.includes('ojt') || q.includes('freelance') || q.includes('available') || q.includes('hire') || q.includes('intern') || q.includes('role')) {
+    return `Yes! Wendel takes on freelance web and full-stack client builds, and is also open to junior software engineering roles and OJT / internships in Cagayan de Oro or remote. You can book a 15-minute call or send an inquiry right in the Contact section.`;
   }
   if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('resume')) {
-    return `You can reach Wendel at ${data.contact.email} or ${data.contact.phone}, or view his GitHub (${data.contact.github}) and LinkedIn.`;
+    return `You can reach Wendel at ${data.contact.email} or ${data.contact.phone}, browse his GitHub (${data.contact.github}), or grab his Resume PDF from the header and contact section.`;
   }
-  return `I'm Wendel's portfolio assistant (Phase 2 AI-ready!). Ask about his 486-hour OJT availability, SwineFattening & IntelliSwine projects, tech stack, or contact details.`;
+  return `Ask me about Wendel's 8 featured projects (web apps, PWAs, Unity games, or CDO artist sites), his tech stack, or how to work together on a project or role.`;
 }
 
 export default function ChatWidget({ data }) {
@@ -39,7 +48,7 @@ export default function ChatWidget({ data }) {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: "Hi! I'm Wendel's portfolio assistant. Ask me about his 486-hr OJT availability, capstone projects, or tech stack.",
+      text: "Hi! Ask me about Wendel's projects, client websites, tech stack, or how to get in touch.",
     },
   ]);
 
@@ -103,7 +112,7 @@ export default function ChatWidget({ data }) {
               <div>
                 <p className="text-xs font-bold text-[var(--text-primary)]">Wendel’s Assistant</p>
                 <p className="font-mono-code text-[10px] text-[var(--text-secondary)]">
-                  Phase 2 AI-Ready Preview
+                  Quick Portfolio Guide
                 </p>
               </div>
             </div>
@@ -155,7 +164,7 @@ export default function ChatWidget({ data }) {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about OJT, stack, projects..."
+              placeholder="Ask about projects, stack, or work..."
               className="flex-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs text-[var(--text-primary)] focus:border-blue-500 focus:outline-none"
             />
             <button

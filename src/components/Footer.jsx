@@ -174,8 +174,7 @@ export default function Footer({
               Book a call or get in touch
             </a>
             <p className="mt-4 max-w-xs text-xs leading-relaxed text-[var(--text-secondary)]">
-              Open for OJT / Internship (486 hrs), entry-level software engineering roles, and
-              freelance builds.
+              Available for custom websites, web apps, and developer roles.
             </p>
           </div>
 
@@ -226,15 +225,41 @@ export default function Footer({
                 </li>
                 <li>
                   <a
-                    href="/projects/intelliswine"
+                    href="/projects/haraya"
                     onClick={(e) => {
                       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
                       e.preventDefault();
-                      onOpenProject?.('intelliswine');
+                      onOpenProject?.('haraya');
                     }}
                     className="transition-colors hover:text-[var(--text-primary)]"
                   >
-                    IntelliSwine AI
+                    Haraya Safety PWA
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/projects/hrld-vicada-portfolio"
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                      e.preventDefault();
+                      onOpenProject?.('hrld-vicada-portfolio');
+                    }}
+                    className="transition-colors hover:text-[var(--text-primary)]"
+                  >
+                    HRLD VICADA (3D)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/projects/kerls-music-portfolio"
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                      e.preventDefault();
+                      onOpenProject?.('kerls-music-portfolio');
+                    }}
+                    className="transition-colors hover:text-[var(--text-primary)]"
+                  >
+                    Kerls Portfolio
                   </a>
                 </li>
                 <li>

@@ -255,7 +255,7 @@ export default function ProjectDetailPage({
               Live Site Placeholder
             </p>
             <h3 className="font-display relative mt-3 text-lg font-bold text-[var(--text-primary)] sm:text-xl">
-              {project.title} — Live Deployment Coming Soon
+              {project.title}: Live Deployment Coming Soon
             </h3>
             <p className="relative mt-2 max-w-md text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
               Once deployed on Render or Vercel, paste your URL into{' '}
@@ -277,7 +277,7 @@ export default function ProjectDetailPage({
               Video Demo Placeholder
             </p>
             <h3 className="font-display relative mt-3 text-lg font-bold sm:text-xl">
-              {project.title} — Walkthrough Coming Soon
+              {project.title}: Walkthrough Coming Soon
             </h3>
             <p className="relative mt-2 max-w-md text-xs leading-relaxed text-slate-400 sm:text-sm">
               Paste your YouTube, Google Drive, or Loom link into{' '}
@@ -298,7 +298,7 @@ export default function ProjectDetailPage({
                 >
                   <img
                     src={currentSlide.src}
-                    alt={`${project.title} — ${currentSlide.label || 'System preview'}`}
+                    alt={`${project.title}: ${currentSlide.label || 'System preview'}`}
                     decoding="async"
                     className="mx-auto block h-auto max-h-[600px] w-full object-contain transition-opacity duration-200 group-hover:opacity-95"
                   />
@@ -576,7 +576,7 @@ export default function ProjectDetailPage({
             <div className="relative flex flex-1 items-center justify-center overflow-auto p-3 sm:p-5">
               <img
                 src={currentSlide.src}
-                alt={`${project.title} — ${currentSlide.label || 'Screenshot'}`}
+                alt={`${project.title}: ${currentSlide.label || 'Screenshot'}`}
                 className="max-h-[75vh] w-auto max-w-full rounded-xl object-contain"
               />
               {hasMultipleSlides && (

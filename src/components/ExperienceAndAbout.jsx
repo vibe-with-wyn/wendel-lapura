@@ -84,12 +84,12 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-blue-500">
-                Experience &amp; Leadership
-              </span>
-              <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
                 Where I’ve led, <span className="ai-gradient-text">built &amp; shipped</span>.
               </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                Client commissions, product leadership, community events, and hackathons.
+              </p>
             </div>
 
             {maxSlide > 0 && (
@@ -151,7 +151,7 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
                         toggleFlip(cardKey);
                       }}
                       aria-pressed={isFlipped}
-                      aria-label={`${item.role} at ${item.organization} — click to flip card`}
+                      aria-label={`${item.role} at ${item.organization} (click to flip card)`}
                       className={`flip-inner relative block h-full min-h-[320px] w-full cursor-pointer text-left focus:outline-none ${
                         isFlipped ? 'is-flipped' : ''
                       }`}
@@ -271,10 +271,7 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
         className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-blue-500">
-            About Me
-          </span>
-          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             The whole story, <span className="ai-gradient-text">told properly</span>.
           </h2>
 
@@ -290,9 +287,9 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
                   <br />a developer.
                 </h3>
                 <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                  From graduating With Honors in Agri-Fishery Arts in 2023 to earning a 1.08 GPA at
-                  USTP, leading an offline-first capstone PWA, and competing on GDG stages. Four
-                  years, told in chapters.
+                  From Agri-Fishery Arts roots in 2023 to building real software for local farms,
+                  shipping indie games, pitching on GDG stages, and launching sites for CDO artists.
+                  Four years, told in chapters.
                 </p>
 
                 <div className="mt-7">
@@ -350,12 +347,12 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
         className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-blue-500">
-            Tech Stack
-          </span>
-          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             From frontend to <span className="ai-gradient-text">deployment</span>.
           </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            The languages, frameworks, and tools behind the work above.
+          </p>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
             {techStack.map((group) => {

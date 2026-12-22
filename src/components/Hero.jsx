@@ -65,45 +65,30 @@ export default function Hero({ profile }) {
 
         {/* 3-Column Foreground Band: Portrait rises high to overlap in front of the faded tagline */}
         <div className="relative z-20 -mt-12 grid flex-1 items-end gap-6 sm:-mt-20 lg:-mt-32 lg:grid-cols-12 lg:gap-6 xl:-mt-36">
-          {/* Left Column: Role, OJT Availability & Year */}
-          <div className="order-2 flex h-full flex-col justify-end gap-6 pb-6 text-center lg:order-1 lg:col-span-4 lg:justify-between lg:pt-20 lg:pb-8 lg:text-left">
-            <div className="space-y-1.5 lg:my-auto lg:pb-10">
-              <div className="flex items-center justify-center gap-2 lg:justify-start">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span
-                    data-liquid-dot="true"
-                    className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"
-                  />
-                </span>
-                <span
-                  data-liquid-text="true"
-                  className="font-mono-code text-[11px] font-semibold tracking-[0.14em] text-[var(--text-secondary)] uppercase"
-                >
-                  Open for OJT &amp; Freelance
-                </span>
-              </div>
-
+          {/* Left Column: Clean Editorial Role & Focus */}
+          <div className="order-2 flex h-full flex-col justify-center pb-6 text-center lg:order-1 lg:col-span-4 lg:pt-20 lg:pb-16 lg:text-left">
+            <div className="space-y-1.5">
               <p
                 data-liquid-text="true"
-                className="font-display text-base font-extrabold tracking-wide text-blue-500 uppercase"
+                className="font-display text-2xl leading-tight font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.65rem]"
               >
                 Full-Stack Developer
               </p>
+
               <p
                 data-liquid-text="true"
-                className="font-mono-code text-xs font-medium text-[var(--text-secondary)] uppercase"
+                className="text-sm font-normal text-[var(--text-secondary)]"
               >
-                486 Hours · Available 2026
+                Web Apps · Systems · Client Sites
+              </p>
+
+              <p
+                data-liquid-text="true"
+                className="pt-1 text-xs font-medium text-blue-500"
+              >
+                Open for projects &amp; roles
               </p>
             </div>
-
-            <p
-              data-liquid-text="true"
-              className="font-mono-code hidden text-xs text-[var(--text-secondary)] lg:block"
-            >
-              @2026
-            </p>
           </div>
 
           {/* Center Column: High-Rising Portrait Overlapping Giant Tagline */}
@@ -141,14 +126,15 @@ export default function Hero({ profile }) {
                 data-liquid-text="true"
                 className="mx-auto max-w-sm text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px] lg:mx-0"
               >
+                I’m{' '}
                 <strong className="font-semibold text-[var(--text-primary)]">
-                  {profile.name}
-                </strong>{' '}
-                studies user needs and failure points before writing code, turning messy operational
-                bottlenecks into reliable, full-stack software built for real-world edge cases.
+                  {profile.shortName}
+                </strong>
+                . I start with the real problem before writing a line of code, turning messy
+                workflows and ideas into fast, reliable software and custom websites.
               </p>
 
-              {/* Original Action Buttons — aligned cleanly side-by-side */}
+              {/* Action buttons aligned side-by-side */}
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 lg:flex-nowrap lg:justify-start">
                 <a
                   href="#projects"

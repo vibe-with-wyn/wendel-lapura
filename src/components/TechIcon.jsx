@@ -15,7 +15,11 @@ const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons'
 
 const logoUrls = {
   'React.js': `${DEVICON_BASE}/react/react-original.svg`,
+  TypeScript: `${DEVICON_BASE}/typescript/typescript-original.svg`,
   JavaScript: `${DEVICON_BASE}/javascript/javascript-original.svg`,
+  'Tailwind CSS': `${DEVICON_BASE}/tailwindcss/tailwindcss-original.svg`,
+  'Three.js': 'https://cdn.simpleicons.org/threedotjs/ffffff',
+  'Framer Motion': 'https://cdn.simpleicons.org/framer/0055FF',
   HTML5: `${DEVICON_BASE}/html5/html5-original.svg`,
   CSS3: `${DEVICON_BASE}/css3/css3-original.svg`,
   Java: `${DEVICON_BASE}/java/java-original.svg`,
@@ -32,14 +36,12 @@ const logoUrls = {
   Docker: `${DEVICON_BASE}/docker/docker-original.svg`,
   Vercel: 'https://cdn.simpleicons.org/vercel/ffffff',
   Render: 'https://cdn.simpleicons.org/render/46E3B7',
+  Unity: 'https://cdn.simpleicons.org/unity/ffffff',
   'Git & GitHub': `${DEVICON_BASE}/git/git-original.svg`,
   Postman: `${DEVICON_BASE}/postman/postman-original.svg`,
   Bruno: 'https://www.usebruno.com/bruno-logo.png',
   'Brevo Email API': 'https://cdn.simpleicons.org/brevo/0B996E',
   'JWT Auth': 'https://www.jwt.io/icon/48?50ded677a314a04f',
-  'VS Code': `${DEVICON_BASE}/vscode/vscode-original.svg`,
-  'Visual Studio': `${DEVICON_BASE}/visualstudio/visualstudio-original.svg`,
-  'Antigravity IDE': 'https://antigravity.google/assets/image/antigravity-logo.png',
 };
 
 const fallbackIcons = {
@@ -48,10 +50,11 @@ const fallbackIcons = {
   'JWT Auth': KeyRound,
   H2: Database,
   Flyway: Database,
+  IndexedDB: Database,
   'Custom Domain & DNS': Globe,
   'Brevo Email API': Mail,
   Bruno: Wrench,
-  'Antigravity IDE': Sparkles,
+  'Framer Motion': Sparkles,
 };
 
 export default function TechIcon({ name }) {
@@ -70,7 +73,9 @@ export default function TechIcon({ name }) {
         decoding="async"
         onError={() => setFailed(true)}
         className={`h-3.5 w-3.5 shrink-0 object-contain ${
-          name === 'Vercel' ? 'invert dark:invert-0' : ''
+          name === 'Vercel' || name === 'Three.js' || name === 'Unity'
+            ? 'invert dark:invert-0'
+            : ''
         }`}
       />
     );
