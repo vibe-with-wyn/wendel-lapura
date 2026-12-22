@@ -1,48 +1,36 @@
 import { useEffect, useState } from 'react';
 import { X, Phone, FileDown } from 'lucide-react';
 
-export default function WelcomeModal({ contact, resumePath }) {
+let welcomeHandled = false;
+
+export default function WelcomeModal({ contact, resumePath, onGoToContact }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setOpen(true), 1200);
+    if (welcomeHandled || window.location.hash) return undefined;
+    const timer = setTimeout(() => {
+      if (welcomeHandled || window.location.hash) return;
+      welcomeHandled = true;
+      setOpen(true);
+    }, 1200);
     return () => clearTimeout(timer);
   }, []);
 
   const dismiss = () => {
+    welcomeHandled = true;
     setOpen(false);
   };
 
   const handleGoToContact = (e) => {
     e.preventDefault();
+    welcomeHandled = true;
     setOpen(false);
+    if (onGoToContact) {
+      onGoToContact();
+      return;
+    }
     window.history.replaceState(null, '', '#contact');
-
-    const alignToContact = (attemptsLeft = 20) => {
-      const el = document.getElementById('contact');
-      if (!el) {
-        if (attemptsLeft > 0) {
-          window.setTimeout(() => alignToContact(attemptsLeft - 1), 60);
-        }
-        return;
-      }
-
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-      // Re-align once deferred off-screen sections expand to their true height
-      [450, 900].forEach((delay) => {
-        window.setTimeout(() => {
-          const target = document.getElementById('contact');
-          if (!target) return;
-          const top = target.getBoundingClientRect().top;
-          if (Math.abs(top - 64) > 36) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }, delay);
-      });
-    };
-
-    window.requestAnimationFrame(() => alignToContact());
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   if (!open) return null;

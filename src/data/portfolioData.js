@@ -99,20 +99,40 @@ export const portfolioData = {
       title: 'SwineFattening Decision Support System',
       category: 'Full-Stack',
       featured: true,
-      period: '2025 – 2026',
-      context: 'BSIT Capstone Project & USTP 10-Week Startup Incubation · Barangay Balubal, CDO',
-      role: 'Team Leader & Lead Full-Stack Developer',
-      badge: 'Live · 1.00 Startup Lab',
+      period: '2025 - 2026',
+      context: 'Built for local swine raisers in Barangay Balubal, Cagayan de Oro',
+      role: 'Lead Full-Stack Developer',
+      badge: 'Live App',
       shortDesc:
-        'Offline-first PWA and decision support system with Gompertz growth modeling, adaptive feeding plans, PAES 401 pen capacity checks, and market-readiness analytics.',
+        'An offline-first farm management web app that replaces manual guesswork with Gompertz growth tracking, stage-based feeding plans, pen space checks, and market-readiness insights.',
       problem:
-        'Smallholder and semi-commercial swine raisers in Barangay Balubal relied on notebooks, wall calendars, and visual estimates (tantiya) for feed rations and weight tracking. That guesswork led to overcrowded pens, wasted feed, missing ADG/FCR visibility, and lost records whenever signal dropped inside rural barns.',
-      approach:
-        'Rebuilt from our earlier IntelliSwine prototype by replacing AI estimation with calibrated Gompertz growth curves inside an offline-first React 19 PWA backed by Java 21 (Spring Boot) and PostgreSQL on Render and Vercel. Added IndexedDB local sync queues, PAES 401:2001 pen capacity rules, and PCAARRD/BAI/NRC adaptive feeding targets.',
-      whatBroke:
-        'Mid-development, concurrent offline edits clashed with schema changes across teammate environments. Field testing with 60 users in Balubal confirmed strong functionality and offline reliability (84.40%, M = 4.22), while a 54.04 SUS score exposed first-time onboarding friction for rural farmers. Adding strict Flyway migrations and an ordered IndexedDB upload queue stabilized multi-device syncing.',
-      whatIdDoDifferently:
-        'In v2, I would design idempotency keys and conflict-resolution timestamps into the offline IndexedDB schema from day one, and add a guided Bisaya/Cebuano onboarding walkthrough, Bluetooth scale integration, and least-cost feed formulation.',
+        'Swine raisers in Barangay Balubal tracked feed, weights, and pen space with notebooks, wall calendars, and visual estimates (tantiya). Without clear numbers, growth delays, feed waste, and overcrowding often went unnoticed until late in the cycle. Existing global swine platforms were not a practical fit either: they rely on specialized barn hardware, constant internet, and foreign growth benchmarks that miss Philippine crossbreed genetics and tropical heat stress.',
+      decisions: [
+        {
+          call: 'Gompertz growth projection over AI or custom ML',
+          reasoning:
+            'Both AI and the Gompertz function can project herd growth, with very different constraints. General-purpose AI needed heavy domain tuning to avoid generic advice, while training a custom ML model required large commercial farm datasets that companies keep private. The Gompertz equation fit the real constraint: a transparent biological formula that projects consistent, explainable weight curves straight from sample weigh-ins without needing proprietary training data.',
+        },
+        {
+          call: 'Local-first writes over cloud-only forms',
+          reasoning:
+            'Rural barns drop cellular signal mid-shift, causing standard cloud forms to fail mid-entry. Writing daily feed, weight, and health logs into an ordered IndexedDB queue keeps the logbook fast offline and syncs automatically once signal returns.',
+        },
+        {
+          call: 'Local & international standards over manual guesswork',
+          reasoning:
+            'Rather than expecting raisers to cross-check printed charts or guess rations, I encoded Philippine and international swine nutrition and housing rules directly into the app. Pen space alerts and stage-based feeding plans automatically account for tropical heat stress, local feedstuffs, and minimum floor-space limits.',
+        },
+      ],
+      resultMetrics: [
+        { value: '60 users', label: 'Field-tested in Balubal' },
+        { value: '84.4%', label: 'Functionality & offline rating' },
+        { value: '54.04 SUS', label: 'Highlighted mobile input friction' },
+      ],
+      result:
+        'Live at swinefattening.app with English, Tagalog, and Cebuano support. Field testing in Barangay Balubal confirmed strong confidence in offline reliability and core farm workflows, while usability scoring surfaced a clear UX gap: moving from paper ledgers to typing on small smartphone screens in barn conditions still carried an initial learning curve.',
+      nextStep:
+        'Cut mobile typing friction in the daily logbook with numeric steppers and one-tap presets, and add clearer offline sync indicators with local backup exports so caretakers feel confident during long signal outages. From there, the highest-value addition is least-cost feed formulation using local ingredient prices.',
       stack: [
         'Java',
         'Spring Boot',
@@ -121,7 +141,9 @@ export const portfolioData = {
         'PWA',
         'IndexedDB',
         'Flyway',
+        'Docker',
         'JWT',
+        'Brevo',
       ],
       previewImage: swineDashboardImg,
       gallery: [
@@ -129,55 +151,55 @@ export const portfolioData = {
           src: swineDashboardImg,
           label: 'Farmer Overview',
           caption:
-            'Real-time batch summary showing average weight, ADG, ADFI, FCR, mortality rate, and pen-level comparisons.',
+            'Live batch overview tracking average weight, ADG, feed efficiency (FCR), mortality rate, and side-by-side pen comparisons.',
         },
         {
           src: swineGrowthImg,
           label: 'Gompertz Growth Curve',
           caption:
-            'Pen-level Gompertz weight projection curve comparing actual scale weights against target bands across starter, grower, and finisher stages.',
+            'Pen-level weight projection comparing real scale weigh-ins against target growth bands across starter, grower, and finisher stages.',
         },
         {
           src: swineFeedingPlanImg,
           label: 'Adaptive Feeding Plan',
           caption:
-            'Stage-by-stage nutrition breakdown (Pre-Starter, Starter, Grower, Finisher) with CP%, ME kcal targets, and 50kg sack requirements.',
+            'Stage-by-stage nutrition guide (Pre-Starter, Starter, Grower, Finisher) with protein, energy targets, and 50kg sack estimates.',
         },
         {
           src: swineFeedReorderImg,
           label: 'Performance & Reorder Guide',
           caption:
-            'Pen performance bar chart, feed stage distribution, and 7-day feed supply & bodega reorder shortage alerts.',
+            'Pen performance breakdown, feed stage distribution, and 7-day feed stock alerts so farmers know when to restock.',
         },
         {
           src: swinePenCapacityImg,
           label: 'PAES 401 Pen Capacity',
           caption:
-            'Top-down interactive pig pen visualizer enforcing PAES 401:2001 floor-space allowances (0.35 / 0.55 / 0.75 m² per head) to prevent overcrowding.',
+            'Interactive top-down pen visualizer checking PAES 401 floor-space standards (0.35 / 0.55 / 0.75 m² per head) to prevent overcrowding.',
         },
         {
           src: swineLogbookImg,
           label: 'Daily Farm Logbook',
           caption:
-            'Low-friction mobile workflow for logging daily feeding, sample weights, mortality, deworming, and vaccination events offline.',
+            'Quick mobile logbook for recording daily feeding, sample weights, mortality, deworming, and vaccinations even with no signal.',
         },
         {
           src: swineOfflineSyncImg,
           label: 'Offline Sync Queue',
           caption:
-            'IndexedDB local-first queue storing barn records with type filters and automatic upload synchronization once signal returns.',
+            'Local IndexedDB queue holding barn entries with filters and automatic background upload once internet returns.',
         },
         {
           src: swineAdminImg,
           label: 'Admin & Standards Control',
           caption:
-            'Platform Support & Maintenance control panel for managing farmer accounts, feeding rules, genetics profiles, and audit trails.',
+            'Admin panel for managing farmer accounts, feeding rules, breed standards, and activity audit logs.',
         },
       ],
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: 'https://swinefattening.app/',
-      videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
-      demoNote: 'Live at swinefattening.app · BSIT Capstone & Incubation',
+      videoUrl: '',
+      demoNote: 'swinefattening.app',
     },
     {
       id: 'intelliswine',
@@ -185,21 +207,40 @@ export const portfolioData = {
       category: 'AI & PWA',
       featured: true,
       period: 'April 2026',
-      context:
-        'GDG On Campus – USTP "INNOVATE: A Solution Challenge" · Predecessor to SwineFattening',
-      role: 'Team Leader & Lead Full-Stack Developer',
-      badge: '2nd Runner-Up · GDG USTP',
+      context: 'GDG On Campus USTP Solution Challenge prototype, predecessor to SwineFattening',
+      role: 'Lead Full-Stack Developer',
+      badge: '2nd Runner-Up',
       shortDesc:
-        'Early AI-assisted prototype that inspired SwineFattening, focused on pig growth tracking, rule-based monitoring signals, and early delay and mortality alerts.',
+        'The early AI-assisted prototype behind SwineFattening, built to track pig growth, surface rule-based monitoring signals, and flag growth delays or mortality spikes early.',
       problem:
-        'Smallholder swine raisers often catch growth delays only near market day, after weeks of feed have already been spent on underperforming batches without early warning.',
-      approach:
-        'Built a focused online MVP in React and RESTful APIs using AI-assisted monitoring and rule-based alerts across Dashboard, Tasks, Production Logs, Analytics, Monitoring & Alerts, Batches, and Health Records. Testing this lean scope later guided our full SwineFattening rebuild with calibrated Gompertz curves and offline PWA support.',
-      whatBroke:
-        'Under GDG Solution Challenge deadlines, noisy or incomplete weight logs initially triggered false-positive delay alerts. Packing in feed formulation or pen capacity calculators also risked destabilizing the live pitch, so we tightened the scope strictly around high-signal growth and mortality alerts.',
-      whatIdDoDifferently:
-        'In the evolution to SwineFattening, we applied these lessons directly: replacing black-box AI growth predictions with transparent mathematical Gompertz curves, adding offline-first IndexedDB storage for rural barns, and expanding into adaptive feed mixing and PAES 401 pen planning.',
-      stack: ['React.js', 'RESTful APIs', 'AI Integration', 'JavaScript'],
+        'Smallholder swine raisers often spot underperforming batches only near market day, long after weeks of feed have already been spent on slow-growing pens. Without an early warning layer over weight and mortality logs, farmers had no fast way to tell when a pen was drifting off target before losses compounded.',
+      decisions: [
+        {
+          call: 'Focused MVP scope over an all-in-one farm suite',
+          reasoning:
+            'Under hackathon deadlines, cramming in feed formulation or pen calculators risked breaking the live demo. I kept the prototype focused on core tracking views centered on batch logs, growth curves, and early delay and mortality alerts.',
+        },
+        {
+          call: 'Rule-based thresholds paired with AI-assisted checks',
+          reasoning:
+            'Noisy or incomplete sample weigh-ins initially triggered false-positive growth alerts. Grounding the alert feed in explicit rule-based signals (uniformity, space allocation, and mortality rate) alongside AI-assisted curve checks kept warnings trustworthy under live judging.',
+        },
+        {
+          call: 'Fast online validation before heavy offline architecture',
+          reasoning:
+            'Shipping a lean online React and REST prototype first let us test the monitoring workflow and collect feedback from judges and local stakeholders before investing in full offline storage and calibrated biological modeling.',
+        },
+      ],
+      resultMetrics: [
+        { value: '2nd Runner-Up', label: 'GDG On Campus USTP Challenge' },
+        { value: '7 modules', label: 'Core tracking & alert views' },
+        { value: 'Predecessor', label: 'Evolved into SwineFattening DSS' },
+      ],
+      result:
+        'Validated our swine monitoring thesis in front of competition judges and confirmed that early growth and mortality visibility resonated with local agricultural stakeholders. Just as importantly, testing this MVP exposed where generic AI needed heavier domain fit and what real rural barns actually required.',
+      nextStep:
+        'Instead of patching the hackathon MVP, we carried these lessons into a ground-up rebuild (SwineFattening DSS), moving to calibrated Gompertz growth curves, offline-first IndexedDB storage for zero-signal barns, and built-in feeding and housing standards.',
+      stack: ['React.js', 'JavaScript', 'RESTful APIs', 'AI Integration'],
       previewImage: intelliswineMonitoringImg,
       gallery: [
         {
@@ -215,10 +256,10 @@ export const portfolioData = {
             'Early prototype weight curve tracking actual batch weigh-ins (Day 38, 62.8 kg avg) against expected target market trajectories.',
         },
       ],
-      githubUrl: 'https://github.com/vibe-with-wyn',
+      githubUrl: '',
       liveUrl: '',
-      videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
-      demoNote: 'GDG Solution Challenge Prototype (Predecessor to SwineFattening)',
+      videoUrl: '',
+      demoNote: 'GDG Solution Challenge Prototype',
     },
     {
       id: 'codequest-chronicles-of-code',
@@ -226,20 +267,42 @@ export const portfolioData = {
       category: 'Game Dev',
       featured: false,
       period: '2025',
-      context: 'Unity 2022.3 LTS 2D Platformer RPG · Android & WebGL (itch.io & GitHub)',
-      role: 'Solo Game & Systems Developer',
-      badge: 'itch.io · Unity & C#',
+      context: '2D educational platformer RPG for browser and Android',
+      role: 'Solo Game Developer',
+      badge: 'Playable on itch.io',
+      liveLabel: 'Play on itch.io',
+      hasDemoButton: true,
       shortDesc:
-        'Educational 2D Unity platformer built in C# (.NET Framework 4.7.1) where you play as Roran, guided by mentor Arin, mastering Java fundamentals through Oak Woods quests and boss battles.',
+        'A 2D educational platformer RPG built in Unity and C# where players explore Oak Woods as Roran, learn Java fundamentals through interactive trials, and battle bosses on browser or Android.',
       problem:
-        'Introductory Java learners often lose momentum reading static syntax drills, making variables, data types, String declarations, and console output feel abstract instead of rewarding.',
-      approach:
-        'Built a cross-platform 2D side-scrolling action RPG in Unity 2022.3 LTS using C# (.NET Framework 4.7.1) and custom ShaderLab/HLSL effects, compiled for WebGL (~57 MB compressed on itch.io) and Android ARM64 (~115 MB APK, API 24-33). Wove interactive coding trials (variables, primitives, String syntax, System.out.println), hero classes, elemental rune hunts, and mobile combat directly into quest progression.',
-      whatBroke:
-        'Shipping one Unity C# codebase across WebGL desktop browsers and Android touchscreens caused movement-to-UI input bleed during coding dialogs alongside shader and compression bloat. I fixed this by locking player movement during dialogue/trial states and tuning WebGL asset compression.',
-      whatIdDoDifferently:
-        'Modularize each programming topic (Java Basics, Data Types, Variables, Strings, Output) into ScriptableObject quest configs so new chapters and adaptive hint pools can expand without touching core gameplay scripts.',
-      stack: ['Unity', 'C#', '.NET Framework', 'ShaderLab', 'WebGL', 'Android APK'],
+        'Many beginner learners struggle to stay focused and productive with traditional coding lessons because they are far more drawn to playing games than reading textbooks. Rather than fighting that habit, I wanted to turn gaming time into learning time by teaching Java fundamentals inside an actual RPG adventure.',
+      decisions: [
+        {
+          call: 'Coding trials embedded directly into quest progression',
+          reasoning:
+            'Instead of bolting quizzes onto a separate menu, I tied Java challenges (variables, primitives, String syntax, and System.out.println) directly to unlocking Elemental Runes and advancing quests with mentor Arin and live hint feedback.',
+        },
+        {
+          call: 'Input state-locking across desktop and Android touch controls',
+          reasoning:
+            'Running one Unity C# codebase across desktop browsers and Android touchscreens initially caused movement and attack inputs to bleed through during coding dialogs. Locking player movement whenever dialogue or trial panels open kept both keyboard and virtual touch gameplay responsive.',
+        },
+        {
+          call: 'Browser and Android builds tuned for quick access',
+          reasoning:
+            'Students drop off quickly if a learning game is heavy to download or slow to open. Tuning Unity compression kept the browser build lightweight on itch.io while shipping the full Android ARM64 APK (API 24-33) from the same project.',
+        },
+      ],
+      resultMetrics: [
+        { value: '2 platforms', label: 'Browser on itch.io & Android APK' },
+        { value: '~57 MB', label: 'Compressed browser build size' },
+        { value: '5 topics', label: 'Java basics to formatted output' },
+      ],
+      result:
+        'Published live on itch.io with full open-source code on GitHub, giving students an engaging browser and mobile way to pick up introductory Java through hero classes, quest tracking, elemental abilities, and boss fights.',
+      nextStep:
+        'Move each lesson topic into data-driven ScriptableObject quest configs so new Java chapters (conditionals, loops, and methods) and adaptive hint pools can expand without touching core gameplay scripts.',
+      stack: ['Unity', 'C#', '.NET Framework', 'Android APK', 'itch.io'],
       previewImage: cqHeroSelectImg,
       gallery: [
         {
@@ -264,7 +327,7 @@ export const portfolioData = {
           src: cqRunesImg,
           label: 'Elemental Rune Trails',
           caption:
-            'Platforming progression in Oak Woods featuring Fire, Air, and Ice runes with custom particle aura effects and mobile touch controls.',
+            'Platforming progression in Oak Woods featuring Fire, Air, and Ice runes with particle aura effects and mobile touch controls.',
         },
         {
           src: cqQuestLogImg,
@@ -282,13 +345,13 @@ export const portfolioData = {
           src: cqDungeonImg,
           label: 'Dungeon Necromancer',
           caption:
-            'Dark dungeon encounter showcasing custom ShaderLab magic effects, animated combat abilities, and skill cooldown HUD.',
+            'Dark dungeon encounter showcasing animated magic effects, combat abilities, and skill cooldown HUD.',
         },
         {
           src: cqCombatImg,
           label: 'Oak Woods Combat',
           caption:
-            'Real-time melee & fire skill combat against skeleton enemies along the Oak Woods village path.',
+            'Real-time melee and fire skill combat against skeleton enemies along the Oak Woods village path.',
         },
         {
           src: cqGolemImg,
@@ -299,8 +362,8 @@ export const portfolioData = {
       ],
       githubUrl: 'https://github.com/vibe-with-wyn/codequest-chronicles-of-code',
       liveUrl: 'https://vibe-with-wyn.itch.io/codequest-chronicles-of-code',
-      videoUrl: '', // Paste gameplay walkthrough video URL here
-      demoNote: 'Playable on itch.io (WebGL) & Android APK · Unity 2022.3 LTS',
+      videoUrl: '',
+      demoNote: 'vibe-with-wyn.itch.io/codequest-chronicles-of-code',
     },
     {
       id: 'haraya',
@@ -308,27 +371,47 @@ export const portfolioData = {
       category: 'AI & PWA',
       featured: true,
       period: '2026',
-      context: 'Privacy-First Safety PWA for Survivors in the Philippines · Live on Vercel',
+      context: 'Privacy-first safety and legal aid PWA for the Philippines',
       role: 'Full-Stack & Security-Focused Developer',
-      badge: 'Live · AI + Zero-Knowledge PWA',
+      badge: 'Live App',
       shortDesc:
-        'Stealthy offline-first safety PWA with Notes Disguise Mode, PBKDF2 + AES-GCM encrypted evidence locker, one-tap SOS, and a PII-sanitizing Gemini AI legal triage chatbot.',
+        'A stealthy offline-first safety PWA disguised as a Quick Notes app, featuring a locally encrypted evidence locker, one-tap SOS, and a PII-sanitizing Gemini AI legal triage assistant.',
       problem:
-        'Survivors facing domestic abuse, stalking, or online sextortion in the Philippines risk retaliation if abusers inspect their phone history, hesitate to share sensitive details online due to privacy fears, and often lack reliable signal during emergencies.',
-      approach:
-        'Engineered a zero-knowledge React 18 PWA disguised as a Quick Notes checklist when installed, protected by a 6-digit PIN and instant Quick Exit redirect. Built a hybrid AI Legal Triage chatbot backed by Vercel Serverless Gemini endpoints (/api/chat) paired with client-side PII redaction (stripping PH mobile numbers, IDs, emails, and addresses before transmission), an offline legal template engine for RA 9262/9995/10175/11313, AES-256-GCM IndexedDB evidence encryption, and 4-language UI support (EN, TL, CEB, ILO).',
-      whatBroke:
-        'Sending raw survivor chat messages directly to an external LLM risked leaking phone numbers or identities, while spotty signal caused online-only API calls to stall. Introducing a mandatory client-side PiiSanitizer pass, multi-key/model Gemini fallback with an 8s timeout, and offline curated Philippine legal templates kept emergency guidance safe and responsive.',
-      whatIdDoDifferently:
-        'Add hardware-backed WebAuthn biometrics alongside the 6-digit PIN for faster stealth unlock under stress, and explore on-device small language models (WebGPU) so natural-language Q&A runs completely locally with zero network egress.',
+        'Survivors facing domestic abuse, stalking, or online blackmail in the Philippines risk retaliation if someone inspects their phone. Many hesitate to share sensitive details online out of privacy fears, and emergencies rarely happen where cellular signal is guaranteed.',
+      decisions: [
+        {
+          call: 'Client-side PII redaction before calling external AI',
+          reasoning:
+            'Sending raw messages directly to an external LLM risks exposing phone numbers, IDs, emails, or addresses. Running a mandatory local PII sanitizer before any request leaves the browser keeps sensitive personal details off external servers.',
+        },
+        {
+          call: 'Hybrid AI paired with offline Philippine legal templates',
+          reasoning:
+            'Online-only legal guidance fails during signal drops or API stalls. Pairing multi-model Gemini fallbacks (with an 8-second timeout) alongside curated offline Philippine law guides (RA 9262, RA 9995, RA 10175, RA 11313) keeps triage responsive with or without internet.',
+        },
+        {
+          call: 'Zero-knowledge evidence vault inside a Quick Notes disguise',
+          reasoning:
+            'An obvious safety app icon can put a survivor at risk. Disguising the installed PWA as an everyday Notes checklist with a 6-digit PIN, Quick Exit redirect, and local PBKDF2 + AES-256-GCM IndexedDB encryption protects evidence without cloud storage.',
+        },
+      ],
+      resultMetrics: [
+        { value: '4 languages', label: 'English, Tagalog, Cebuano & Ilocano' },
+        { value: 'AES-256-GCM', label: 'Local encrypted evidence locker' },
+        { value: 'Offline-ready', label: 'Stealth PWA with Quick Exit' },
+      ],
+      result:
+        'Shipped live on Vercel as an installable safety PWA combining one-tap GPS SOS dispatch, verified 24/7 Philippine crisis hotlines, password-encrypted evidence backups, and privacy-hardened legal triage.',
+      nextStep:
+        'Add hardware-backed WebAuthn biometrics alongside the 6-digit PIN for faster stealth unlock under stress, and explore on-device small language models so natural-language Q&A runs completely locally with zero network egress.',
       stack: [
         'React.js',
+        'JavaScript',
         'PWA',
+        'Service Worker',
         'Web Crypto API',
         'IndexedDB',
         'Gemini AI',
-        'Vercel',
-        'Vitest',
       ],
       previewImage: harayaLandingImg,
       gallery: [
@@ -342,7 +425,7 @@ export const portfolioData = {
           src: harayaChatbotImg,
           label: 'AI Legal Triage Chatbot',
           caption:
-            'Hybrid Gemini + offline Philippine law assistant (RA 9262, RA 9995, RA 10175, RA 11313) with automatic client-side PII redaction across EN/TL/Bisaya.',
+            'Hybrid Gemini and offline Philippine law assistant (RA 9262, RA 9995, RA 10175, RA 11313) with automatic client-side PII redaction across EN/TL/Bisaya.',
         },
         {
           src: harayaDashboardImg,
@@ -371,8 +454,8 @@ export const portfolioData = {
       ],
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: 'https://haraya-eta.vercel.app/',
-      videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
-      demoNote: 'Live at haraya-eta.vercel.app · Stealth AI Safety PWA',
+      videoUrl: '',
+      demoNote: 'haraya-eta.vercel.app',
     },
     {
       id: 'slime-dash',
@@ -380,20 +463,41 @@ export const portfolioData = {
       category: 'Game Dev',
       featured: false,
       period: '2025',
-      context: 'Unity 2D Pixel-Art Platformer · Mobile & WebGL (itch.io & GitHub)',
-      role: 'Solo Game & Physics Developer',
-      badge: 'itch.io · Unity & C#',
+      context: '2D pixel-art precision platformer for browser and mobile',
+      role: 'Solo Game Developer',
+      badge: 'Playable on itch.io',
+      liveLabel: 'Play on itch.io',
       shortDesc:
-        'Fast-paced 2D pixel-art platformer built in Unity & C# where players guide a bouncing slime past cavern spikes, collect coins, hit checkpoints, and reach stage portals.',
+        'A fast-paced 2D pixel-art platformer built in Unity and C# where players guide a bouncing slime past cavern spikes, collect coins, hit checkpoints, and reach stage portals.',
       problem:
-        'Precision 2D platformers feel sluggish on touchscreens when jump buffering, air control, and hazard forgiveness rely on rigid box colliders rather than forgiving game feel and clear checkpoint loops.',
-      approach:
-        'Engineered responsive C# 2D movement controllers with squash-and-stretch slime animations, floating stone platforms, spike hazards, coin collection tracking, a 3-heart survival & checkpoint respawn system, and animated shader/portal transitions built in Unity and deployed on itch.io.',
-      whatBroke:
-        'Early cavern jumps felt punishing when players jumped a frame late off platform ledges, and releasing the touch D-pad dropped horizontal momentum abruptly. Tuning coyote time, tightening spike hitboxes slightly inside visual sprites, and adding fair mid-level checkpoints made runs feel responsive.',
-      whatIdDoDifferently:
-        'Add speedrun level timers with local best-time splits per stage plus optional gamepad/keyboard rebinding cues alongside the mobile touch HUD.',
-      stack: ['Unity', 'C#', 'ShaderLab', 'WebGL', '2D Game Dev', 'itch.io'],
+        'Precision 2D platformers quickly feel frustrating on touchscreens when jump timing, air control, and hazard collisions rely on rigid box colliders instead of forgiving game feel and clear checkpoint loops.',
+      decisions: [
+        {
+          call: 'Forgiving jump physics over pixel-exact colliders',
+          reasoning:
+            'Early cavern jumps punished players who tapped jump a single frame after leaving a ledge. Adding coyote time and trimming spike hitboxes slightly inside visual sprites made tight runs feel fair rather than cheap.',
+        },
+        {
+          call: 'Momentum-preserving air control across virtual touch pads',
+          reasoning:
+            'Releasing on-screen directional pads initially cut horizontal speed abruptly mid-jump. Tuning air acceleration and drag kept movement predictable across both keyboard and mobile touch controls.',
+        },
+        {
+          call: 'Mid-stage checkpoints paired with expressive slime feedback',
+          reasoning:
+            'Sending players back to the start of a stage after one mistimed spike jump breaks momentum. Pairing statue checkpoints, a 3-heart survival loop, and squash-and-stretch animations made landings and hazards immediately readable.',
+        },
+      ],
+      resultMetrics: [
+        { value: 'Browser & mobile', label: 'Playable directly on itch.io' },
+        { value: 'Open source', label: 'Full Unity C# repo on GitHub' },
+        { value: '3-heart loop', label: 'Checkpoints, coins & portals' },
+      ],
+      result:
+        'Published as a complete playable platformer on itch.io with an interactive tutorial, cavern stages, coin tracking, and exit portals backed by open-source C# movement and respawn scripts.',
+      nextStep:
+        'Add per-stage speedrun timers with local best splits and optional touch or keyboard control remapping for repeat runs.',
+      stack: ['Unity', 'C#', 'itch.io'],
       previewImage: sdTitleMenuImg,
       gallery: [
         {
@@ -429,8 +533,8 @@ export const portfolioData = {
       ],
       githubUrl: 'https://github.com/vibe-with-wyn/slime-dash',
       liveUrl: 'https://vibe-with-wyn.itch.io/slime-dash',
-      videoUrl: '', // Paste gameplay clip URL here
-      demoNote: 'Playable on itch.io · Source on GitHub',
+      videoUrl: '',
+      demoNote: 'vibe-with-wyn.itch.io/slime-dash',
     },
     {
       id: 'lactofeedmoo',
@@ -438,27 +542,46 @@ export const portfolioData = {
       category: 'Full-Stack',
       featured: true,
       period: '2026',
-      context: 'Role-Based Smart Dairy Platform · Java 25, Spring Boot 4 & Thymeleaf/REST API',
+      context: 'Role-based smart dairy platform with Farmer, Veterinarian, and Admin portals',
       role: 'Lead Backend & Full-Stack Developer',
-      badge: 'Java 25 · Spring Boot 4',
+      badge: 'Full-Stack Java',
       shortDesc:
-        'Role-based smart dairy system unifying feed monitoring, lactation-phase milk yield tracking, scheduled health anomaly alerts, vet diagnoses, and CSV/PDF reports.',
+        'A role-based smart dairy system unifying feed monitoring, lactation-phase milk yield tracking, scheduled health anomaly alerts, vet diagnoses, and CSV/PDF reports.',
       problem:
-        'Small- and medium-scale dairy farms managing Bos taurus herds relied on paper notebooks for daily feed intake and milk yield across early, mid, and late lactation, delaying early detection of mastitis, ketosis, and reproductive disorders.',
-      approach:
-        'Built a layered Java 25 + Spring Boot 4.0.2 MVC and JSON REST application secured with Spring Security (BCrypt, forced temporary password changes, and Admin/Farmer/Veterinarian RBAC). Implemented @Scheduled daily anomaly checks comparing cow baselines against 1.0 kg feed and 3.0 L milk thresholds, Chart.js lactation analytics, SMTP alerts, and Apache PDFBox/POI exports.',
-      whatBroke:
-        'Enforcing clinical workflow boundaries between farmers and veterinarians required strict server-side state validation. OPEN or ACKNOWLEDGED alerts cannot move to UNDER_TREATMENT or RESOLVED without a linked vet diagnosis, and lactation phase overrides needed non-destructive history tracking.',
-      whatIdDoDifferently:
-        'For production rollout beyond local/demo H2 in-memory storage, I would migrate to persistent PostgreSQL with Flyway versioned migrations, externalize all SMTP secrets, and add integration tests covering multi-farm RBAC and concurrent scheduled anomaly jobs.',
+        'Small and medium dairy farms managing Bos taurus herds relied on paper notebooks to log daily feed intake and milk yield across early, mid, and late lactation. Without structured baselines or clinical handoffs, early signs of mastitis, ketosis, and reproductive disorders were easy to miss.',
+      decisions: [
+        {
+          call: 'Server-enforced clinical transitions over loose status updates',
+          reasoning:
+            'Letting alerts be closed freely from the UI would blur clinical ownership between farmers and vets. Enforcing server-side state rules ensures OPEN or ACKNOWLEDGED alerts cannot move to UNDER_TREATMENT or RESOLVED without a linked veterinary diagnosis.',
+        },
+        {
+          call: 'Scheduled daily anomaly detection against per-cow baselines',
+          reasoning:
+            'Instead of relying on manual spreadsheet checks, Spring @Scheduled jobs compare each cow’s daily logs against 1.0 kg feed and 3.0 L milk drop thresholds and trigger email notifications automatically.',
+        },
+        {
+          call: 'Server-rendered Thymeleaf portals paired with JSON analytics APIs',
+          reasoning:
+            'Keeping authentication, role boundaries, and core workflows server-rendered in Spring MVC kept RBAC clean across Admin, Farmer, and Veterinarian portals while JSON endpoints power interactive lactation charts and CSV/PDF reports.',
+        },
+      ],
+      resultMetrics: [
+        { value: '3 portals', label: 'Admin, Farmer & Veterinarian RBAC' },
+        { value: 'Daily checks', label: 'Scheduled feed & milk anomaly alerts' },
+        { value: 'CSV & PDF', label: 'Exportable herd & clinical reports' },
+      ],
+      result:
+        'Delivered a complete layered Spring Boot 4 system covering herd registries, automated Days-in-Milk phase classification with audited overrides, feed-to-yield correlation analytics, clinical diagnosis workflows, and security audit logs.',
+      nextStep:
+        'Migrate persistence from demo H2 in-memory storage to PostgreSQL with Flyway versioned migrations, externalize SMTP credentials, and add integration tests covering multi-farm RBAC and concurrent scheduled anomaly jobs.',
       stack: [
         'Java',
         'Spring Boot',
-        'Spring Security',
         'Thymeleaf',
         'Hibernate',
         'H2',
-        'Chart.js',
+        'JavaScript',
         'REST API',
       ],
       previewImage: lactoFarmerDashImg,
@@ -485,7 +608,7 @@ export const portfolioData = {
           src: lactoPhasesImg,
           label: 'Lactation Phases',
           caption:
-            'Automated Days-in-Milk phase classification (Early 0–100, Mid 101–200, Late >200 DIM) with audited manual farmer override support.',
+            'Automated Days-in-Milk phase classification (Early 0-100, Mid 101-200, Late >200 DIM) with audited manual farmer override support.',
         },
         {
           src: lactoCorrelationImg,
@@ -508,8 +631,8 @@ export const portfolioData = {
       ],
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: '',
-      videoUrl: '', // Paste YouTube / Google Drive / Loom demo URL here
-      demoNote: 'Java 25 + Spring Boot 4 · Farmer, Vet & Admin Portals',
+      videoUrl: '',
+      demoNote: 'Java 25 + Spring Boot 4 Multi-Role System',
     },
     {
       id: 'kerls-music-portfolio',
@@ -517,19 +640,39 @@ export const portfolioData = {
       category: 'Client Web',
       featured: true,
       period: '2026',
-      context: 'Client Artist Website · Cagayan de Oro · React 19, TypeScript & Interactive Audio Stage',
-      role: 'Lead Frontend & Creative Developer (Client Project)',
-      badge: 'Client Build · React 19',
+      context: 'Client artist website and listening room for Cagayan de Oro musician Kerls',
+      role: 'Lead Frontend & Creative Developer',
+      badge: 'Client Build',
       shortDesc:
-        'Bespoke artist portfolio and listening room built for Cagayan de Oro Alternative R&B musician Kerls, pairing a draggable vinyl turntable, twilight ocean canvas, persistent AudioDock, and live show booking.',
+        'A bespoke artist portfolio and listening room for Cagayan de Oro Alternative R&B musician Kerls, pairing a draggable vinyl turntable, twilight ocean canvas, persistent AudioDock, and live show booking.',
       problem:
-        'Independent local R&B artists rely on scattered social links and streaming profiles that fail to convey their visual identity or streamline live show and collaboration inquiries for event organizers.',
-      approach:
-        'Designed and built a React 19 + TypeScript editorial experience with Motion transitions, a neon cursive sound-gate preloader, a persistent bottom AudioDock synced across routes (/ and /journey), Side A/B listening modes (Record Wall turntable & lazy-loaded Studio Lounge), hold-to-read liner notes, and a calendar + city/venue autocomplete booking flow backed by Web3Forms.',
-      whatBroke:
-        'Driving circular vinyl scrubbing directly via React state caused frame drops on mobile and clashed with continuous spin rotation, and mobile browsers blocked unprompted autoplay without an explicit user gesture.',
-      whatIdDoDifferently:
-        'Moved vinyl rotation into a compositor-driven requestAnimationFrame loop mutating transform refs directly with pointer angle math while pausing cleanly during drags, and added the dual "Enter with Sound" / "Enter Without Sound" preloader gate. In v2, I would move catalog tracks and event dates to a lightweight headless CMS for zero-deploy updates.',
+        'Independent R&B artists often depend on generic link-tree pages and scattered streaming profiles that flatten their visual identity and make event or collaboration booking messy for promoters.',
+      decisions: [
+        {
+          call: 'Compositor-driven vinyl scrubbing over React state loops',
+          reasoning:
+            'Driving circular turntable rotation through React state dropped frames on mobile and clashed with continuous playback spin. Moving spin and pointer-angle scrubbing into a requestAnimationFrame loop mutating transform refs directly kept interaction smooth at 60fps.',
+        },
+        {
+          call: 'Explicit sound-gate entry over blocked browser autoplay',
+          reasoning:
+            'Modern browsers block unprompted audio on load. Building an animated neon cursive signature preloader with Enter with Sound and Enter Without Sound unlocked audio cleanly while establishing the coastal midnight mood immediately.',
+        },
+        {
+          call: 'Persistent AudioDock synced across routes and booking flows',
+          reasoning:
+            'Listeners exploring the artist bio, Side A/B listening modes, or the /journey story should never lose playback on navigation. Keeping a single AudioDock mounted at the app shell alongside a calendar and venue-autocomplete booking form turns listeners directly into inquiries.',
+        },
+      ],
+      resultMetrics: [
+        { value: 'Live client site', label: 'Shipped for CDO artist Kerls' },
+        { value: '2 routes', label: 'Seamless audio across / & /journey' },
+        { value: 'Direct booking', label: 'Calendar, venues & Web3Forms flow' },
+      ],
+      result:
+        'Launched in production for Cagayan de Oro Alternative R&B artist Kerls, giving his debut album Unrequited Love and singles an interactive listening room, editorial visuals, and direct show booking without third-party link pages.',
+      nextStep:
+        'Connect the discography catalog and upcoming show dates to a lightweight headless CMS so the artist can publish new releases and schedule updates without code deployments.',
       stack: [
         'React.js',
         'TypeScript',
@@ -537,8 +680,6 @@ export const portfolioData = {
         'Motion',
         'HTML5 Canvas',
         'Web Audio API',
-        'Web3Forms',
-        'Vercel',
       ],
       previewImage: kerlsSoundGateImg,
       gallery: [
@@ -588,7 +729,7 @@ export const portfolioData = {
       githubUrl: '',
       liveUrl: 'https://kerlscgy.vercel.app/',
       videoUrl: '',
-      demoNote: 'Client Commission · Cagayan de Oro Alternative R&B Artist',
+      demoNote: 'kerlscgy.vercel.app',
     },
     {
       id: 'hrld-vicada-portfolio',
@@ -596,28 +737,47 @@ export const portfolioData = {
       category: 'Client Web',
       featured: true,
       period: '2026',
-      context: 'Client Artist Website · Cagayan de Oro · Three.js, React 18, Lenis & Service Worker Audio',
-      role: 'Lead Creative & Full-Stack Frontend Developer (Client Project)',
-      badge: 'Client Build · Three.js & 3D',
+      context: '3D client artist portfolio and media hub for Cagayan de Oro artist HRLD VICADA',
+      role: 'Lead Creative & Frontend Developer',
+      badge: 'Client Build',
       shortDesc:
-        '3D-powered artist hub for Cagayan de Oro hip-hop/rap artist HRLD VICADA, featuring a WebGL sculpted bust sound gate, audio-reactive 3D vinyl, drag-and-play sticker wall, MV reels grid, and booking modal.',
+        'A 3D-powered artist hub for Cagayan de Oro hip-hop/rap artist HRLD VICADA, featuring a WebGL sculpted bust sound gate, audio-reactive 3D vinyl, drag-and-play sticker wall, MV reels grid, and booking modal.',
       problem:
-        'Standard music link pages could not match HRLD VICADA’s street-art aesthetic or stream heavy multi-album MP3 and music video assets reliably on browsers without WebGL or on slow mobile connections.',
-      approach:
-        'Built an interactive showcase using React 18, TypeScript, Three.js (@react-three/fiber & drei), Framer Motion, and Lenis smooth scrolling. Key pieces include a 3D bust SoundGate with progressive preloading, an audio-reactive 3D vinyl driven by Web Audio frequency bins, HTTP byte-range Service Worker caching (sw.js), a filterable MV reel wall, a draggable CDO 9000 sticker wall, and an InquiryModal with Web3Forms + FormSubmit fallback.',
-      whatBroke:
-        'Safari and low-end Android WebViews suffered audio seeking stalls without HTTP 206 Partial Content range support from Service Worker caches, and devices lacking WebGL threw hard Canvas initialization errors.',
-      whatIdDoDifferently:
-        'Implemented custom handleRangeFromCache() byte-range slicing inside sw.js and paired runtime detectWebGLSupport() checks plus a WebGLErrorBoundary with a 28-bar HTML5 Canvas CSS-3D fallback (Css3DVinylFallback). In v2, I would migrate audio streaming to adaptive HLS segments and add an admin upload pipeline.',
+        'Standard music link pages could not capture HRLD VICADA’s street-art visual identity or handle heavy multi-album audio, music video reels, and 3D scenes reliably on slower mobile connections and WebGL-limited devices.',
+      decisions: [
+        {
+          call: '3D WebGL stage paired with an automatic CSS-3D Canvas fallback',
+          reasoning:
+            'Devices without WebGL or strict mobile WebViews threw hard Canvas errors on 3D scenes. Pairing runtime WebGL detection and a dedicated WebGLErrorBoundary with a 28-bar HTML5 Canvas CSS-3D vinyl fallback keeps the audio-reactive visualizer working everywhere.',
+        },
+        {
+          call: 'Custom HTTP 206 byte-range Service Worker audio caching',
+          reasoning:
+            'Safari and mobile browsers stalled during audio scrubbing when cached MP3 files lacked partial-content range responses. Implementing custom handleRangeFromCache() byte-range slicing inside sw.js kept multi-album playback and seeking fast across repeat visits.',
+        },
+        {
+          call: 'Dual-provider booking modal with multi-provider venue lookup',
+          reasoning:
+            'A client’s booking flow cannot afford silent drops. Backing the InquiryModal with Web3Forms primary delivery, automatic FormSubmit fallback, and multi-provider venue autocomplete ensures show and feature inquiries always reach management.',
+        },
+      ],
+      resultMetrics: [
+        { value: 'Live client site', label: 'Shipped for CDO artist HRLD VICADA' },
+        { value: '3D + Fallback', label: 'Three.js bust & CSS-3D safety net' },
+        { value: '2x fallback', label: 'Web3Forms + FormSubmit inquiries' },
+      ],
+      result:
+        'Launched in production for Cagayan de Oro artist HRLD VICADA, uniting a sculpted 3D SoundGate, multi-album player, filterable MV reel wall, draggable CDO 9000 sticker wall, press frames, and resilient show booking under one custom experience.',
+      nextStep:
+        'Migrate long-form audio and MV clips to adaptive HLS streaming segments and add a lightweight artist upload panel for future album and reel drops.',
       stack: [
         'React.js',
         'TypeScript',
         'Three.js',
         'Framer Motion',
-        'Lenis',
         'Tailwind CSS',
+        'Lenis',
         'Service Worker',
-        'Vercel',
       ],
       previewImage: hrldSoundGateImg,
       gallery: [
@@ -667,7 +827,7 @@ export const portfolioData = {
       githubUrl: '',
       liveUrl: 'https://hrldvicada.vercel.app/',
       videoUrl: '',
-      demoNote: 'Client Commission · Cagayan de Oro Artist & 3D Web Experience',
+      demoNote: 'hrldvicada.vercel.app',
     },
   ],
 
@@ -809,6 +969,7 @@ export const portfolioData = {
         'React.js',
         'TypeScript',
         'JavaScript',
+        'Vite',
         'Tailwind CSS',
         'Three.js',
         'Framer Motion',
@@ -819,11 +980,20 @@ export const portfolioData = {
     },
     {
       category: 'Backend & APIs',
-      items: ['Java', 'Spring Boot', 'C#', 'ASP.NET Core', 'PHP', 'RESTful APIs', 'JWT Auth'],
+      items: [
+        'Java',
+        'Spring Boot',
+        'Spring Security',
+        'C#',
+        'ASP.NET Core',
+        'PHP',
+        'RESTful APIs',
+        'JWT Auth',
+      ],
     },
     {
       category: 'Databases & Caching',
-      items: ['PostgreSQL', 'SQL Server', 'MySQL', 'H2', 'Redis', 'Flyway', 'IndexedDB'],
+      items: ['PostgreSQL', 'Neon', 'SQL Server', 'MySQL', 'H2', 'Redis', 'Flyway', 'IndexedDB'],
     },
     {
       category: 'Cloud, DevOps & Tools',
@@ -832,6 +1002,8 @@ export const portfolioData = {
         'Render',
         'Vercel',
         'Unity',
+        'Vitest',
+        'JUnit 5',
         'Custom Domain & DNS',
         'Brevo Email API',
         'Git & GitHub',

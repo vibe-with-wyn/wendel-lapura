@@ -7,11 +7,7 @@ import {
   ChevronRight,
   Images,
   Layers,
-  AlertCircle,
-  Cpu,
   Maximize2,
-  Wrench,
-  Lightbulb,
   Play,
   Video,
   Globe,
@@ -86,12 +82,15 @@ export default function ProjectDetailPage({
 
       {/* Project Hero Header */}
       <header className="mt-8 border-b border-[var(--border-subtle)] pb-10">
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-3">
           <span className="rounded-full bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-500">
             {project.badge}
           </span>
           <span className="font-mono-code text-xs text-[var(--text-secondary)]">
-            {project.category} · {project.period}
+            {project.category}
+          </span>
+          <span className="font-mono-code text-xs text-[var(--text-secondary)]/80">
+            {project.period}
           </span>
         </div>
 
@@ -99,18 +98,19 @@ export default function ProjectDetailPage({
           {project.title}
         </h1>
 
-        <p className="mt-3 text-sm font-medium text-blue-500">
-          {project.role} <span className="text-[var(--text-secondary)]">· {project.context}</span>
-        </p>
+        <div className="mt-3 flex flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3">
+          <p className="text-sm font-medium text-blue-500">{project.role}</p>
+          <p className="text-sm text-[var(--text-secondary)]">{project.context}</p>
+        </div>
 
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
           {project.shortDesc}
         </p>
 
-        {/* Action Links & Quick Stack Metadata */}
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-3">
-            {project.liveUrl ? (
+        {/* Action Links (only render buttons that have real destinations or an explicit demo slot) */}
+        {(project.liveUrl || project.videoUrl || project.hasDemoButton || project.githubUrl) && (
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
@@ -118,26 +118,9 @@ export default function ProjectDetailPage({
                 className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-150 ease-snappy hover:bg-blue-500"
               >
                 <Globe className="h-3.5 w-3.5" />
-                <span>Visit live site</span>
+                <span>{project.liveLabel || 'Visit live site'}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setPreviewMode('live');
-                  previewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }}
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-150 ease-snappy ${
-                  previewMode === 'live'
-                    ? 'bg-blue-700 text-white ring-2 ring-blue-400/50'
-                    : 'bg-blue-600 text-white shadow-lg shadow-blue-600/20 hover:bg-blue-500'
-                }`}
-              >
-                <Globe className="h-3.5 w-3.5" />
-                <span>Visit live site</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
             )}
 
             {project.videoUrl ? (
@@ -151,7 +134,7 @@ export default function ProjectDetailPage({
                 <span>Watch video demo</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
-            ) : (
+            ) : project.hasDemoButton ? (
               <button
                 type="button"
                 onClick={() => {
@@ -167,7 +150,7 @@ export default function ProjectDetailPage({
                 <Play className="h-3.5 w-3.5 fill-current text-blue-500" />
                 <span>Watch video demo</span>
               </button>
-            )}
+            ) : null}
 
             {project.githubUrl && (
               <a
@@ -184,13 +167,19 @@ export default function ProjectDetailPage({
               </a>
             )}
           </div>
+        )}
 
-          <div className="text-xs text-[var(--text-secondary)]">
-            <span className="font-mono-code mr-2 font-semibold uppercase text-[var(--text-primary)]">
-              Stack
+        {/* Tech Stack Pills with Logos */}
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          {project.stack.map((tool) => (
+            <span
+              key={tool}
+              className="font-mono-code inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:border-blue-500/50"
+            >
+              <TechIcon name={tool} />
+              <span>{tool}</span>
             </span>
-            <span>{project.stack.join(' · ')}</span>
-          </div>
+          ))}
         </div>
       </header>
 
@@ -199,16 +188,15 @@ export default function ProjectDetailPage({
         ref={previewRef}
         className="mt-10 overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
       >
-        {/* Clean Preview Header Bar (no macOS/iOS traffic-light dots) */}
+        {/* Clean Preview Header Bar */}
         <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3">
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
-            <span className="font-mono-code truncate text-[11px] text-[var(--text-secondary)]">
+          <div className="min-w-0">
+            <span className="font-mono-code block truncate text-[11px] text-[var(--text-secondary)]">
               {previewMode === 'video'
-                ? `${project.id} · Video Demo Player (Placeholder)`
+                ? 'Video Demo Preview'
                 : previewMode === 'live'
-                  ? `https://${project.id}.wendellapura.dev · Live Preview (Placeholder)`
-                  : `${project.id} · ${project.demoNote}`}
+                  ? 'Live Site Preview'
+                  : project.demoNote || project.title}
             </span>
           </div>
           {previewMode ? (
@@ -223,8 +211,8 @@ export default function ProjectDetailPage({
           ) : (
             <div className="flex items-center gap-2.5">
               {hasMultipleSlides && (
-                <span className="font-mono-code shrink-0 text-[10px] font-semibold uppercase tracking-wider text-blue-500">
-                  {slideIdx + 1} / {slides.length} · {currentSlide?.label}
+                <span className="font-mono-code shrink-0 text-[11px] font-medium text-[var(--text-secondary)] tabular-nums">
+                  {slideIdx + 1} / {slides.length}
                 </span>
               )}
               {currentSlide?.src && (
@@ -355,32 +343,27 @@ export default function ProjectDetailPage({
                 )}
 
                 {hasMultipleSlides && (
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div
+                    role="tablist"
+                    aria-label="Project screens"
+                    className="mt-3.5 flex items-center gap-5 overflow-x-auto border-t border-[var(--border-subtle)] pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  >
                     {slides.map((s, idx) => {
                       const active = idx === slideIdx;
                       return (
                         <button
                           key={`${s.label || idx}`}
                           type="button"
+                          role="tab"
+                          aria-selected={active}
                           onClick={() => setSlideIdx(idx)}
-                          className={`inline-flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-left text-[11px] font-semibold transition-all duration-150 ${
+                          className={`relative shrink-0 cursor-pointer pb-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-150 ${
                             active
-                              ? 'border-blue-500 bg-blue-500/10 text-blue-500'
-                              : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-blue-500/40 hover:text-[var(--text-primary)]'
+                              ? 'text-[var(--text-primary)] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-blue-500'
+                              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                           }`}
                         >
-                          {s.src ? (
-                            <img
-                              src={s.src}
-                              alt=""
-                              className="h-6 w-10 rounded border border-black/15 object-cover object-top"
-                            />
-                          ) : (
-                            <span className="inline-flex h-6 w-10 items-center justify-center rounded border border-dashed border-[var(--border-subtle)] text-[9px] text-[var(--text-secondary)]">
-                              Slot
-                            </span>
-                          )}
-                          <span>{s.label || `Screen ${idx + 1}`}</span>
+                          {s.label || `Screen ${idx + 1}`}
                         </button>
                       );
                     })}
@@ -421,72 +404,84 @@ export default function ProjectDetailPage({
         )}
       </div>
 
-      {/* Case Study 2x2 Engineering Deep-Dive */}
-      <section aria-label="Case study details" className="mt-12 space-y-6">
-        <div>
-          <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-blue-500">
-            The Case Study
-          </span>
-          <h2 className="font-display mt-1.5 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-            Problem, architecture, what broke &amp; v2 improvements.
-          </h2>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-2">
-          <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-7">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500">
-                <AlertCircle className="h-4 w-4" />
-              </span>
-              <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                The Real Problem
-              </h3>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+      {/* Case Study Narrative: The Problem -> Key Decisions -> The Result */}
+      <section
+        aria-label="Case study narrative"
+        className="mt-14 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]"
+      >
+        {/* The Problem */}
+        <div className="grid gap-4 py-10 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
+            <h2 className="font-display text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+              The Problem
+            </h2>
+          </div>
+          <div className="lg:col-span-8">
+            <p className="text-base leading-relaxed text-[var(--text-secondary)] sm:text-[17px]">
               {project.problem}
             </p>
           </div>
+        </div>
 
-          <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-7">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500">
-                <Cpu className="h-4 w-4" />
-              </span>
-              <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                Why This Approach
-              </h3>
+        {/* Key Decisions */}
+        {project.decisions?.length > 0 && (
+          <div className="grid gap-6 py-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-4">
+              <h2 className="font-display text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                Key Decisions
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Why each choice was made based on real constraints, not defaults.
+              </p>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              {project.approach}
-            </p>
+            <div className="divide-y divide-[var(--border-subtle)] lg:col-span-8">
+              {project.decisions.map((item) => (
+                <div key={item.call} className="py-5 first:pt-0 last:pb-0">
+                  <h3 className="font-display text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                    {item.call}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+                    {item.reasoning}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
+        )}
 
-          <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-7">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500">
-                <Wrench className="h-4 w-4" />
-              </span>
-              <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                What Broke (&amp; How We Fixed It)
-              </h3>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              {project.whatBroke}
-            </p>
+        {/* The Result */}
+        <div className="grid gap-6 py-10 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
+            <h2 className="font-display text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+              The Result
+            </h2>
           </div>
+          <div className="space-y-6 lg:col-span-8">
+            {project.resultMetrics?.length > 0 && (
+              <div className="grid gap-4 border-b border-[var(--border-subtle)] pb-6 sm:grid-cols-3">
+                {project.resultMetrics.map((metric) => (
+                  <div key={metric.label}>
+                    <p className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                      {metric.value}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                      {metric.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
 
-          <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-7">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500">
-                <Lightbulb className="h-4 w-4" />
-              </span>
-              <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                What I’d Do Differently
-              </h3>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              {project.whatIdDoDifferently}
+            <p className="text-base leading-relaxed text-[var(--text-secondary)] sm:text-[17px]">
+              {project.result}
             </p>
+
+            {project.nextStep && (
+              <p className="border-l-2 border-blue-500/60 pl-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+                <strong className="font-semibold text-[var(--text-primary)]">Next step:</strong>{' '}
+                {project.nextStep}
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -556,8 +551,8 @@ export default function ProjectDetailPage({
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 text-white">
               <div className="min-w-0">
-                <p className="font-mono-code truncate text-[11px] font-semibold uppercase tracking-wider text-blue-400">
-                  {project.title} · {currentSlide.label} ({slideIdx + 1}/{slides.length})
+                <p className="font-mono-code truncate text-[11px] font-semibold text-blue-400">
+                  {project.title}: {currentSlide.label} ({slideIdx + 1} / {slides.length})
                 </p>
                 {currentSlide.caption && (
                   <p className="mt-0.5 truncate text-xs text-slate-300">{currentSlide.caption}</p>

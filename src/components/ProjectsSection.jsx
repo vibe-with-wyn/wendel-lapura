@@ -12,9 +12,11 @@ import {
   Search,
 } from 'lucide-react';
 import GitHubContributions from './GitHubContributions';
+import TechIcon from './TechIcon';
 
 const categories = ['All', 'Full-Stack', 'AI & PWA', 'Game Dev', 'Client Web'];
 const INITIAL_VISIBLE_COUNT = 4;
+const MAX_CARD_STACK = 4;
 
 function getProjectSlides(project) {
   if (Array.isArray(project.gallery) && project.gallery.length > 0) {
@@ -99,30 +101,16 @@ function ProjectCard({ project, onOpenProject }) {
               className="pointer-events-none absolute inset-x-0 bottom-0 h-11 bg-gradient-to-t from-black/40 to-transparent"
             />
 
-            {/* Screen label + slide count pills */}
+            {/* Screen label + minimal slide counter */}
             <div className="pointer-events-none absolute right-3 bottom-2.5 left-3 flex items-center justify-between gap-2">
-              <span className="font-mono-code max-w-[65%] truncate rounded-full border border-white/15 bg-slate-950/85 px-2.5 py-0.5 text-[10px] font-semibold text-white">
+              <span className="font-mono-code max-w-[70%] truncate rounded-full border border-white/15 bg-slate-950/85 px-2.5 py-0.5 text-[10px] font-semibold text-white">
                 {currentSlide.label || 'Preview'}
               </span>
 
               {hasMultipleSlides && (
-                <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/15 bg-slate-950/85 px-2 py-1">
-                  {slides.map((s, idx) => (
-                    <button
-                      key={`${s.label || idx}`}
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setSlideIdx(idx);
-                      }}
-                      aria-label={`View screenshot ${idx + 1}: ${s.label || 'Preview'}`}
-                      className={`h-1.5 rounded-full transition-all duration-150 ${
-                        idx === slideIdx ? 'w-3.5 bg-blue-400' : 'w-1.5 bg-white/45 hover:bg-white/75'
-                      }`}
-                    />
-                  ))}
-                </div>
+                <span className="font-mono-code rounded-full border border-white/15 bg-slate-950/85 px-2 py-0.5 text-[10px] font-medium text-white/85 tabular-nums">
+                  {slideIdx + 1} / {slides.length}
+                </span>
               )}
             </div>
 
@@ -155,9 +143,10 @@ function ProjectCard({ project, onOpenProject }) {
           className="block px-6 pt-5 no-underline"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono-code text-[11px] font-medium text-blue-500">
-              {project.category} · {project.period}
-            </span>
+            <div className="flex items-center gap-2.5 text-[11px]">
+              <span className="font-mono-code font-medium text-blue-500">{project.category}</span>
+              <span className="font-mono-code text-[var(--text-secondary)]">{project.period}</span>
+            </div>
             <span
               className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-200 ${
                 project.isPlaceholder
@@ -186,20 +175,26 @@ function ProjectCard({ project, onOpenProject }) {
         className="relative mt-5 block px-6 pb-6 no-underline"
       >
         <div className="flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
+          {project.stack.slice(0, MAX_CARD_STACK).map((tech) => (
             <span
               key={tech}
-              className="font-mono-code rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] text-[var(--text-secondary)] transition-colors duration-200 group-hover:border-blue-500/30 group-hover:text-[var(--text-primary)]"
+              className="font-mono-code inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] transition-colors duration-200 group-hover:border-blue-500/30"
             >
-              {tech}
+              <TechIcon name={tech} />
+              <span>{tech}</span>
             </span>
           ))}
+          {project.stack.length > MAX_CARD_STACK && (
+            <span className="font-mono-code inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+              +{project.stack.length - MAX_CARD_STACK}
+            </span>
+          )}
         </div>
 
         <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold text-blue-500 transition-colors duration-200 group-hover:border-blue-500/25">
           <span className="inline-flex items-center gap-1.5">
             <Layers className="h-3.5 w-3.5" />
-            View project{hasMultipleSlides ? ` · ${slides.length} screens` : ''}
+            View case study
           </span>
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all duration-200 ease-snappy group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
             <ArrowUpRight className="h-4 w-4" />
@@ -210,7 +205,13 @@ function ProjectCard({ project, onOpenProject }) {
   );
 }
 
-export default function ProjectsSection({ projects, githubUrl, githubHandle, onOpenProject }) {
+export default function ProjectsSection({
+  projects,
+  githubUrl,
+  githubHandle,
+  onOpenProject,
+  onContactClick,
+}) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
@@ -375,6 +376,11 @@ export default function ProjectsSection({ projects, githubUrl, githubHandle, onO
 
           <a
             href="#contact"
+            onClick={(e) => {
+              if (!onContactClick) return;
+              e.preventDefault();
+              onContactClick();
+            }}
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-150 ease-snappy hover:bg-blue-500 hover:shadow-blue-500/35"
           >
             <span>Let’s talk</span>

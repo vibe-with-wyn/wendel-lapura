@@ -64,14 +64,40 @@ export default function App() {
     const url = cleanHash === '#top' ? '/' : `/${cleanHash}`;
     window.history.pushState({}, '', url);
     setRoute({ view: 'home', projectId: null });
-    setTimeout(() => {
-      if (cleanHash === '#top') {
+
+    if (cleanHash === '#top') {
+      window.requestAnimationFrame(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      return;
+    }
+
+    const targetId = cleanHash.slice(1);
+    const alignToTarget = (attemptsLeft = 40) => {
+      const target = document.getElementById(targetId);
+      if (!target) {
+        if (attemptsLeft > 0) {
+          window.setTimeout(() => alignToTarget(attemptsLeft - 1), 50);
+        }
         return;
       }
-      const target = document.querySelector(cleanHash);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    }, 30);
+
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Re-align after deferred off-screen sections expand to their true heights
+      [350, 750, 1200].forEach((delay) => {
+        window.setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (!el) return;
+          const top = el.getBoundingClientRect().top;
+          if (Math.abs(top - 64) > 36) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, delay);
+      });
+    };
+
+    window.requestAnimationFrame(() => alignToTarget());
   };
 
   const navigateToJourney = (year = null) => {
@@ -158,6 +184,7 @@ export default function App() {
         dark={dark}
         onToggleTheme={() => setDark((d) => !d)}
         resumePath={portfolioData.profile.resumePath}
+        onSectionClick={navigateToHomeSection}
       />
 
       <main>
@@ -168,6 +195,7 @@ export default function App() {
             githubUrl={portfolioData.contact.github}
             githubHandle={portfolioData.contact.githubHandle}
             onOpenProject={navigateToProject}
+            onContactClick={() => navigateToHomeSection('#contact')}
           />
         </Suspense>
         <Suspense fallback={<div id="experience" className="min-h-[600px]" />}>
@@ -194,11 +222,13 @@ export default function App() {
           contact={portfolioData.contact}
           onOpenJourney={navigateToJourney}
           onOpenProject={navigateToProject}
+          onSectionClick={navigateToHomeSection}
         />
         <ChatWidget data={portfolioData} />
         <WelcomeModal
           contact={portfolioData.contact}
           resumePath={portfolioData.profile.resumePath}
+          onGoToContact={() => navigateToHomeSection('#contact')}
         />
       </Suspense>
     </div>
