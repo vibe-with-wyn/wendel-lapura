@@ -259,6 +259,7 @@ export const portfolioData = {
       githubUrl: '',
       liveUrl: '',
       videoUrl: '',
+      hideActionButtons: true,
       demoNote: 'GDG Solution Challenge Prototype',
     },
     {
@@ -271,7 +272,6 @@ export const portfolioData = {
       role: 'Solo Game Developer',
       badge: 'Playable on itch.io',
       liveLabel: 'Play on itch.io',
-      hasDemoButton: true,
       shortDesc:
         'A 2D educational platformer RPG built in Unity and C# where players explore Oak Woods as Roran, learn Java fundamentals through interactive trials, and battle bosses on browser or Android.',
       problem:
@@ -452,7 +452,7 @@ export const portfolioData = {
             'Verified 24/7 one-tap calling directory for 911 National Emergency, PNP WCPC (177), DSWD Crisis Line (1343), and PAO Free Legal Aid.',
         },
       ],
-      githubUrl: 'https://github.com/vibe-with-wyn',
+      githubUrl: 'https://github.com/vibe-with-wyn/haraya',
       liveUrl: 'https://haraya-eta.vercel.app/',
       videoUrl: '',
       demoNote: 'haraya-eta.vercel.app',
@@ -497,7 +497,7 @@ export const portfolioData = {
         'Published as a complete playable platformer on itch.io with an interactive tutorial, cavern stages, coin tracking, and exit portals backed by open-source C# movement and respawn scripts.',
       nextStep:
         'Add per-stage speedrun timers with local best splits and optional touch or keyboard control remapping for repeat runs.',
-      stack: ['Unity', 'C#', 'itch.io'],
+      stack: ['Unity', 'C#', '.NET Framework', 'Android APK', 'itch.io'],
       previewImage: sdTitleMenuImg,
       gallery: [
         {
@@ -575,15 +575,7 @@ export const portfolioData = {
         'Delivered a complete layered Spring Boot 4 system covering herd registries, automated Days-in-Milk phase classification with audited overrides, feed-to-yield correlation analytics, clinical diagnosis workflows, and security audit logs.',
       nextStep:
         'Migrate persistence from demo H2 in-memory storage to PostgreSQL with Flyway versioned migrations, externalize SMTP credentials, and add integration tests covering multi-farm RBAC and concurrent scheduled anomaly jobs.',
-      stack: [
-        'Java',
-        'Spring Boot',
-        'Thymeleaf',
-        'Hibernate',
-        'H2',
-        'JavaScript',
-        'REST API',
-      ],
+      stack: ['Java', 'Spring Boot', 'Thymeleaf', 'H2', 'JavaScript'],
       previewImage: lactoFarmerDashImg,
       gallery: [
         {
@@ -632,6 +624,7 @@ export const portfolioData = {
       githubUrl: 'https://github.com/vibe-with-wyn',
       liveUrl: '',
       videoUrl: '',
+      hideLiveButton: true,
       demoNote: 'Java 25 + Spring Boot 4 Multi-Role System',
     },
     {
@@ -726,7 +719,7 @@ export const portfolioData = {
             'Dedicated narrative route chronicling Kerls’s songwriting journey and hometown creative roots while preserving audio playback.',
         },
       ],
-      githubUrl: '',
+      githubUrl: 'https://github.com/vibe-with-wyn/Kerls',
       liveUrl: 'https://kerlscgy.vercel.app/',
       videoUrl: '',
       demoNote: 'kerlscgy.vercel.app',
@@ -824,7 +817,7 @@ export const portfolioData = {
             'Show and feature inquiry dialog with calendar picker, OpenMeteo/Nominatim/Photon venue autocomplete, and Web3Forms + FormSubmit redundancy.',
         },
       ],
-      githubUrl: '',
+      githubUrl: 'https://github.com/vibe-with-wyn/hrld-vicada',
       liveUrl: 'https://hrldvicada.vercel.app/',
       videoUrl: '',
       demoNote: 'hrldvicada.vercel.app',

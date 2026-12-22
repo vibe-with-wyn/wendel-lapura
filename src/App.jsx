@@ -134,10 +134,15 @@ export default function App() {
   if (route.view === 'project') {
     const projects = portfolioData.projects;
     const currentIdx = projects.findIndex((p) => p.id === route.projectId);
-    const activeProject = currentIdx !== -1 ? projects[currentIdx] : projects[0];
+    const safeIdx = currentIdx !== -1 ? currentIdx : 0;
+    const activeProject = projects[safeIdx];
+    const prevProject =
+      projects.length > 1
+        ? projects[(safeIdx - 1 + projects.length) % projects.length]
+        : null;
     const nextProject =
       projects.length > 1
-        ? projects[(Math.max(0, currentIdx) + 1) % projects.length]
+        ? projects[(safeIdx + 1) % projects.length]
         : null;
 
     return (
@@ -155,6 +160,7 @@ export default function App() {
           >
             <ProjectDetailPage
               project={activeProject}
+              prevProject={prevProject}
               nextProject={nextProject}
               onBackToProjects={() => navigateToHomeSection('#projects')}
               onSelectProject={navigateToProject}

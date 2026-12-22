@@ -27,6 +27,7 @@ function getProjectSlides(project) {
 
 export default function ProjectDetailPage({
   project,
+  prevProject,
   nextProject,
   onBackToProjects,
   onSelectProject,
@@ -107,21 +108,39 @@ export default function ProjectDetailPage({
           {project.shortDesc}
         </p>
 
-        {/* Action Links (only render buttons that have real destinations or an explicit demo slot) */}
-        {(project.liveUrl || project.videoUrl || project.hasDemoButton || project.githubUrl) && (
+        {/* Action Links (hidden only when explicitly disabled, e.g. archived prototypes) */}
+        {!project.hideActionButtons && (
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-150 ease-snappy hover:bg-blue-500"
-              >
-                <Globe className="h-3.5 w-3.5" />
-                <span>{project.liveLabel || 'Visit live site'}</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            )}
+            {!project.hideLiveButton &&
+              (project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-150 ease-snappy hover:bg-blue-500"
+                >
+                  <Globe className="h-3.5 w-3.5" />
+                  <span>{project.liveLabel || 'Visit live site'}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPreviewMode('live');
+                    previewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  }}
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-150 ease-snappy ${
+                    previewMode === 'live'
+                      ? 'bg-blue-700 text-white ring-2 ring-blue-400/50'
+                      : 'bg-blue-600 text-white shadow-lg shadow-blue-600/20 hover:bg-blue-500'
+                  }`}
+                >
+                  <Globe className="h-3.5 w-3.5" />
+                  <span>{project.liveLabel || 'Visit live site'}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              ))}
 
             {project.videoUrl ? (
               <a
@@ -134,7 +153,7 @@ export default function ProjectDetailPage({
                 <span>Watch video demo</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
-            ) : project.hasDemoButton ? (
+            ) : (
               <button
                 type="button"
                 onClick={() => {
@@ -150,7 +169,7 @@ export default function ProjectDetailPage({
                 <Play className="h-3.5 w-3.5 fill-current text-blue-500" />
                 <span>Watch video demo</span>
               </button>
-            ) : null}
+            )}
 
             {project.githubUrl && (
               <a
@@ -486,32 +505,59 @@ export default function ProjectDetailPage({
         </div>
       </section>
 
-      {/* Bottom Dual Navigation Cards: Next Project + Have Something Similar? (modeled on Daniel's site) */}
+      {/* Bottom Project Navigation: Previous & Next + Contact CTA */}
       <nav
         aria-label="Project footer navigation"
-        className="mt-12 grid gap-5 border-t border-[var(--border-subtle)] pt-10 sm:grid-cols-2"
+        className="mt-12 space-y-5 border-t border-[var(--border-subtle)] pt-10"
       >
-        {nextProject && (
-          <a
-            href={`/projects/${nextProject.id}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onSelectProject(nextProject.id);
-            }}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 transition-all duration-200 ease-snappy hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:border-blue-400/80"
-          >
-            <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-              Next project
-            </span>
-            <div className="mt-3 flex items-center justify-between gap-3">
-              <span className="font-display text-lg font-bold text-[var(--text-primary)] transition-colors group-hover:text-blue-500 sm:text-xl">
-                {nextProject.title}
-              </span>
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
-                <ArrowRight className="h-4 w-4" />
-              </span>
-            </div>
-          </a>
+        {(prevProject || nextProject) && (
+          <div className="grid gap-5 sm:grid-cols-2">
+            {prevProject && (
+              <a
+                href={`/projects/${prevProject.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelectProject(prevProject.id);
+                }}
+                className="group relative flex items-center gap-4 overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 text-left transition-all duration-200 ease-snappy hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:border-blue-400/80"
+              >
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all duration-200 group-hover:-translate-x-0.5 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
+                  <ArrowLeft className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <span className="font-mono-code block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                    Previous project
+                  </span>
+                  <span className="font-display mt-1 block text-base leading-snug font-bold text-balance text-[var(--text-primary)] transition-colors group-hover:text-blue-500 sm:text-lg">
+                    {prevProject.title}
+                  </span>
+                </div>
+              </a>
+            )}
+
+            {nextProject && (
+              <a
+                href={`/projects/${nextProject.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelectProject(nextProject.id);
+                }}
+                className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 text-left transition-all duration-200 ease-snappy hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/10 sm:justify-end sm:text-right dark:hover:border-blue-400/80"
+              >
+                <div className="min-w-0">
+                  <span className="font-mono-code block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                    Next project
+                  </span>
+                  <span className="font-display mt-1 block text-base leading-snug font-bold text-balance text-[var(--text-primary)] transition-colors group-hover:text-blue-500 sm:text-lg">
+                    {nextProject.title}
+                  </span>
+                </div>
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </a>
+            )}
+          </div>
         )}
 
         <a
@@ -520,19 +566,19 @@ export default function ProjectDetailPage({
             e.preventDefault();
             onContactClick();
           }}
-          className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 transition-all duration-200 ease-snappy hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:border-blue-400/80"
+          className="group relative flex flex-col justify-between gap-4 overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 transition-all duration-200 ease-snappy hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/10 sm:flex-row sm:items-center sm:px-7 dark:hover:border-blue-400/80"
         >
-          <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-            Have something similar?
-          </span>
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <span className="font-display text-lg font-bold text-[var(--text-primary)] transition-colors group-hover:text-blue-500 sm:text-xl">
-              Let’s talk
+          <div>
+            <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+              Have something similar?
             </span>
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white transition-transform duration-200 group-hover:translate-x-0.5">
-              <ArrowRight className="h-4 w-4" />
-            </span>
+            <p className="font-display mt-1 text-lg font-bold text-[var(--text-primary)] transition-colors group-hover:text-blue-500 sm:text-xl">
+              Let’s talk about your project or role
+            </p>
           </div>
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white transition-transform duration-200 group-hover:translate-x-0.5">
+            <ArrowRight className="h-4 w-4" />
+          </span>
         </a>
       </nav>
 
