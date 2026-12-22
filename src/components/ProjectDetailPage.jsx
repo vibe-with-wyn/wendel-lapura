@@ -365,7 +365,7 @@ export default function ProjectDetailPage({
                   <div
                     role="tablist"
                     aria-label="Project screens"
-                    className="mt-3.5 flex items-center gap-5 overflow-x-auto border-t border-[var(--border-subtle)] pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    className="gallery-tabs-scroll mt-3.5 flex items-center gap-5 overflow-x-auto border-t border-[var(--border-subtle)] pt-3 pb-2.5"
                   >
                     {slides.map((s, idx) => {
                       const active = idx === slideIdx;
@@ -497,7 +497,9 @@ export default function ProjectDetailPage({
 
             {project.nextStep && (
               <p className="border-l-2 border-blue-500/60 pl-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
-                <strong className="font-semibold text-[var(--text-primary)]">Next step:</strong>{' '}
+                <strong className="font-semibold text-[var(--text-primary)]">
+                  {project.nextStepLabel || 'Future iteration'}:
+                </strong>{' '}
                 {project.nextStep}
               </p>
             )}

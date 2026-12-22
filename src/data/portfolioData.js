@@ -238,6 +238,7 @@ export const portfolioData = {
       ],
       result:
         'Validated our swine monitoring thesis in front of competition judges and confirmed that early growth and mortality visibility resonated with local agricultural stakeholders. Just as importantly, testing this MVP exposed where generic AI needed heavier domain fit and what real rural barns actually required.',
+      nextStepLabel: 'How it evolved',
       nextStep:
         'Instead of patching the hackathon MVP, we carried these lessons into a ground-up rebuild (SwineFattening DSS), moving to calibrated Gompertz growth curves, offline-first IndexedDB storage for zero-signal barns, and built-in feeding and housing standards.',
       stack: ['React.js', 'JavaScript', 'RESTful APIs', 'AI Integration'],

@@ -64,12 +64,12 @@ function ProjectCard({ project, onOpenProject }) {
       <div className="relative">
         {/* Multi-image interactive visual banner */}
         {currentSlide && (
-          <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-slate-100 dark:bg-[#0b101b]">
+          <div className="relative w-full overflow-hidden border-b border-[var(--border-subtle)] bg-slate-100 dark:bg-[#0b101b]">
             <a
               href={`/projects/${project.id}`}
               onClick={handleOpen}
               aria-label={`Open ${project.title} case study`}
-              className="block h-full w-full"
+              className="block w-full"
             >
               {currentSlide.src ? (
                 <img
@@ -77,10 +77,10 @@ function ProjectCard({ project, onOpenProject }) {
                   alt={`${project.title}: ${currentSlide.label || 'System preview'}`}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-contain object-center transition-opacity duration-200 group-hover:opacity-95"
+                  className="block h-auto w-full transition-opacity duration-200 group-hover:opacity-95"
                 />
               ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center bg-[#0b101b] bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.16),transparent_60%)] px-6 text-center">
+                <div className="flex aspect-[16/9] w-full flex-col items-center justify-center bg-[#0b101b] bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.16),transparent_60%)] px-6 text-center">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
                     <Images className="h-5 w-5" />
                   </span>
@@ -148,11 +148,10 @@ function ProjectCard({ project, onOpenProject }) {
               <span className="font-mono-code text-[var(--text-secondary)]">{project.period}</span>
             </div>
             <span
-              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-200 ${
-                project.isPlaceholder
-                  ? 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] group-hover:border-blue-500/40 group-hover:text-blue-500'
-                  : 'bg-blue-500/10 text-blue-500 group-hover:bg-blue-500/20'
-              }`}
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-200 ${project.isPlaceholder
+                ? 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] group-hover:border-blue-500/40 group-hover:text-blue-500'
+                : 'bg-blue-500/10 text-blue-500 group-hover:bg-blue-500/20'
+                }`}
             >
               {project.badge}
             </span>
@@ -286,17 +285,15 @@ export default function ProjectsSection({
                     setActiveCategory(cat);
                     setShowAll(false);
                   }}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
-                    active
-                      ? 'border-blue-600 bg-blue-600 text-white'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-blue-500/40 hover:text-[var(--text-primary)]'
-                  }`}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${active
+                    ? 'border-blue-600 bg-blue-600 text-white'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-blue-500/40 hover:text-[var(--text-primary)]'
+                    }`}
                 >
                   <span>{cat}</span>
                   <span
-                    className={`font-mono-code text-[10px] font-medium tabular-nums ${
-                      active ? 'text-blue-100' : 'text-[var(--text-secondary)]/75'
-                    }`}
+                    className={`font-mono-code text-[10px] font-medium tabular-nums ${active ? 'text-blue-100' : 'text-[var(--text-secondary)]/75'
+                      }`}
                   >
                     {count}
                   </span>
