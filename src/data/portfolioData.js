@@ -43,11 +43,17 @@ import ciscoNetworkingBasics from '../assets/certificates/cisco/cisco-cert-3.web
 import ciscoAddressing from '../assets/certificates/cisco/cisco-cert-4.webp';
 import ciscoDevicesConfig from '../assets/certificates/cisco/cisco-cert-5.webp';
 import innovateFeatureImg from '../assets/certificates/intelliswine/innovate-feature.webp';
+import innovateCertImg from '../assets/certificates/intelliswine/cert.webp';
 import innovateWinnersImg from '../assets/certificates/intelliswine/innovate-winners.webp';
 import innovateCampusesImg from '../assets/certificates/intelliswine/innovate-campuses.webp';
 import incubationEventImg from '../assets/certificates/incubation/incubation-event.webp';
+import incubationCertImg from '../assets/certificates/incubation/cert.webp';
+import incubationClipVideo from '../assets/certificates/incubation/incubation-clip.mp4';
+import incubationClipPoster from '../assets/certificates/incubation/incubation-clip-poster.webp';
 import devfestCert from '../assets/certificates/devfest/devfest-2026.webp';
 import devfestEventImg from '../assets/certificates/devfest/devfest-event.webp';
+import devfestStage1Img from '../assets/certificates/devfest/devfest-stage-1.webp';
+import devfestStage2Img from '../assets/certificates/devfest/devfest-stage-2.webp';
 import kerlsHeroImg from '../assets/projects/kerls/hero.webp';
 import kerlsSoundGateImg from '../assets/projects/kerls/sound-gate.webp';
 import kerlsAboutImg from '../assets/projects/kerls/about-liner.webp';
@@ -1041,6 +1047,12 @@ export const portfolioData = {
             'USTP Strategic Communication feature highlighting BSIT Balubal students winning 2nd Runner-Up with GDG On Campus USTP Certificate of Recognition (April 30, 2026).',
         },
         {
+          src: innovateCertImg,
+          label: 'Certificate of Recognition',
+          caption:
+            'Official GDG On Campus USTP Certificate of Recognition awarded to IntelliSwine for winning 2nd Runner-Up in "INNOVATE: A Solution Challenge" (April 30, 2026).',
+        },
+        {
           src: innovateWinnersImg,
           label: 'Official Winners',
           caption:
@@ -1080,9 +1092,24 @@ export const portfolioData = {
             'USTP Center for Entrepreneurship and Technology Student Bootcamp Top 20 Completers awarding with certificate holder Wendel T. Lapura.',
         },
         {
-          src: null,
-          label: 'Incubation Certificate',
-          caption: '10-Week Trailblazer Startup Lab close-up certificate scan.',
+          src: incubationCertImg,
+          label: 'Certificate of Completion',
+          caption:
+            'Official Certificate of Completion for the 10-Week Trailblazer Startup Lab Midyear Incubation Program (June 18 to August 3, 2026, Final Grade: 1.00, N Hotel Cagayan de Oro City).',
+        },
+        {
+          src: incubationClipVideo,
+          poster: incubationClipPoster,
+          type: 'video',
+          label: 'Bootcamp Clip (0:33)',
+          caption:
+            '33-second highlight clip from the USTP Trailblazer Startup Lab Student Bootcamp (Build, Pitch, Launch).',
+        },
+      ],
+      links: [
+        {
+          label: 'Watch Full Clip on Facebook',
+          url: 'https://www.facebook.com/share/v/1EZQbhLp8c/',
         },
       ],
       detail:
@@ -1106,6 +1133,18 @@ export const portfolioData = {
           label: 'Event Photo',
           caption:
             'Google Developer Group Cagayan de Oro DevFest 2026 community and builders group stage photo.',
+        },
+        {
+          src: devfestStage1Img,
+          label: 'Google Stage Photo',
+          caption:
+            'Team stage photo behind the Google signage at DevFest Cagayan de Oro 2026.',
+        },
+        {
+          src: devfestStage2Img,
+          label: 'Builders Stage Photo',
+          caption:
+            'DevFest Cagayan de Oro 2026 builders team photo on stage.',
         },
       ],
       detail:

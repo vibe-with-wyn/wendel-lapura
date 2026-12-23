@@ -9,6 +9,7 @@ import {
   ChevronUp,
   GraduationCap,
   Maximize2,
+  Play,
   ShieldCheck,
   Trophy,
   X,
@@ -48,20 +49,52 @@ function CredentialCard({ cred, onInspect }) {
       {/* Multi-Image Visual Stage (Certificates, Event Photos & Placeholders) */}
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
         {activeSlide.src ? (
-          <button
-            type="button"
-            onClick={() => onInspect(cred, slideIdx)}
-            aria-label={`Inspect ${cred.title}: ${activeSlide.label}`}
-            className="block h-full w-full cursor-zoom-in bg-slate-100 text-left focus:outline-none dark:bg-[#0b101b]"
-          >
-            <img
-              src={activeSlide.src}
-              alt={`${cred.title}: ${activeSlide.label}`}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain object-center transition-opacity duration-200 group-hover:opacity-95"
-            />
-          </button>
+          activeSlide.type === 'video' ? (
+            <button
+              type="button"
+              onClick={() => onInspect(cred, slideIdx)}
+              aria-label={`Play ${cred.title}: ${activeSlide.label}`}
+              className="relative block h-full w-full cursor-pointer bg-slate-950 text-left focus:outline-none"
+            >
+              {activeSlide.poster ? (
+                <img
+                  src={activeSlide.poster}
+                  alt={`${cred.title}: ${activeSlide.label}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-contain object-center transition-opacity duration-200 group-hover:opacity-90"
+                />
+              ) : (
+                <video
+                  src={activeSlide.src}
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-contain object-center"
+                />
+              )}
+              <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/20 transition-colors duration-200 group-hover:bg-slate-950/35">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-600/95 text-white shadow-lg shadow-blue-600/40 ring-4 ring-white/20 transition-transform duration-200 group-hover:scale-105">
+                  <Play className="ml-0.5 h-5 w-5 fill-current" />
+                </span>
+              </span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onInspect(cred, slideIdx)}
+              aria-label={`Inspect ${cred.title}: ${activeSlide.label}`}
+              className="block h-full w-full cursor-zoom-in bg-slate-100 text-left focus:outline-none dark:bg-[#0b101b]"
+            >
+              <img
+                src={activeSlide.src}
+                alt={`${cred.title}: ${activeSlide.label}`}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-contain object-center transition-opacity duration-200 group-hover:opacity-95"
+              />
+            </button>
+          )
         ) : (
           <button
             type="button"
@@ -99,15 +132,29 @@ function CredentialCard({ cred, onInspect }) {
           )}
         </div>
 
-        {/* Inspect Pill (Bottom Right) */}
+        {/* Inspect / Play Pill (Bottom Right) */}
         <button
           type="button"
           onClick={() => onInspect(cred, slideIdx)}
-          aria-label={`Enlarge ${activeSlide.label}`}
+          aria-label={
+            activeSlide.type === 'video'
+              ? `Play ${activeSlide.label}`
+              : `Enlarge ${activeSlide.label}`
+          }
           className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/85 px-2.5 py-1 text-[11px] font-medium text-white transition-colors duration-200 hover:bg-blue-600"
         >
-          <Maximize2 className="h-3 w-3" />
-          <span>{activeSlide.src ? 'Inspect' : 'Details'}</span>
+          {activeSlide.type === 'video' ? (
+            <Play className="h-3 w-3 fill-current" />
+          ) : (
+            <Maximize2 className="h-3 w-3" />
+          )}
+          <span>
+            {activeSlide.type === 'video'
+              ? 'Play Clip'
+              : activeSlide.src
+                ? 'Inspect'
+                : 'Details'}
+          </span>
         </button>
 
         {/* Per-Card Slide Controls when multiple images exist */}
@@ -294,7 +341,7 @@ export default function AwardsAndContact({ education, credentials, contact, resu
                 Awards, Incubation &amp; Certifications
               </h3>
               <span className="font-mono-code text-[11px] text-[var(--text-secondary)]">
-                Use card arrows to view certificate &amp; event photos
+                Use card arrows to view certificates, event photos &amp; clips
               </span>
             </div>
 
@@ -371,11 +418,24 @@ export default function AwardsAndContact({ education, credentials, contact, resu
 
             <div className="relative bg-slate-950 p-3 sm:p-5">
               {activeSlide.src ? (
-                <img
-                  src={activeSlide.src}
-                  alt={`${lightbox.cred.title}: ${activeSlide.label}`}
-                  className="mx-auto max-h-[70vh] w-auto rounded-xl object-contain"
-                />
+                activeSlide.type === 'video' ? (
+                  <video
+                    key={activeSlide.src}
+                    src={activeSlide.src}
+                    poster={activeSlide.poster}
+                    controls
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    className="mx-auto max-h-[70vh] w-full rounded-xl bg-black object-contain"
+                  />
+                ) : (
+                  <img
+                    src={activeSlide.src}
+                    alt={`${lightbox.cred.title}: ${activeSlide.label}`}
+                    className="mx-auto max-h-[70vh] w-auto rounded-xl object-contain"
+                  />
+                )
               ) : (
                 <div className="mx-auto flex aspect-[16/9] max-h-[65vh] w-full flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700 bg-slate-900/70 px-6 text-center">
                   <Camera className="h-10 w-10 text-blue-400" />
