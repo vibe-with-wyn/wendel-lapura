@@ -18,13 +18,13 @@ const bubblePrompts = [
 function getGroundedReply(question, data) {
   const q = question.toLowerCase();
   if (q.includes('client') || q.includes('artist') || q.includes('kerls') || q.includes('hrld') || q.includes('music')) {
-    return `Wendel built two live artist websites for local Cagayan de Oro musicians: Kerls (kerlscgy.vercel.app, with a draggable vinyl turntable, twilight canvas, and AudioDock) and HRLD VICADA (hrldvicada.vercel.app, featuring a Three.js sculpted bust sound gate, audio-reactive 3D vinyl, and a draggable sticker wall).`;
+    return `Wendel built two live artist websites for local Cagayan de Oro musicians, each equipped with a built-in Git-backed Content Portal for self-service updates: Kerls (kerlscgy.vercel.app, with a draggable vinyl turntable and persistent AudioDock) and HRLD VICADA (hrldvicada.vercel.app, featuring a custom GLSL Three.js bust sound gate, orbiting multi-album player, and draggable sticker wall).`;
   }
   if (q.includes('game') || q.includes('unity') || q.includes('codequest') || q.includes('slime')) {
     return `He shipped two 2D Unity games in C# on itch.io and GitHub: CodeQuest: Chronicles of Code (an educational RPG teaching Java fundamentals on WebGL and Android) and Slime Dash (a precision cavern platformer).`;
   }
   if (q.includes('haraya') || q.includes('safety') || q.includes('legal') || q.includes('dairy') || q.includes('lacto')) {
-    return `Haraya (haraya-eta.vercel.app) is a stealthy safety PWA with Notes Disguise Mode, AES-GCM encrypted evidence storage, and a PII-sanitizing Gemini AI legal triage chatbot. LactoFeedMoo is a full-stack Java 25 + Spring Boot 4 + Thymeleaf smart dairy system with scheduled health anomaly alerts.`;
+    return `Haraya (haraya-eta.vercel.app) is a stealthy safety PWA with Notes Disguise Mode, on-device SHA-256 hashed evidence storage with AES-256-GCM encrypted backups, and a PII-sanitizing Gemini AI legal triage chatbot. LactoFeedMoo is a full-stack Java 25 + Spring Boot 4 + Thymeleaf smart dairy system featuring weighted feed-to-yield correlation, rolling-baseline health anomaly detection, and Farmer, Vet, and Admin portals.`;
   }
   if (q.includes('swine') || q.includes('intelli') || q.includes('capstone') || q.includes('project') || q.includes('build')) {
     return `Across 8 featured builds, his highlights include SwineFattening DSS (offline-first React + Spring Boot PWA at swinefattening.app), IntelliSwine (GDG 2nd Runner-Up prototype), Haraya (AI safety PWA), LactoFeedMoo (Spring Boot 4 dairy platform), two Unity games (CodeQuest & Slime Dash), and two CDO artist sites (Kerls & HRLD VICADA).`;

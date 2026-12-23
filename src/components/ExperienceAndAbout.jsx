@@ -6,8 +6,12 @@ import {
   Cloud,
   Code2,
   Database,
+  Globe,
   Layout,
+  Rocket,
   RotateCw,
+  Users,
+  Zap,
 } from 'lucide-react';
 import TechIcon from './TechIcon';
 import { updateCardSpotlight } from '../utils/cardSpotlight';
@@ -17,6 +21,13 @@ const categoryIcons = {
   'Backend & APIs': Code2,
   'Databases & Caching': Database,
   'Cloud, DevOps & Tools': Cloud,
+};
+
+const experienceIcons = {
+  'Client Work': Globe,
+  'Product Lead': Rocket,
+  'Community Leadership': Users,
+  Hackathons: Zap,
 };
 
 const MARQUEE_SPEED_PX_PER_SEC = 44;
@@ -148,6 +159,7 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
   const renderExperienceCard = (item, keyPrefix = '', isClone = false) => {
     const cardKey = `${item.role}-${item.organization}`;
     const isFlipped = !!flippedCards[cardKey];
+    const RoleIcon = experienceIcons[item.label] || Briefcase;
 
     return (
       <div
@@ -160,7 +172,7 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
           onClick={() => toggleFlip(cardKey)}
           aria-pressed={isFlipped}
           aria-label={`${item.role} at ${item.organization} (click to flip card)`}
-          className={`flip-inner relative block h-full min-h-[320px] w-full cursor-pointer text-left focus:outline-none ${
+          className={`flip-inner relative block h-full min-h-[284px] w-full cursor-pointer text-left focus:outline-none ${
             isFlipped ? 'is-flipped' : ''
           }`}
         >
@@ -183,16 +195,18 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
             />
 
             <div className="relative z-10">
-              <div>
+              <div className="flex h-9 items-center">
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-500 transition-colors duration-200 group-hover:bg-blue-600 group-hover:text-white">
-                  <Briefcase className="h-4 w-4" />
+                  <RoleIcon className="h-4 w-4" />
                 </span>
               </div>
-              <h3 className="font-display mt-4 text-lg font-bold text-[var(--text-primary)] transition-colors duration-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+              <h3 className="font-display mt-4 truncate text-lg leading-snug font-bold text-[var(--text-primary)] transition-colors duration-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
                 {item.role}
               </h3>
-              <p className="mt-1 text-xs font-medium text-blue-500">{item.organization}</p>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-1 truncate text-xs font-medium text-blue-500">
+                {item.organization}
+              </p>
+              <p className="mt-3.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {item.summary}
               </p>
             </div>
@@ -226,7 +240,7 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
             />
 
             <div className="relative z-10">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex h-9 items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/12 px-2.5 py-1 text-[11px] font-semibold text-blue-500">
                   <Award className="h-3.5 w-3.5" />
                   <span>Outcome &amp; Ownership</span>
@@ -237,7 +251,7 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
                 </span>
               </div>
 
-              <p className="font-display mt-4 text-base font-bold text-[var(--text-primary)]">
+              <p className="font-display mt-4 min-h-[2.75rem] text-base leading-snug font-bold text-balance text-[var(--text-primary)]">
                 {item.outcome || item.label}
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -245,8 +259,8 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
               </p>
             </div>
 
-            <div className="relative z-10">
-              <p className="font-mono-code border-t border-[var(--border-subtle)] pt-3 text-[11px] text-blue-500">
+            <div className="relative z-10 mt-5 border-t border-[var(--border-subtle)] pt-3">
+              <p className="font-mono-code text-[11px] text-blue-500">
                 {item.label || item.type || item.period}
               </p>
             </div>

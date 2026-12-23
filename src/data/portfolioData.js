@@ -61,6 +61,7 @@ import kerlsVinylImg from '../assets/projects/kerls/vinyl-turntable.webp';
 import kerlsGalleryImg from '../assets/projects/kerls/visuals-gallery.webp';
 import kerlsBookingImg from '../assets/projects/kerls/booking-calendar.webp';
 import kerlsJourneyImg from '../assets/projects/kerls/artist-journey.webp';
+import kerlsPortalImg from '../assets/projects/kerls/content-portal.webp';
 import hrldHeroImg from '../assets/projects/hrldvicada/hero.webp';
 import hrldSoundGateImg from '../assets/projects/hrldvicada/sound-gate-3d.webp';
 import hrldReleasesImg from '../assets/projects/hrldvicada/releases-7665.webp';
@@ -68,6 +69,7 @@ import hrldMvsImg from '../assets/projects/hrldvicada/performance-mvs.webp';
 import hrldStickersImg from '../assets/projects/hrldvicada/sticker-wall.webp';
 import hrldGalleryImg from '../assets/projects/hrldvicada/press-gallery.webp';
 import hrldBookingImg from '../assets/projects/hrldvicada/booking-modal.webp';
+import hrldPortalImg from '../assets/projects/hrldvicada/admin-portal.webp';
 
 export const portfolioData = {
   profile: {
@@ -382,9 +384,9 @@ export const portfolioData = {
       role: 'Full-Stack & Security-Focused Developer',
       badge: 'Live App',
       shortDesc:
-        'A stealthy offline-first safety PWA disguised as a Quick Notes app, featuring a locally encrypted evidence locker, one-tap SOS, and a PII-sanitizing Gemini AI legal triage assistant.',
+        'A stealthy offline-first safety PWA disguised as a Quick Notes app, featuring an on-device evidence locker with SHA-256 integrity hashes and AES-256-GCM vault backups, multi-channel GPS SOS, and a PII-sanitizing Gemini AI legal triage assistant.',
       problem:
-        'Survivors facing domestic abuse, stalking, or online blackmail in the Philippines risk retaliation if someone inspects their phone. Many hesitate to share sensitive details online out of privacy fears, and emergencies rarely happen where cellular signal is guaranteed.',
+        'Anyone facing abuse, stalking, harassment, or online blackmail in the Philippines risks retaliation if someone inspects their phone. People often hesitate to share sensitive details online out of privacy fears, and emergencies rarely happen where cellular signal is guaranteed.',
       decisions: [
         {
           call: 'Client-side PII redaction before calling external AI',
@@ -397,20 +399,20 @@ export const portfolioData = {
             'Online-only legal guidance fails during signal drops or API stalls. Pairing multi-model Gemini fallbacks (with an 8-second timeout) alongside curated offline Philippine law guides (RA 9262, RA 9995, RA 10175, RA 11313) keeps triage responsive with or without internet.',
         },
         {
-          call: 'Zero-knowledge evidence vault inside a Quick Notes disguise',
+          call: 'Quick Notes disguise with on-device locker and encrypted backups',
           reasoning:
-            'An obvious safety app icon can put a survivor at risk. Disguising the installed PWA as an everyday Notes checklist with a 6-digit PIN, Quick Exit redirect, and local PBKDF2 + AES-256-GCM IndexedDB encryption protects evidence without cloud storage.',
+            'An obvious safety app icon can put someone at risk if their phone is checked. The installed PWA opens as an everyday Notes checklist unlocked via a custom secret code in the search bar (plus a duress code that triggers a fake system error screen), paired with Quick Exit, 60-second inactivity auto-lock, local IndexedDB storage with SHA-256 integrity hashes, and PBKDF2 + AES-256-GCM encrypted .haraya backup exports.',
         },
       ],
       resultMetrics: [
         { value: '4 languages', label: 'English, Tagalog, Cebuano & Ilocano' },
-        { value: 'AES-256-GCM', label: 'Local encrypted evidence locker' },
-        { value: 'Offline-ready', label: 'Stealth PWA with Quick Exit' },
+        { value: 'AES-256-GCM', label: 'Encrypted .haraya vault backups' },
+        { value: 'Offline-ready', label: 'Notes disguise & Quick Exit PWA' },
       ],
       result:
-        'Shipped live on Vercel as an installable safety PWA combining one-tap GPS SOS dispatch, verified 24/7 Philippine crisis hotlines, password-encrypted evidence backups, and privacy-hardened legal triage.',
+        'Shipped live on Vercel as an installable safety PWA combining multi-channel GPS SOS dispatch (with 911 fallback), verified 24/7 Philippine crisis hotlines, a Go-Bag escape checklist, SHA-256 hashed on-device evidence storage, and privacy-hardened legal triage.',
       nextStep:
-        'Add hardware-backed WebAuthn biometrics alongside the 6-digit PIN for faster stealth unlock under stress, and explore on-device small language models so natural-language Q&A runs completely locally with zero network egress.',
+        'Encrypt evidence records at rest directly inside IndexedDB (extending AES-256-GCM beyond exported .haraya backups), add WebAuthn biometric unlock alongside the secret search code, and explore on-device small language models so natural-language legal Q&A runs locally with zero network egress.',
       stack: [
         'React.js',
         'JavaScript',
@@ -438,13 +440,13 @@ export const portfolioData = {
           src: harayaDashboardImg,
           label: 'Private Session & SOS',
           caption:
-            'Offline-ready safety hub featuring one-tap emergency SOS dispatch (SMS with live GPS), locker shortcut, and private session isolation.',
+            'Offline-ready safety hub featuring multi-channel emergency SOS dispatch (SMS/messaging with live GPS and 911 fallback), locker shortcut, and private session auto-lock.',
         },
         {
           src: harayaLockerImg,
-          label: 'AES-GCM Evidence Locker',
+          label: 'Private Evidence Locker',
           caption:
-            'Zero-knowledge IndexedDB storage (PBKDF2 + AES-256-GCM) for photos, voice memos, incident statements, and password-encrypted backups.',
+            'On-device IndexedDB evidence locker for compressed photos, voice memos, documents, and incident statements with SHA-256 integrity hashes and PBKDF2 + AES-256-GCM encrypted .haraya backups.',
         },
         {
           src: harayaCamouflageImg,
@@ -477,33 +479,33 @@ export const portfolioData = {
       shortDesc:
         'A fast-paced 2D pixel-art platformer built in Unity and C# where players guide a bouncing slime past cavern spikes, collect coins, hit checkpoints, and reach stage portals.',
       problem:
-        'Precision 2D platformers quickly feel frustrating on touchscreens when jump timing, air control, and hazard collisions rely on rigid box colliders instead of forgiving game feel and clear checkpoint loops.',
+        'I built Slime Dash to practice the engineering behind responsive 2D mobile platformers. Default physics and naive collision checks easily cause missed jumps on tilemaps, sticky on-screen buttons, and broken respawn flows, so the real challenge was wiring reliable ground detection, touch input handling, checkpoint respawning, and state-driven audio cleanly in C#.',
       decisions: [
         {
-          call: 'Forgiving jump physics over pixel-exact colliders',
+          call: 'Tag-based ground checks with overlap fallback and input locking',
           reasoning:
-            'Early cavern jumps punished players who tapped jump a single frame after leaving a ledge. Adding coyote time and trimming spike hitboxes slightly inside visual sprites made tight runs feel fair rather than cheap.',
+            'Single-point collision callbacks can miss Tilemap edges, while sliding a thumb off a touch button can leave movement stuck. Combining tag-based collision checks with a Physics2D overlap-box fallback keeps jumps reliable, pointer-exit release on MobileButton prevents stuck movement, and locking input during death animations prevents stray commands.',
         },
         {
-          call: 'Momentum-preserving air control across virtual touch pads',
+          call: 'Singleton GameManager paired with checkpoint respawning',
           reasoning:
-            'Releasing on-screen directional pads initially cut horizontal speed abruptly mid-jump. Tuning air acceleration and drag kept movement predictable across both keyboard and mobile touch controls.',
+            'Sending players back to the start of a stage after one spike hit breaks flow, while losing unlocked levels between sessions kills replayability. Centralizing level unlocks and coin persistence via PlayerPrefs alongside a 3-heart RespawnManager checkpoint loop keeps progression seamless across scenes.',
         },
         {
-          call: 'Mid-stage checkpoints paired with expressive slime feedback',
+          call: 'Animator-driven SFX split across dual AudioSources',
           reasoning:
-            'Sending players back to the start of a stage after one mistimed spike jump breaks momentum. Pairing statue checkpoints, a 3-heart survival loop, and squash-and-stretch animations made landings and hazards immediately readable.',
+            'Scattering audio triggers across movement scripts quickly desyncs sound from animations. Edge-detecting Animator parameters and states (idle, moving, jumping, swallow, death) inside SoundEffectController and splitting one-shot clips from a dedicated looping movement AudioSource keeps audio decoupled and synced.',
         },
       ],
       resultMetrics: [
-        { value: 'Browser & mobile', label: 'Playable directly on itch.io' },
-        { value: 'Open source', label: 'Full Unity C# repo on GitHub' },
-        { value: '3-heart loop', label: 'Checkpoints, coins & portals' },
+        { value: 'Android & Web', label: '~51 MB APK & itch.io release' },
+        { value: '12 tests', label: 'NUnit automated C# test suite' },
+        { value: '3-heart loop', label: 'Checkpoints, portals & auto-save' },
       ],
       result:
-        'Published as a complete playable platformer on itch.io with an interactive tutorial, cavern stages, coin tracking, and exit portals backed by open-source C# movement and respawn scripts.',
+        'Shipped open-source on GitHub and published on itch.io with an Android APK release, featuring an interactive tutorial, progressive unlockable cavern stages, persistent coin tracking, and automated unit test coverage.',
       nextStep:
-        'Add per-stage speedrun timers with local best splits and optional touch or keyboard control remapping for repeat runs.',
+        'Resolve the current itch.io WebGL playback issue and optimize mobile browser performance, then expand the campaign with 10+ new stages, background music tracks, and unlockable slime skins.',
       stack: ['Unity', 'C#', '.NET Framework', 'Android APK', 'itch.io'],
       previewImage: sdTitleMenuImg,
       gallery: [
@@ -553,35 +555,35 @@ export const portfolioData = {
       role: 'Lead Backend & Full-Stack Developer',
       badge: 'Full-Stack Java',
       shortDesc:
-        'A role-based smart dairy system unifying feed monitoring, lactation-phase milk yield tracking, scheduled health anomaly alerts, vet diagnoses, and CSV/PDF reports.',
+        'A smart dairy platform for Bos taurus herds with weighted feed-to-yield correlation, rolling-baseline anomaly detection, and vet diagnosis workflows.',
       problem:
-        'Small and medium dairy farms managing Bos taurus herds relied on paper notebooks to log daily feed intake and milk yield across early, mid, and late lactation. Without structured baselines or clinical handoffs, early signs of mastitis, ketosis, and reproductive disorders were easy to miss.',
+        'Small and medium dairy farms still log Bos taurus feed intake and milk yield on paper, while commercial IoT suites are too costly to adopt. Without per-cow baselines or phase-aware tracking, early signs of mastitis, ketosis, and reproductive disorders are easily missed.',
       decisions: [
         {
-          call: 'Server-enforced clinical transitions over loose status updates',
+          call: 'Weighted feed-to-yield correlation over raw herd averages',
           reasoning:
-            'Letting alerts be closed freely from the UI would blur clinical ownership between farmers and vets. Enforcing server-side state rules ensures OPEN or ACKNOWLEDGED alerts cannot move to UNDER_TREATMENT or RESOLVED without a linked veterinary diagnosis.',
+            'Herd averages hide lactation differences and skew when logs are missed. Matching per-cow daily feed and milk records (excluding dry cows) into a weighted Pearson correlation (1.15 Early, 1.00 Mid, 0.85 Late DIM) produces clear feeding efficiency verdicts.',
         },
         {
-          call: 'Scheduled daily anomaly detection against per-cow baselines',
+          call: 'Rolling-baseline anomaly detection over manual checks',
           reasoning:
-            'Instead of relying on manual spreadsheet checks, Spring @Scheduled jobs compare each cow’s daily logs against 1.0 kg feed and 3.0 L milk drop thresholds and trigger email notifications automatically.',
+            'Static targets trigger false alarms across breeds. A daily @Scheduled scan (also runnable on demand) compares each cow against her 7-day baseline (min 5 days), flagging drops past 1.0 kg feed or 3.0 L milk into suspected ketosis, mastitis, or 45-150 DIM reproductive disorders by severity.',
         },
         {
-          call: 'Server-rendered Thymeleaf portals paired with JSON analytics APIs',
+          call: 'Server-enforced clinical workflow over loose UI edits',
           reasoning:
-            'Keeping authentication, role boundaries, and core workflows server-rendered in Spring MVC kept RBAC clean across Admin, Farmer, and Veterinarian portals while JSON endpoints power interactive lactation charts and CSV/PDF reports.',
+            'Free-form status edits blur clinical ownership. Spring Security RBAC and backend state rules restrict alert transitions to assigned vets, require a linked diagnosis before UNDER_TREATMENT or RESOLVED, and send farmers in-app updates as cases progress.',
         },
       ],
       resultMetrics: [
+        { value: '2 algorithms', label: 'Weighted correlation & anomaly detection' },
         { value: '3 portals', label: 'Admin, Farmer & Veterinarian RBAC' },
-        { value: 'Daily checks', label: 'Scheduled feed & milk anomaly alerts' },
-        { value: 'CSV & PDF', label: 'Exportable herd & clinical reports' },
+        { value: 'CSV, PDF & XLSX', label: 'Analytics, clinical & audit exports' },
       ],
       result:
-        'Delivered a complete layered Spring Boot 4 system covering herd registries, automated Days-in-Milk phase classification with audited overrides, feed-to-yield correlation analytics, clinical diagnosis workflows, and security audit logs.',
+        'Built a Spring Boot 4 and Thymeleaf system covering herd registries, automated Early/Mid/Late DIM classification with dry-off and calving flows, Chart.js analytics, linked vet diagnoses, SMTP account provisioning, and audit logs.',
       nextStep:
-        'Migrate persistence from demo H2 in-memory storage to PostgreSQL with Flyway versioned migrations, externalize SMTP credentials, and add integration tests covering multi-farm RBAC and concurrent scheduled anomaly jobs.',
+        'Migrate from in-memory H2 to PostgreSQL with Flyway migrations, enforce environment-only SMTP secrets, and add integration tests for multi-farm RBAC and scheduled anomaly runs.',
       stack: ['Java', 'Spring Boot', 'Thymeleaf', 'H2', 'JavaScript'],
       previewImage: lactoFarmerDashImg,
       gallery: [
@@ -607,13 +609,13 @@ export const portfolioData = {
           src: lactoPhasesImg,
           label: 'Lactation Phases',
           caption:
-            'Automated Days-in-Milk phase classification (Early 0-100, Mid 101-200, Late >200 DIM) with audited manual farmer override support.',
+            'Automated Days-in-Milk phase classification (Early 0-100, Mid 101-200, Late >200 DIM) with stage weights (1.15 / 1.00 / 0.85) and controlled manual override support.',
         },
         {
           src: lactoCorrelationImg,
           label: 'Feed-to-Yield Analytics',
           caption:
-            'Weighted feed-to-yield correlation analysis (r = 0.6860) and phase-level efficiency metrics across early, mid, and late stages.',
+            'Weighted Pearson feed-to-yield correlation analysis (r = 0.6860) and phase-level efficiency metrics across early, mid, and late stages.',
         },
         {
           src: lactoVetDiagImg,
@@ -628,7 +630,7 @@ export const portfolioData = {
             'System administration dashboard tracking account statuses (Active, Locked, Disabled, Archived), farm assignments, and security audit logs.',
         },
       ],
-      githubUrl: 'https://github.com/vibe-with-wyn',
+      githubUrl: 'https://github.com/vibe-with-wyn/sdms-lactofeedmoo',
       liveUrl: '',
       videoUrl: '',
       hideLiveButton: true,
@@ -644,35 +646,35 @@ export const portfolioData = {
       role: 'Lead Frontend & Creative Developer',
       badge: 'Client Build',
       shortDesc:
-        'A bespoke artist portfolio and listening room for Cagayan de Oro Alternative R&B musician Kerls, pairing a draggable vinyl turntable, twilight ocean canvas, persistent AudioDock, and live show booking.',
+        'A custom artist portfolio and listening room for CDO Alternative R&B musician Kerls, pairing a draggable vinyl turntable, persistent AudioDock, direct booking, and a built-in Content Portal so the artist can publish updates without a developer.',
       problem:
-        'Independent R&B artists often depend on generic link-tree pages and scattered streaming profiles that flatten their visual identity and make event or collaboration booking messy for promoters.',
+        'Kerls’s music, press photos, and streaming links were scattered across platforms and Google Drive folders, forcing manual file sharing whenever promoters or listeners reached out and hurting discovery. Even with a custom site, relying on a developer for every new release or photo update becomes a hindrance.',
       decisions: [
+        {
+          call: 'Built-in Git-backed Content Portal over a paid CMS or dev handoffs',
+          reasoning:
+            'Instead of tying the client to monthly CMS fees or manual code edits, I built a password-protected /portal editor backed by HMAC-SHA256 HttpOnly cookies, Vercel Blob uploads, and the GitHub Contents API. Kerls can preview drafts live, auto-convert images to WebP, trim visualizer clips in-browser, and commit validated JSON updates straight to production.',
+        },
         {
           call: 'Compositor-driven vinyl scrubbing over React state loops',
           reasoning:
-            'Driving circular turntable rotation through React state dropped frames on mobile and clashed with continuous playback spin. Moving spin and pointer-angle scrubbing into a requestAnimationFrame loop mutating transform refs directly kept interaction smooth at 60fps.',
+            'Driving circular turntable rotation through React state dropped frames on mobile and clashed with playback spin. Moving spin and pointer-angle scrubbing into a requestAnimationFrame loop mutating transform refs directly kept interaction smooth at 60fps.',
         },
         {
-          call: 'Explicit sound-gate entry over blocked browser autoplay',
+          call: 'Explicit sound-gate entry with a shell-mounted AudioDock',
           reasoning:
-            'Modern browsers block unprompted audio on load. Building an animated neon cursive signature preloader with Enter with Sound and Enter Without Sound unlocked audio cleanly while establishing the coastal midnight mood immediately.',
-        },
-        {
-          call: 'Persistent AudioDock synced across routes and booking flows',
-          reasoning:
-            'Listeners exploring the artist bio, Side A/B listening modes, or the /journey story should never lose playback on navigation. Keeping a single AudioDock mounted at the app shell alongside a calendar and venue-autocomplete booking form turns listeners directly into inquiries.',
+            'Browsers block unprompted audio on load, and route changes normally cut playback. Pairing a neon cursive signature preloader (Enter with Sound or muted) with a single shell-mounted AudioDock keeps audio seamless across the listening room, /journey story, and booking flow.',
         },
       ],
       resultMetrics: [
         { value: 'Live client site', label: 'Shipped for CDO artist Kerls' },
-        { value: '2 routes', label: 'Seamless audio across / & /journey' },
+        { value: 'Self-service CMS', label: 'Git-backed /portal with live preview' },
         { value: 'Direct booking', label: 'Calendar, venues & Web3Forms flow' },
       ],
       result:
-        'Launched in production for Cagayan de Oro Alternative R&B artist Kerls, giving his debut album Unrequited Love and singles an interactive listening room, editorial visuals, and direct show booking without third-party link pages.',
+        'Launched in production for Cagayan de Oro Alternative R&B artist Kerls, organizing Unrequited Love, singles, visuals, and streaming links in one discoverable home where inquiries route straight to the artist and the built-in portal removes developer bottlenecks.',
       nextStep:
-        'Connect the discography catalog and upcoming show dates to a lightweight headless CMS so the artist can publish new releases and schedule updates without code deployments.',
+        'Add scheduled release drops with countdown timers, drag-and-drop track reordering in the portal, and lightweight listener analytics to track top plays and booking conversions.',
       stack: [
         'React.js',
         'TypeScript',
@@ -680,6 +682,7 @@ export const portfolioData = {
         'Motion',
         'HTML5 Canvas',
         'Web Audio API',
+        'Vercel Blob',
       ],
       previewImage: kerlsSoundGateImg,
       gallery: [
@@ -696,16 +699,16 @@ export const portfolioData = {
             'Full-bleed coastal midnight hero with twilight ocean canvas, event CTA controls, and persistent AudioDock pinned to the viewport.',
         },
         {
-          src: kerlsAboutImg,
-          label: 'Artist Bio & Liner Note',
-          caption:
-            'Editorial biography introducing Kerls from Cagayan de Oro City and Dranoel Beatz Collective, paired with an interactive press-and-hold liner note.',
-        },
-        {
           src: kerlsVinylImg,
           label: 'Interactive Vinyl Turntable',
           caption:
             'Circular drag-to-scrub turntable with tonearm animation showcasing the 8-track debut album Unrequited Love alongside Singles.',
+        },
+        {
+          src: kerlsAboutImg,
+          label: 'Artist Bio & Liner Note',
+          caption:
+            'Editorial biography introducing Kerls from Cagayan de Oro City and Dranoel Beatz Collective, paired with an interactive press-and-hold liner note.',
         },
         {
           src: kerlsGalleryImg,
@@ -725,6 +728,12 @@ export const portfolioData = {
           caption:
             'Dedicated narrative route chronicling Kerls’s songwriting journey and hometown creative roots while preserving audio playback.',
         },
+        {
+          src: kerlsPortalImg,
+          label: 'Artist Content Portal',
+          caption:
+            'Built-in self-service editor (/portal) letting Kerls manage albums, singles, photos, bio, and links with live preview, in-browser WebP/video optimization, and one-click GitHub publish.',
+        },
       ],
       githubUrl: 'https://github.com/vibe-with-wyn/Kerls',
       liveUrl: 'https://kerlscgy.vercel.app/',
@@ -741,35 +750,35 @@ export const portfolioData = {
       role: 'Lead Creative & Frontend Developer',
       badge: 'Client Build',
       shortDesc:
-        'A 3D-powered artist hub for Cagayan de Oro hip-hop/rap artist HRLD VICADA, featuring a WebGL sculpted bust sound gate, audio-reactive 3D vinyl, drag-and-play sticker wall, MV reels grid, and booking modal.',
+        'A 3D artist hub for CDO hip-hop/rap musician HRLD VICADA pairing a custom GLSL Three.js bust sound gate, orbiting catalog player, draggable sticker wall, MV reels, direct booking, and a built-in Admin Portal for self-service updates.',
       problem:
-        'Standard music link pages could not capture HRLD VICADA’s street-art visual identity or handle heavy multi-album audio, music video reels, and 3D scenes reliably on slower mobile connections and WebGL-limited devices.',
+        'HRLD VICADA’s albums, MV clips, press photos, and streaming links were scattered across platforms and shared folders, forcing manual file sending for inquiries and holding back discovery. At the same time, heavy 3D audio and video media needed to run reliably on mobile while letting the artist publish new drops without waiting on a developer.',
       decisions: [
         {
-          call: '3D WebGL stage paired with an automatic CSS-3D Canvas fallback',
+          call: 'Built-in Git-backed Admin Portal over paid CMS or dev handoffs',
           reasoning:
-            'Devices without WebGL or strict mobile WebViews threw hard Canvas errors on 3D scenes. Pairing runtime WebGL detection and a dedicated WebGLErrorBoundary with a 28-bar HTML5 Canvas CSS-3D vinyl fallback keeps the audio-reactive visualizer working everywhere.',
+            'Waiting on a developer for every new album, MV reel, or sticker update slows down releases. I built a password-protected /portal backed by HMAC-SHA256 HttpOnly cookies, Vercel Blob uploads, and the GitHub Contents API, complete with live draft preview, in-browser WebP/video trimming, and a visual sticker-wall editor.',
         },
         {
-          call: 'Custom HTTP 206 byte-range Service Worker audio caching',
+          call: 'Custom GLSL Three.js bust with automatic static fallback',
           reasoning:
-            'Safari and mobile browsers stalled during audio scrubbing when cached MP3 files lacked partial-content range responses. Implementing custom handleRangeFromCache() byte-range slicing inside sw.js kept multi-album playback and seeking fast across repeat visits.',
+            'Heavy 3D scenes can fail on strict mobile WebViews or WebGL-limited devices. Rendering the weathered stone bust through a two-pass custom GLSL Three.js shader with adaptive MSAA and an automatic WebP bust and typography fallback keeps the opening gate reliable everywhere.',
         },
         {
-          call: 'Dual-provider booking modal with multi-provider venue lookup',
+          call: 'HTTP 206 Service Worker audio caching and dual-fallback booking',
           reasoning:
-            'A client’s booking flow cannot afford silent drops. Backing the InquiryModal with Web3Forms primary delivery, automatic FormSubmit fallback, and multi-provider venue autocomplete ensures show and feature inquiries always reach management.',
+            'Mobile Safari stalled during scrubbing when cached MP3s lacked range responses, and booking inquiries cannot drop silently. Custom byte-range slicing in sw.js keeps multi-album playback smooth, while Web3Forms plus FormSubmit fallback delivers show and feature inquiries straight to management.',
         },
       ],
       resultMetrics: [
         { value: 'Live client site', label: 'Shipped for CDO artist HRLD VICADA' },
-        { value: '3D + Fallback', label: 'Three.js bust & CSS-3D safety net' },
-        { value: '2x fallback', label: 'Web3Forms + FormSubmit inquiries' },
+        { value: 'Self-service CMS', label: 'Git-backed /portal & sticker editor' },
+        { value: '3D + Fallback', label: 'Custom GLSL bust & static safety net' },
       ],
       result:
-        'Launched in production for Cagayan de Oro artist HRLD VICADA, uniting a sculpted 3D SoundGate, multi-album player, filterable MV reel wall, draggable CDO 9000 sticker wall, press frames, and resilient show booking under one custom experience.',
+        'Launched in production for Cagayan de Oro artist HRLD VICADA, uniting his multi-album catalog, MV reels, press frames, and CDO 9000 sticker wall in one discoverable home with automatic inquiry delivery and full artist control over future drops.',
       nextStep:
-        'Migrate long-form audio and MV clips to adaptive HLS streaming segments and add a lightweight artist upload panel for future album and reel drops.',
+        'Migrate long-form audio and MV reels to adaptive HLS streaming segments, add scheduled release drops with countdown timers, and integrate lightweight play and inquiry analytics.',
       stack: [
         'React.js',
         'TypeScript',
@@ -778,6 +787,7 @@ export const portfolioData = {
         'Tailwind CSS',
         'Lenis',
         'Service Worker',
+        'Vercel Blob',
       ],
       previewImage: hrldSoundGateImg,
       gallery: [
@@ -795,9 +805,9 @@ export const portfolioData = {
         },
         {
           src: hrldReleasesImg,
-          label: '7665 Album & 3D Vinyl',
+          label: 'Album & Catalog Orbit',
           caption:
-            '7-track 7665 LP player featuring an orbiting photo collar, audio-reactive visualizer, and full Album/EP/Single catalog switcher.',
+            'Orbiting circular release-cover wheel with synchronized tracklist player and playback controls across 7665, Switch, HRLD EP, and Singles.',
         },
         {
           src: hrldMvsImg,
@@ -823,6 +833,12 @@ export const portfolioData = {
           caption:
             'Show and feature inquiry dialog with calendar picker, OpenMeteo/Nominatim/Photon venue autocomplete, and Web3Forms + FormSubmit redundancy.',
         },
+        {
+          src: hrldPortalImg,
+          label: 'Admin Content Portal',
+          caption:
+            'Built-in self-service portal (/portal) for managing albums, EPs, singles, MV clips, sticker-wall layout, and booking settings with live draft preview and one-click GitHub publish.',
+        },
       ],
       githubUrl: 'https://github.com/vibe-with-wyn/hrld-vicada',
       liveUrl: 'https://hrldvicada.vercel.app/',
@@ -833,44 +849,44 @@ export const portfolioData = {
 
   experience: [
     {
-      role: 'Freelance Web & Creative Developer',
-      organization: 'Independent Client Commissions · Cagayan de Oro',
+      role: 'Freelance Web Developer',
+      organization: 'Independent Client Work · Cagayan de Oro',
       label: 'Client Work',
       summary:
-        'Design and launch custom websites for local artists and independent clients, taking each project from concept to live release.',
+        'Design and launch custom websites for local artists and independent clients, taking every project from concept to live release.',
       outcome: '2 Live Artist Sites Shipped (Kerls & HRLD VICADA)',
       highlights:
-        'Owned client discovery, interactive audio and Three.js visuals, booking forms with dual delivery fallback, and mobile performance optimization on Vercel.',
+        'Led discovery directly with local artists, turned their visual and music direction into custom sites, and handled launch end to end.',
     },
     {
-      role: 'Product & Full-Stack Team Lead',
-      organization: 'USTP Trailblazer Startup Lab & Capstone Engineering',
+      role: 'Product & Full-Stack Lead',
+      organization: 'USTP Trailblazer Startup Lab & Capstone',
       label: 'Product Lead',
       summary:
-        'Led a student product team from rural farmer interviews in Barangay Balubal through product design, field testing, and 10-week startup incubation.',
-      outcome: '1.00 Startup Lab Grade · 60-User Field Validation',
+        'Led a student product team from rural farmer interviews in Barangay Balubal through architecture, field testing, and incubation.',
+      outcome: '1.00 Startup Lab Grade & 60-User Validation',
       highlights:
-        'Coordinated database migrations, sprint scope, and offline-first web engineering so teammates could ship cleanly without breaking local schemas.',
+        'Led the team from farmer requirements and product scoping through sprint execution, Balubal field testing, and production launch.',
     },
     {
       role: 'Head of Events & Management',
-      organization: 'ISDA Balubal Association · CEDO City Scholars',
+      organization: 'ISDA Balubal · CEDO City Scholars',
       label: 'Community Leadership',
       summary:
-        'Leads event planning, logistics, and committee coordination for Cagayan de Oro City scholars in Barangay Balubal.',
-      outcome: 'Community & Scholar Initiative Delivery',
+        'Leads event planning, logistics, and committee coordination for Cagayan de Oro City scholars and community drives in Balubal.',
+      outcome: 'Scholar Assemblies & Barangay Event Delivery',
       highlights:
-        'Managed program timelines, volunteer committees, and on-ground execution for scholar assemblies and barangay activities.',
+        'Managed program timelines, volunteer committees, and on-ground execution across scholar assemblies and local barangay activities.',
     },
     {
-      role: 'Hackathon & Rapid Prototyping Lead',
-      organization: 'GDG On Campus USTP & GDG Cagayan de Oro',
+      role: 'Hackathon & Prototyping Lead',
+      organization: 'GDG On Campus USTP · Solution Challenge',
       label: 'Hackathons',
       summary:
-        'Builds and demos working prototypes under tight event deadlines, keeping scope focused on problems that hold up under live judging.',
-      outcome: '2nd Runner-Up (GDG Solution Challenge) · DevFest Builder',
+        'Builds and demos working prototypes under tight competition deadlines, keeping scope focused on problems that hold up to judging.',
+      outcome: '2nd Runner-Up · INNOVATE Solution Challenge',
       highlights:
-        'Shipped rapid MVPs across AI monitoring and agentic web tooling while coordinating pitch narratives and resilient demo flows.',
+        'Scoped and shipped the IntelliSwine monitoring MVP under competition deadlines, leading live demo delivery and pitch execution.',
     },
   ],
 
