@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import ContactSection from './ContactSection';
+import { updateCardSpotlight } from '../utils/cardSpotlight';
 
 const INITIAL_VISIBLE_AWARDS = 4;
 
@@ -33,21 +34,73 @@ function getSlides(cred) {
 }
 
 function CredentialCard({ cred, onInspect }) {
+  const slides = useMemo(() => getSlides(cred), [cred]);
   const [slideIdx, setSlideIdx] = useState(0);
-  const slides = getSlides(cred);
+  const [isMediaHovered, setIsMediaHovered] = useState(false);
+  const [manualTick, setManualTick] = useState(0);
   const activeSlide = slides[slideIdx] || slides[0];
   const hasMultiple = slides.length > 1;
   const Icon = getCredentialIcon(cred.kind);
 
+  // Auto-advance through certificate/event slides while hovering the visual stage
+  useEffect(() => {
+    if (!isMediaHovered || !hasMultiple) return undefined;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined;
+    }
+
+    const nextSlide = slides[(slideIdx + 1) % slides.length];
+    const nextImgSrc = nextSlide?.type === 'video' ? nextSlide.poster : nextSlide?.src;
+    if (nextImgSrc) {
+      const pre = new Image();
+      pre.src = nextImgSrc;
+    }
+
+    let intervalId;
+    const initialTimeout = window.setTimeout(() => {
+      setSlideIdx((prev) => (prev + 1) % slides.length);
+      intervalId = window.setInterval(() => {
+        setSlideIdx((prev) => (prev + 1) % slides.length);
+      }, 2200);
+    }, manualTick > 0 ? 2200 : 1100);
+
+    return () => {
+      window.clearTimeout(initialTimeout);
+      if (intervalId) window.clearInterval(intervalId);
+    };
+  }, [isMediaHovered, hasMultiple, slides, manualTick]);
+
+  // Preload upcoming slide as index changes while hovered
+  useEffect(() => {
+    if (!isMediaHovered || !hasMultiple) return;
+    const nextSlide = slides[(slideIdx + 1) % slides.length];
+    const nextImgSrc = nextSlide?.type === 'video' ? nextSlide.poster : nextSlide?.src;
+    if (nextImgSrc) {
+      const pre = new Image();
+      pre.src = nextImgSrc;
+    }
+  }, [slideIdx, isMediaHovered, hasMultiple, slides]);
+
   const stepSlide = (e, delta) => {
     e.stopPropagation();
     setSlideIdx((prev) => (prev + delta + slides.length) % slides.length);
+    setManualTick((t) => t + 1);
   };
 
   return (
     <article className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] transition-all duration-200 ease-snappy hover:-translate-y-[1.5px] hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:border-blue-400/80">
       {/* Multi-Image Visual Stage (Certificates, Event Photos & Placeholders) */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      <div
+        onMouseEnter={() => {
+          setManualTick(0);
+          setIsMediaHovered(true);
+        }}
+        onMouseLeave={() => setIsMediaHovered(false)}
+        className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+      >
         {activeSlide.src ? (
           activeSlide.type === 'video' ? (
             <button
@@ -185,6 +238,7 @@ function CredentialCard({ cred, onInspect }) {
                   onClick={(e) => {
                     e.stopPropagation();
                     setSlideIdx(i);
+                    setManualTick((t) => t + 1);
                   }}
                   aria-label={`View ${s.label}`}
                   className={`h-1.5 rounded-full transition-all duration-200 ${
@@ -310,9 +364,19 @@ export default function AwardsAndContact({ education, credentials, contact, resu
               {education.map((edu) => (
                 <div
                   key={edu.degree}
-                  className="flex flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 transition-colors duration-200 hover:border-blue-500/40"
+                  onPointerMove={(e) => updateCardSpotlight(e, { radius: 380 })}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 transition-all duration-300 hover:border-blue-500/60 hover:shadow-xl hover:shadow-blue-500/10"
                 >
-                  <div>
+                  <div
+                    data-card-glow
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    style={{
+                      background:
+                        'radial-gradient(380px circle at 50% 0%, var(--card-glow-strong), var(--card-glow-soft) 36%, transparent 66%)',
+                    }}
+                  />
+                  <div className="relative z-10">
                     <span className="font-mono-code text-xs font-medium text-blue-500">
                       {edu.period}
                     </span>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -10,6 +10,7 @@ import {
   RotateCw,
 } from 'lucide-react';
 import TechIcon from './TechIcon';
+import { updateCardSpotlight } from '../utils/cardSpotlight';
 
 const categoryIcons = {
   Frontend: Layout,
@@ -18,10 +19,129 @@ const categoryIcons = {
   'Cloud, DevOps & Tools': Cloud,
 };
 
+const MARQUEE_SPEED_PX_PER_SEC = 44;
+
 export default function ExperienceAndAbout({ experience, timeline, techStack, onOpenJourney }) {
   const [flippedCards, setFlippedCards] = useState({});
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
+  const offsetRef = useRef(0);
+  const velocityRef = useRef(0);
+  const hoveredRef = useRef(false);
+  const focusedRef = useRef(false);
+  const dragRef = useRef({
+    active: false,
+    startX: 0,
+    lastX: 0,
+    lastTime: 0,
+    moved: 0,
+    didDrag: false,
+  });
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    let rafId = 0;
+    let lastTs = performance.now();
+
+    const applyTransform = () => {
+      const halfWidth = track.scrollWidth / 2;
+      if (halfWidth > 0) {
+        offsetRef.current = ((offsetRef.current % halfWidth) + halfWidth) % halfWidth;
+      }
+      track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
+    };
+
+    const tick = (now) => {
+      const dt = Math.min(0.05, Math.max(0, (now - lastTs) / 1000));
+      lastTs = now;
+
+      if (!dragRef.current.active) {
+        if (Math.abs(velocityRef.current) > 2) {
+          offsetRef.current += velocityRef.current * dt;
+          // Smooth exponential friction independent of refresh rate
+          velocityRef.current *= Math.pow(0.08, dt);
+          if (Math.abs(velocityRef.current) <= 2) velocityRef.current = 0;
+          applyTransform();
+        } else if (!prefersReducedMotion && !hoveredRef.current && !focusedRef.current) {
+          offsetRef.current += MARQUEE_SPEED_PX_PER_SEC * dt;
+          applyTransform();
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    applyTransform();
+    rafId = window.requestAnimationFrame(tick);
+
+    const onPointerMove = (e) => {
+      if (!dragRef.current.active) return;
+      const dx = e.clientX - dragRef.current.lastX;
+      const now = performance.now();
+      const dt = Math.max(8, now - dragRef.current.lastTime);
+
+      dragRef.current.moved += Math.abs(dx);
+      if (dragRef.current.moved > 6 && !dragRef.current.didDrag) {
+        dragRef.current.didDrag = true;
+        viewportRef.current?.classList.add('is-dragging');
+      }
+
+      offsetRef.current -= dx;
+      // Blend instantaneous release velocity (px/sec) for smooth flick inertia
+      const instVel = (-dx / dt) * 1000;
+      velocityRef.current = velocityRef.current * 0.55 + instVel * 0.45;
+      dragRef.current.lastX = e.clientX;
+      dragRef.current.lastTime = now;
+      applyTransform();
+    };
+
+    const endDrag = () => {
+      if (!dragRef.current.active) return;
+      dragRef.current.active = false;
+      viewportRef.current?.classList.remove('is-dragging');
+      // Clamp release inertia so aggressive flicks stay graceful
+      velocityRef.current = Math.max(-1400, Math.min(1400, velocityRef.current));
+      if (!dragRef.current.didDrag) {
+        velocityRef.current = 0;
+      }
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', endDrag);
+      window.removeEventListener('pointercancel', endDrag);
+    };
+  }, [experience.length]);
+
+  const handleMarqueePointerDown = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      lastX: e.clientX,
+      lastTime: performance.now(),
+      moved: 0,
+      didDrag: false,
+    };
+    velocityRef.current = 0;
+  };
 
   const toggleFlip = (key) => {
+    if (dragRef.current.didDrag) {
+      dragRef.current.didDrag = false;
+      return;
+    }
     setFlippedCards((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
@@ -45,19 +165,27 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
           }`}
         >
           {/* Front Face */}
-          <div className="flip-face group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 transition-colors duration-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:border-blue-400/80 dark:hover:shadow-blue-500/15">
+          <div
+            onPointerMove={(e) => updateCardSpotlight(e, { mirrored: false })}
+            className={`flip-face group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 transition-colors duration-300 hover:border-blue-500/80 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:border-blue-400/70 dark:hover:shadow-blue-500/15 ${
+              isFlipped ? 'pointer-events-none' : 'pointer-events-auto'
+            }`}
+          >
+            {/* Cursor-following moving color spotlight (inspired by Kerls platform cards) */}
             <div
+              data-card-glow
               aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -right-20 h-44 w-44 rounded-full bg-blue-500/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100 dark:bg-blue-400/15"
+              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              style={{
+                background:
+                  'radial-gradient(340px circle at 50% 0%, var(--card-glow-strong), var(--card-glow-soft) 36%, transparent 66%)',
+              }}
             />
 
-            <div className="relative">
-              <div className="flex items-center justify-between gap-2">
+            <div className="relative z-10">
+              <div>
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-500 transition-colors duration-200 group-hover:bg-blue-600 group-hover:text-white">
                   <Briefcase className="h-4 w-4" />
-                </span>
-                <span className="font-mono-code rounded-full border border-[var(--border-subtle)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)] transition-colors duration-200 group-hover:border-blue-500/40 group-hover:text-blue-500">
-                  {item.type}
                 </span>
               </div>
               <h3 className="font-display mt-4 text-lg font-bold text-[var(--text-primary)] transition-colors duration-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
@@ -69,9 +197,9 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
               </p>
             </div>
 
-            <div className="relative mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 transition-colors duration-200 group-hover:border-blue-500/25">
+            <div className="relative z-10 mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 transition-colors duration-200 group-hover:border-blue-500/25">
               <p className="font-mono-code text-[11px] text-[var(--text-secondary)]">
-                {item.period}
+                {item.label || item.type || item.period}
               </p>
               <span className="font-mono-code inline-flex items-center gap-1 text-[10px] font-medium text-blue-500 opacity-80 transition-opacity group-hover:opacity-100">
                 <RotateCw className="h-3 w-3" />
@@ -80,9 +208,24 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
             </div>
           </div>
 
-          {/* Back Face: Outcome, Ownership & Stack */}
-          <div className="flip-face flip-face-back absolute inset-0 flex flex-col justify-between overflow-hidden rounded-3xl border border-blue-500/50 bg-[var(--bg-elevated)] p-6 shadow-xl shadow-blue-500/10">
-            <div>
+          {/* Back Face: Outcome & Ownership */}
+          <div
+            onPointerMove={(e) => updateCardSpotlight(e, { mirrored: true })}
+            className={`flip-face flip-face-back group absolute inset-0 flex flex-col justify-between overflow-hidden rounded-3xl border border-blue-500/50 bg-[var(--bg-elevated)] p-6 shadow-xl shadow-blue-500/10 transition-colors duration-300 hover:border-blue-400/80 ${
+              isFlipped ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
+            <div
+              data-card-glow
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              style={{
+                background:
+                  'radial-gradient(340px circle at 50% 0%, var(--card-glow-strong), var(--card-glow-soft) 36%, transparent 66%)',
+              }}
+            />
+
+            <div className="relative z-10">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/12 px-2.5 py-1 text-[11px] font-semibold text-blue-500">
                   <Award className="h-3.5 w-3.5" />
@@ -95,28 +238,16 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
               </div>
 
               <p className="font-display mt-4 text-base font-bold text-[var(--text-primary)]">
-                {item.outcome || item.period}
+                {item.outcome || item.label}
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {item.highlights || item.summary}
               </p>
             </div>
 
-            <div>
-              {item.skills?.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {item.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="font-mono-code rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[10px] text-[var(--text-secondary)]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              )}
-              <p className="font-mono-code mt-4 border-t border-[var(--border-subtle)] pt-3 text-[11px] text-blue-500">
-                {item.period}
+            <div className="relative z-10">
+              <p className="font-mono-code border-t border-[var(--border-subtle)] pt-3 text-[11px] text-blue-500">
+                {item.label || item.type || item.period}
               </p>
             </div>
           </div>
@@ -143,9 +274,26 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
           </div>
         </div>
 
-        {/* Full-Bleed Edge-to-Edge Horizontal Marquee */}
-        <div className="experience-marquee-viewport mt-10 w-full py-2">
-          <div className="experience-marquee-track">
+        {/* Full-Bleed Edge-to-Edge Draggable Horizontal Marquee */}
+        <div
+          ref={viewportRef}
+          onPointerDown={handleMarqueePointerDown}
+          onDragStart={(e) => e.preventDefault()}
+          onPointerEnter={(e) => {
+            if (e.pointerType === 'mouse') hoveredRef.current = true;
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType === 'mouse') hoveredRef.current = false;
+          }}
+          onFocus={(e) => {
+            if (e.target.matches?.(':focus-visible')) focusedRef.current = true;
+          }}
+          onBlur={() => {
+            focusedRef.current = false;
+          }}
+          className="experience-marquee-viewport mt-10 w-full py-2 select-none touch-pan-y"
+        >
+          <div ref={trackRef} className="experience-marquee-track">
             <div className="flex items-stretch gap-5 pr-5">
               {experience.map((item) => renderExperienceCard(item, 'a1-', false))}
             </div>
@@ -266,14 +414,20 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
               return (
                 <div
                   key={group.category}
+                  onPointerMove={(e) => updateCardSpotlight(e, { radius: 380 })}
                   className="group relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 transition-all duration-200 ease-snappy hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:border-blue-400/80 dark:hover:shadow-blue-500/15"
                 >
                   <div
+                    data-card-glow
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-20 -right-20 h-44 w-44 rounded-full bg-blue-500/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100 dark:bg-blue-400/15"
+                    className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    style={{
+                      background:
+                        'radial-gradient(380px circle at 50% 0%, var(--card-glow-strong), var(--card-glow-soft) 36%, transparent 66%)',
+                    }}
                   />
 
-                  <div className="relative flex items-center justify-between">
+                  <div className="relative z-10 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500 transition-colors duration-200 group-hover:bg-blue-600 group-hover:text-white">
                         <Icon className="h-4 w-4" />

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -31,8 +31,51 @@ function getProjectSlides(project) {
 function ProjectCard({ project, onOpenProject }) {
   const slides = useMemo(() => getProjectSlides(project), [project]);
   const [slideIdx, setSlideIdx] = useState(0);
+  const [isImageHovered, setIsImageHovered] = useState(false);
+  const [manualTick, setManualTick] = useState(0);
   const currentSlide = slides[slideIdx] || slides[0];
   const hasMultipleSlides = slides.length > 1;
+
+  // Auto-advance through project gallery screenshots while hovering the image
+  useEffect(() => {
+    if (!isImageHovered || !hasMultipleSlides) return undefined;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined;
+    }
+
+    // Preload next slide for instant transition
+    const nextSrc = slides[(slideIdx + 1) % slides.length]?.src;
+    if (nextSrc) {
+      const pre = new Image();
+      pre.src = nextSrc;
+    }
+
+    let intervalId;
+    const initialTimeout = window.setTimeout(() => {
+      setSlideIdx((prev) => (prev + 1) % slides.length);
+      intervalId = window.setInterval(() => {
+        setSlideIdx((prev) => (prev + 1) % slides.length);
+      }, 2200);
+    }, manualTick > 0 ? 2200 : 1100);
+
+    return () => {
+      window.clearTimeout(initialTimeout);
+      if (intervalId) window.clearInterval(intervalId);
+    };
+  }, [isImageHovered, hasMultipleSlides, slides, manualTick]);
+
+  // Preload the upcoming slide whenever slideIdx advances during hover
+  useEffect(() => {
+    if (!isImageHovered || !hasMultipleSlides) return;
+    const nextSrc = slides[(slideIdx + 1) % slides.length]?.src;
+    if (nextSrc) {
+      const pre = new Image();
+      pre.src = nextSrc;
+    }
+  }, [slideIdx, isImageHovered, hasMultipleSlides, slides]);
 
   const handleOpen = (e) => {
     // Allow Ctrl/Cmd/Middle-click to open in a new tab naturally
@@ -45,12 +88,14 @@ function ProjectCard({ project, onOpenProject }) {
     e.preventDefault();
     e.stopPropagation();
     setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length);
+    setManualTick((t) => t + 1);
   };
 
   const nextSlide = (e) => {
     e.preventDefault();
     e.stopPropagation();
     setSlideIdx((prev) => (prev + 1) % slides.length);
+    setManualTick((t) => t + 1);
   };
 
   return (
@@ -64,7 +109,14 @@ function ProjectCard({ project, onOpenProject }) {
       <div className="relative">
         {/* Multi-image interactive visual banner */}
         {currentSlide && (
-          <div className="relative w-full overflow-hidden border-b border-[var(--border-subtle)] bg-slate-100 dark:bg-[#0b101b]">
+          <div
+            onMouseEnter={() => {
+              setManualTick(0);
+              setIsImageHovered(true);
+            }}
+            onMouseLeave={() => setIsImageHovered(false)}
+            className="relative w-full overflow-hidden border-b border-[var(--border-subtle)] bg-slate-100 dark:bg-[#0b101b]"
+          >
             <a
               href={`/projects/${project.id}`}
               onClick={handleOpen}

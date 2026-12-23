@@ -835,50 +835,42 @@ export const portfolioData = {
     {
       role: 'Freelance Web & Creative Developer',
       organization: 'Independent Client Commissions · Cagayan de Oro',
-      period: '2026 · Active',
-      type: 'Client Work',
+      label: 'Client Work',
       summary:
         'Design and launch custom websites for local artists and independent clients, taking each project from concept to live release.',
       outcome: '2 Live Artist Sites Shipped (Kerls & HRLD VICADA)',
       highlights:
         'Owned client discovery, interactive audio and Three.js visuals, booking forms with dual delivery fallback, and mobile performance optimization on Vercel.',
-      skills: ['React & TypeScript', 'Three.js', 'Motion', 'Client Delivery'],
     },
     {
       role: 'Product & Full-Stack Team Lead',
       organization: 'USTP Trailblazer Startup Lab & Capstone Engineering',
-      period: '2025 - 2026',
-      type: 'Product Lead',
+      label: 'Product Lead',
       summary:
         'Led a student product team from rural farmer interviews in Barangay Balubal through product design, field testing, and 10-week startup incubation.',
       outcome: '1.00 Startup Lab Grade · 60-User Field Validation',
       highlights:
         'Coordinated database migrations, sprint scope, and offline-first web engineering so teammates could ship cleanly without breaking local schemas.',
-      skills: ['System Architecture', 'Sprint Ownership', 'Field Research', 'Spring Boot'],
     },
     {
       role: 'Head of Events & Management',
       organization: 'ISDA Balubal Association · CEDO City Scholars',
-      period: 'Community Leadership',
-      type: 'Leadership',
+      label: 'Community Leadership',
       summary:
         'Leads event planning, logistics, and committee coordination for Cagayan de Oro City scholars in Barangay Balubal.',
       outcome: 'Community & Scholar Initiative Delivery',
       highlights:
         'Managed program timelines, volunteer committees, and on-ground execution for scholar assemblies and barangay activities.',
-      skills: ['Event Logistics', 'Team Coordination', 'Community Leadership'],
     },
     {
       role: 'Hackathon & Rapid Prototyping Lead',
       organization: 'GDG On Campus USTP & GDG Cagayan de Oro',
-      period: '2026',
-      type: 'Hackathons',
+      label: 'Hackathons',
       summary:
         'Builds and demos working prototypes under tight event deadlines, keeping scope focused on problems that hold up under live judging.',
       outcome: '2nd Runner-Up (GDG Solution Challenge) · DevFest Builder',
       highlights:
         'Shipped rapid MVPs across AI monitoring and agentic web tooling while coordinating pitch narratives and resilient demo flows.',
-      skills: ['Rapid Prototyping', 'Live Pitching', 'React & APIs', 'AI Tooling'],
     },
   ],
 

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import ParticleRingBackground from './ParticleRingBackground';
 import ModernSelect from './ModernSelect';
+import { updateCardSpotlight } from '../utils/cardSpotlight';
 
 const ROLE_TYPE_OPTIONS = [
   'OJT / Internship (486 hrs)',
@@ -423,9 +424,19 @@ export default function ContactSection({ contact, resumePath }) {
             {/* Large Email Card (Reference layout) */}
             <a
               href={`mailto:${contact.email}`}
-              className="group mt-7 flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 transition-all duration-150 ease-snappy hover:border-blue-500/50 hover:shadow-md hover:shadow-blue-500/5"
+              onPointerMove={(e) => updateCardSpotlight(e, { radius: 280 })}
+              className="group relative mt-7 flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 transition-all duration-200 ease-snappy hover:border-blue-500/60 hover:shadow-md hover:shadow-blue-500/10"
             >
-              <div className="flex min-w-0 items-center gap-3.5">
+              <div
+                data-card-glow
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                style={{
+                  background:
+                    'radial-gradient(280px circle at 50% 50%, var(--card-glow-strong), var(--card-glow-soft) 36%, transparent 66%)',
+                }}
+              />
+              <div className="relative z-10 flex min-w-0 items-center gap-3.5">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
                   <Mail className="h-4 w-4" />
                 </span>
@@ -438,7 +449,7 @@ export default function ContactSection({ contact, resumePath }) {
                   </p>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-500" />
+              <ArrowUpRight className="relative z-10 h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-500" />
             </a>
 
             {/* Social Cards Grid with Official Brand Logos */}
@@ -447,6 +458,7 @@ export default function ContactSection({ contact, resumePath }) {
                 {
                   label: 'LinkedIn',
                   href: contact.linkedin,
+                  accent: '#0A66C2',
                   icon: (
                     <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                       <path
@@ -459,6 +471,7 @@ export default function ContactSection({ contact, resumePath }) {
                 {
                   label: 'GitHub',
                   href: contact.github,
+                  accent: '#94a3b8',
                   icon: (
                     <svg
                       viewBox="0 0 24 24"
@@ -473,6 +486,7 @@ export default function ContactSection({ contact, resumePath }) {
                 {
                   label: 'Facebook',
                   href: contact.facebook,
+                  accent: '#1877F2',
                   icon: (
                     <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                       <path
@@ -485,6 +499,7 @@ export default function ContactSection({ contact, resumePath }) {
                 {
                   label: 'Instagram',
                   href: contact.instagram,
+                  accent: '#e1306c',
                   icon: (
                     <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                       <defs>
@@ -509,12 +524,23 @@ export default function ContactSection({ contact, resumePath }) {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 transition-all duration-150 ease-snappy hover:border-blue-500/50 hover:shadow-sm"
+                  onPointerMove={(e) =>
+                    updateCardSpotlight(e, { accent: item.accent, radius: 190 })
+                  }
+                  className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 transition-all duration-200 ease-snappy hover:border-blue-500/50 hover:shadow-sm"
                 >
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-transform duration-150 group-hover:scale-105">
+                  <div
+                    data-card-glow
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    style={{
+                      background: `radial-gradient(190px circle at 50% 50%, color-mix(in srgb, ${item.accent} 26%, transparent), color-mix(in srgb, ${item.accent} 10%, transparent) 38%, transparent 68%)`,
+                    }}
+                  />
+                  <span className="relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-transform duration-150 group-hover:scale-105">
                     {item.icon}
                   </span>
-                  <span className="text-xs font-semibold text-[var(--text-primary)]">
+                  <span className="relative z-10 text-xs font-semibold text-[var(--text-primary)]">
                     {item.label}
                   </span>
                 </a>

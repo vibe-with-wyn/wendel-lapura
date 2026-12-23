@@ -15,6 +15,8 @@
   --scrollbar-rail: rgba(37, 99, 235, 0.12);
   --scrollbar-thumb: #2563eb;
   --scrollbar-thumb-hover: #1d4ed8;
+  --card-glow-strong: rgba(37, 99, 235, 0.16);
+  --card-glow-soft: rgba(59, 130, 246, 0.06);
 }
 
 .dark {
@@ -30,6 +32,8 @@
   --scrollbar-rail: rgba(46, 150, 255, 0.14);
   --scrollbar-thumb: #2e96ff;
   --scrollbar-thumb-hover: #60a5fa;
+  --card-glow-strong: rgba(46, 150, 255, 0.24);
+  --card-glow-soft: rgba(96, 165, 250, 0.09);
 }
 
 html {
@@ -228,9 +232,10 @@ html {
   }
 }
 
-/* 3D Experience Flip Cards & Infinite Marquee */
+/* 3D Experience Flip Cards & Draggable Infinite Marquee */
 .experience-marquee-viewport {
   overflow: hidden;
+  cursor: grab;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
@@ -251,24 +256,14 @@ html {
   );
 }
 
-@keyframes experience-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+.experience-marquee-viewport.is-dragging,
+.experience-marquee-viewport.is-dragging * {
+  cursor: grabbing !important;
 }
 
 .experience-marquee-track {
   display: flex;
   width: max-content;
-  animation: experience-marquee 72s linear infinite;
-}
-
-.experience-marquee-viewport:hover .experience-marquee-track,
-.experience-marquee-viewport:has(:focus-visible) .experience-marquee-track {
-  animation-play-state: paused;
 }
 
 .flip-perspective {
@@ -303,8 +298,7 @@ html {
   .ag-bob-0,
   .ag-bob-1,
   .ag-bob-2,
-  .ag-bob-icon,
-  .experience-marquee-track {
+  .ag-bob-icon {
     animation: none !important;
   }
   .experience-marquee-viewport {
