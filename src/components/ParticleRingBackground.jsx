@@ -40,7 +40,7 @@ function sampleSymbolPixels(polylines, count, cx, cy, halfW, halfH, bandPx, seed
   const pts = [];
   for (let i = 0; i < count; i++) {
     const hash = (((i + seed) * 2654435761) >>> 0);
-    const u = (i + ((hash % 1000) / 1000) * 0.85) / count;
+    const u = (i + 0.3 + ((hash % 1000) / 1000) * 0.4) / count;
     const targetDist = Math.min(totalLen * 0.9999, u * totalLen);
 
     let seg = segments[segments.length - 1];
@@ -278,8 +278,8 @@ function generateRandomFormations(homeDots, width, height, cycleIdx, sessionSeed
 
     // Keep mostly outside the dense center portrait cutout so formations stay visible
     const inCenterPortrait =
-      Math.abs(x - width * 0.5) < width * (isDesktop ? 0.13 : 0.16) &&
-      y > height * 0.28;
+      Math.abs(x - width * 0.5) < width * (isDesktop ? 0.15 : 0.16) &&
+      y > height * 0.26;
     if (inCenterPortrait) continue;
 
     const tooClose = centers.some(
@@ -300,13 +300,13 @@ function generateRandomFormations(homeDots, width, height, cycleIdx, sessionSeed
   const allTargets = [];
   for (let idx = 0; idx < centers.length; idx++) {
     const symbolIdx = symbolPool[idx % symbolPool.length];
-    // Gentle subtle tilt (-10° to +10°) so coding glyphs stay legible
-    const angle = (nextRand() - 0.5) * 0.34;
+    // Gentle subtle tilt (-8° to +8°) so coding glyphs stay legible
+    const angle = (nextRand() - 0.5) * 0.28;
     const halfSize = isDesktop
-      ? 30 + nextRand() * 18 // 30px - 48px compact coding symbols
-      : 22 + nextRand() * 12;
-    const ptsCount = isDesktop ? 52 : 36;
-    const bandPx = isDesktop ? 2.4 : 2.0;
+      ? 36 + nextRand() * 18 // 36px - 54px crisp coding symbols
+      : 26 + nextRand() * 12;
+    const ptsCount = isDesktop ? 74 : 50;
+    const bandPx = isDesktop ? 1.5 : 1.3;
     const tilted = rotatePolylines(SMALL_CODE_SYMBOLS[symbolIdx], angle);
 
     const pts = sampleSymbolPixels(
@@ -403,8 +403,8 @@ export default function ParticleRingBackground({
           homeDots.push({
             hx,
             hy,
-            baseR: 0.65 + ((h >> 20) % 35) / 100,
-            activeR: 0.95 + ((h >> 16) % 45) / 100,
+            baseR: 0.85 + ((h >> 20) % 35) / 100,
+            activeR: 1.35 + ((h >> 16) % 45) / 100,
             colorIdx: h % 4,
             phaseX: ((h >> 6) % 628) / 100,
             phaseY: ((h >> 12) % 628) / 100,
@@ -446,7 +446,7 @@ export default function ParticleRingBackground({
       const isDark = document.documentElement.classList.contains('dark');
       const baseRgb = isDark ? [180, 192, 210] : [24, 34, 52];
       const accents = isDark ? ACCENT_COLORS_DARK : ACCENT_COLORS_LIGHT;
-      const baseScatterAlpha = isDark ? 0.24 : 0.42;
+      const baseScatterAlpha = isDark ? 0.22 : 0.38;
 
       const t = timeMs * 0.001;
       const CYCLE_SEC = 10.5;
@@ -534,11 +534,11 @@ export default function ParticleRingBackground({
         let anchorY = scatteredY;
 
         if (target && gather > 0.0001) {
-          // Subtle living shimmer on the small geometric clusters without losing their crisp edges
+          // Subtle living shimmer on formed coding symbols without blurring glyph strokes
           const clusterFlowX =
-            Math.sin(t * 0.9 + dot.phaseX + target.ty * 0.024) * 1.8;
+            Math.sin(t * 0.9 + dot.phaseX + target.ty * 0.024) * 0.85;
           const clusterFlowY =
-            Math.cos(t * 0.8 + dot.phaseY + target.tx * 0.022) * 2.1;
+            Math.cos(t * 0.8 + dot.phaseY + target.tx * 0.022) * 0.95;
 
           const formedX = target.tx + clusterFlowX;
           const formedY = target.ty + clusterFlowY;
@@ -607,11 +607,11 @@ export default function ParticleRingBackground({
 
         const targetPeakAlpha = isDesktop
           ? isDark
-            ? 0.86
-            : 0.92
+            ? 0.96
+            : 0.98
           : isDark
-            ? 0.48
-            : 0.65;
+            ? 0.8
+            : 0.86;
         const alpha = Math.min(
           1,
           (baseScatterAlpha + (targetPeakAlpha - baseScatterAlpha) * colorMix) * intensity
