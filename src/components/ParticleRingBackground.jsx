@@ -255,13 +255,13 @@ function rotatePolylines(polylines, angle) {
 }
 
 /**
- * Generate N small randomly placed coding symbols (`</>`, `{}`, `[]`, `()`, `=>`, `!=`, `//`, `#`).
+ * Generate N small coding symbols (`</>`, `{}`, `[]`, `()`, `=>`, `!=`, `//`, `#`)
+ * positioned strictly along open left, right, top, and bottom edge zones so they
+ * frame the Hero cleanly without overlapping text or the center portrait.
  */
 function generateRandomFormations(homeDots, width, height, cycleIdx, sessionSeed) {
   const isDesktop = width >= 960;
   const count = isDesktop ? 5 : 3;
-  const padding = isDesktop ? 84 : 52;
-  const minSpacing = isDesktop ? Math.min(240, width * 0.22) : 140;
 
   let rng = (cycleIdx * 1103515245 + sessionSeed * 2654435761 + 12345) >>> 0;
   const nextRand = () => {
@@ -269,25 +269,118 @@ function generateRandomFormations(homeDots, width, height, cycleIdx, sessionSeed
     return rng / 4294967296;
   };
 
+  const margin = isDesktop ? 56 : 36;
+  const outerFlank = Math.max(0, (width - 1280) * 0.5);
+
+  // Edge-only safe zones clear of the top headline, side text columns, buttons, location, and portrait
+  const zones = isDesktop
+    ? [
+        // Top-left edge corner
+        {
+          minX: margin,
+          maxX: Math.max(margin + 30, width * 0.13),
+          minY: margin,
+          maxY: Math.max(margin + 20, height * 0.25),
+        },
+        // Top-right edge corner
+        {
+          minX: Math.min(width - margin - 30, width * 0.87),
+          maxX: width - margin,
+          minY: margin,
+          maxY: Math.max(margin + 20, height * 0.25),
+        },
+        // Bottom-left edge (below left role column)
+        {
+          minX: Math.max(margin + 10, width * 0.06),
+          maxX: width * 0.28,
+          minY: height * 0.81,
+          maxY: Math.max(height * 0.84, height - margin),
+        },
+        // Bottom-right edge (between portrait and bottom-right location label)
+        {
+          minX: width * 0.67,
+          maxX: Math.max(width * 0.72, Math.min(width - 230, width * 0.79)),
+          minY: height * 0.82,
+          maxY: Math.max(height * 0.85, height - margin),
+        },
+        // Left edge flank (outer margin on wide screens, upper-left gap on standard laptops)
+        outerFlank >= 96
+          ? {
+              minX: margin,
+              maxX: Math.max(margin + 16, outerFlank - 24),
+              minY: height * 0.38,
+              maxY: height * 0.72,
+            }
+          : {
+              minX: margin,
+              maxX: Math.max(margin + 24, width * 0.16),
+              minY: height * 0.32,
+              maxY: height * 0.39,
+            },
+        // Right edge flank (outer margin on wide screens, upper-right gap on standard laptops)
+        outerFlank >= 96
+          ? {
+              minX: Math.min(width - margin - 16, width - outerFlank + 24),
+              maxX: width - margin,
+              minY: height * 0.38,
+              maxY: height * 0.72,
+            }
+          : {
+              minX: Math.min(width - margin - 24, width * 0.84),
+              maxX: width - margin,
+              minY: height * 0.32,
+              maxY: height * 0.39,
+            },
+      ]
+    : [
+        // Mobile/tablet upper-left edge flanking the portrait
+        {
+          minX: margin,
+          maxX: Math.max(margin + 12, width * 0.15),
+          minY: height * 0.21,
+          maxY: height * 0.34,
+        },
+        // Mobile/tablet upper-right edge flanking the portrait
+        {
+          minX: Math.min(width - margin - 12, width * 0.85),
+          maxX: width - margin,
+          minY: height * 0.21,
+          maxY: height * 0.34,
+        },
+        // Mobile/tablet mid-left edge beside portrait
+        {
+          minX: margin,
+          maxX: Math.max(margin + 10, width * 0.14),
+          minY: height * 0.41,
+          maxY: height * 0.51,
+        },
+        // Mobile/tablet mid-right edge beside portrait
+        {
+          minX: Math.min(width - margin - 10, width * 0.86),
+          maxX: width - margin,
+          minY: height * 0.41,
+          maxY: height * 0.51,
+        },
+      ];
+
+  // Shuffle safe edge zones each cycle so placements stay varied across all edges
+  const zoneOrder = zones.map((_, i) => i);
+  for (let i = zoneOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(nextRand() * (i + 1));
+    [zoneOrder[i], zoneOrder[j]] = [zoneOrder[j], zoneOrder[i]];
+  }
+
   const centers = [];
-  let attempts = 0;
-  while (centers.length < count && attempts < 60) {
-    attempts++;
-    const x = padding + nextRand() * Math.max(1, width - padding * 2);
-    const y = padding * 0.85 + nextRand() * Math.max(1, height - padding * 1.7);
-
-    // Keep mostly outside the dense center portrait cutout so formations stay visible
-    const inCenterPortrait =
-      Math.abs(x - width * 0.5) < width * (isDesktop ? 0.15 : 0.16) &&
-      y > height * 0.26;
-    if (inCenterPortrait) continue;
-
-    const tooClose = centers.some(
-      (c) => Math.hypot(c.x - x, c.y - y) < minSpacing
-    );
-    if (!tooClose) {
-      centers.push({ x, y });
-    }
+  for (let i = 0; i < Math.min(count, zoneOrder.length); i++) {
+    const z = zones[zoneOrder[i]];
+    const minX = Math.min(z.minX, z.maxX);
+    const maxX = Math.max(z.minX, z.maxX);
+    const minY = Math.min(z.minY, z.maxY);
+    const maxY = Math.max(z.minY, z.maxY);
+    centers.push({
+      x: minX + nextRand() * Math.max(1, maxX - minX),
+      y: minY + nextRand() * Math.max(1, maxY - minY),
+    });
   }
 
   // Shuffle symbol indices per cycle so each cycle renders varied coding symbols
@@ -303,8 +396,8 @@ function generateRandomFormations(homeDots, width, height, cycleIdx, sessionSeed
     // Gentle subtle tilt (-8° to +8°) so coding glyphs stay legible
     const angle = (nextRand() - 0.5) * 0.28;
     const halfSize = isDesktop
-      ? 36 + nextRand() * 18 // 36px - 54px crisp coding symbols
-      : 26 + nextRand() * 12;
+      ? 32 + nextRand() * 14 // 32px - 46px crisp edge symbols
+      : 22 + nextRand() * 8;
     const ptsCount = isDesktop ? 74 : 50;
     const bandPx = isDesktop ? 1.5 : 1.3;
     const tilted = rotatePolylines(SMALL_CODE_SYMBOLS[symbolIdx], angle);

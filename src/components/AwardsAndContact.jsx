@@ -344,7 +344,7 @@ export default function AwardsAndContact({ education, credentials, contact, resu
       {/* Education, Awards & Visual Certifications (Option A Gallery Grid) */}
       <section
         id="awards"
-        className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
+        className="section-defer py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">

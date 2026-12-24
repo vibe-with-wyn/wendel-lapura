@@ -274,7 +274,7 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
       {/* 02 · Experience & Leadership Marquee + 3D Flip Cards */}
       <section
         id="experience"
-        className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
+        className="section-defer py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div>
@@ -335,7 +335,7 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
       {/* About & Journey Showcase Card */}
       <section
         id="about"
-        className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
+        className="section-defer py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
@@ -411,7 +411,7 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
       {/* 04 · Tech Stack */}
       <section
         id="stack"
-        className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
+        className="section-defer py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">

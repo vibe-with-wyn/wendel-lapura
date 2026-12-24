@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { portfolioData } from './data/portfolioData';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import { initBugCursorFlight } from './utils/bugCursorFlight';
 
 const ProjectsSection = lazy(() => import('./components/ProjectsSection'));
 const ExperienceAndAbout = lazy(() => import('./components/ExperienceAndAbout'));
@@ -43,6 +44,8 @@ export default function App() {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  useEffect(() => initBugCursorFlight(), []);
 
   useEffect(() => {
     if (route.view === 'journey') {
@@ -194,7 +197,11 @@ export default function App() {
       />
 
       <main>
-        <Hero profile={portfolioData.profile} />
+        <Hero
+          profile={portfolioData.profile}
+          projects={portfolioData.projects}
+          onOpenProject={navigateToProject}
+        />
         <Suspense fallback={<div id="projects" className="min-h-[600px]" />}>
           <ProjectsSection
             projects={portfolioData.projects}

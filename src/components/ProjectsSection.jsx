@@ -297,7 +297,7 @@ export default function ProjectsSection({
   return (
     <section
       id="projects"
-      className="section-defer border-b border-[var(--border-subtle)] py-16 sm:py-24"
+      className="section-defer py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
