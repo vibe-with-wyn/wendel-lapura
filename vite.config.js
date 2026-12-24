@@ -9,15 +9,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: 'auto',
-      includeAssets: [
-        'favicon.png',
-        'apple-touch-icon.png',
-        'pwa-192.png',
-        'pwa-512.png',
-        'pwa-maskable-512.png',
-        'Wendel_Lapura_Resume.pdf',
-      ],
+      injectRegister: false,
       manifest: {
         name: 'Wendel T. Lapura | Portfolio',
         short_name: 'Wendel Lapura',
