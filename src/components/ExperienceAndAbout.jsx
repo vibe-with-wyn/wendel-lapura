@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Award,
-  Briefcase,
-  Cloud,
   Code2,
   Database,
   Globe,
@@ -11,6 +9,7 @@ import {
   Rocket,
   RotateCw,
   Users,
+  Wrench,
   Zap,
 } from 'lucide-react';
 import TechIcon from './TechIcon';
@@ -20,7 +19,7 @@ const categoryIcons = {
   Frontend: Layout,
   'Backend & APIs': Code2,
   'Databases & Caching': Database,
-  'Cloud, DevOps & Tools': Cloud,
+  'DevOps, Testing & Tools': Wrench,
 };
 
 const experienceIcons = {

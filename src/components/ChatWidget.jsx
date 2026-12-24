@@ -30,7 +30,7 @@ function getGroundedReply(question, data) {
     return `Across 8 featured builds, his highlights include SwineFattening DSS (offline-first React + Spring Boot PWA at swinefattening.app), IntelliSwine (GDG 2nd Runner-Up prototype), Haraya (AI safety PWA), LactoFeedMoo (Spring Boot 4 dairy platform), two Unity games (CodeQuest & Slime Dash), and two CDO artist sites (Kerls & HRLD VICADA).`;
   }
   if (q.includes('stack') || q.includes('skill') || q.includes('tech') || q.includes('java') || q.includes('react') || q.includes('three')) {
-    return `His main stack covers React, TypeScript, Tailwind CSS, Three.js, Framer Motion, Java (Spring Boot), C# (ASP.NET Core & Unity), PHP, PostgreSQL, SQL Server, MySQL, Redis, Flyway, IndexedDB, Docker, Render, and Vercel.`;
+    return `His main stack covers React, TypeScript, JavaScript, Tailwind CSS, Three.js, Framer Motion, PWA, Java (Spring Boot & Thymeleaf), C# (ASP.NET Core & Unity), PHP, JWT, PostgreSQL, SQL Server, MySQL, Redis, Flyway, IndexedDB, H2, Docker, Vercel Blob, JUnit 5, Vitest, NUnit, xUnit, Bruno, Postman, and Brevo.`;
   }
   if (q.includes('ojt') || q.includes('freelance') || q.includes('available') || q.includes('hire') || q.includes('intern') || q.includes('role')) {
     return `Yes! Wendel takes on freelance web and full-stack client builds, and is also open to junior software engineering roles and OJT / internships in Cagayan de Oro or remote. You can book a 15-minute call or send an inquiry right in the Contact section.`;
