@@ -13,7 +13,7 @@ import {
   Loader2,
   FileDown,
   Briefcase,
-  Sparkles,
+  Code2,
   Video,
 } from 'lucide-react';
 import ParticleRingBackground from './ParticleRingBackground';
@@ -797,7 +797,7 @@ export default function ContactSection({ contact, resumePath }) {
                           <div className="flex flex-wrap gap-1.5">
                             {[
                               { label: 'OJT / Employment Interview', Icon: Briefcase },
-                              { label: 'Freelance / Project', Icon: Sparkles },
+                              { label: 'Freelance / Project', Icon: Code2 },
                             ].map(({ label, Icon }) => {
                               const active = callPurpose === label;
                               return (
@@ -980,7 +980,7 @@ export default function ContactSection({ contact, resumePath }) {
                                 : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                             }`}
                           >
-                            <Sparkles className="h-3.5 w-3.5" />
+                            <Code2 className="h-3.5 w-3.5" />
                             <span>Freelance / Custom Project</span>
                           </button>
                         </div>

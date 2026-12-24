@@ -1028,19 +1028,19 @@ export const portfolioData = {
   education: [
     {
       degree: 'Bachelor of Science in Information Technology',
-      school: 'University of Science and Technology of Southern Philippines (USTP) · Balubal Campus, Cagayan de Oro',
+      school: 'University of Science and Technology of Southern Philippines · Balubal Campus',
       period: 'Expected 2027',
-      details: [
-        'Consistent First & Second Honor Awardee (1st Year to Present)',
-        'First Honor Awardee (1st Semester AY 2024-2025, GPA: 1.08)',
-        'Cagayan de Oro City Scholar (CEDO)',
-      ],
+      summary:
+        'Consistent First and Second Honor standing since first year, achieving a 1.08 First Honor GPA in 1st Semester AY 2024-2025 as a Cagayan de Oro City CEDO scholar.',
+      highlight: '1.08 Peak GPA · CEDO City Scholar',
     },
     {
-      degree: 'Senior High School · TVL Agri-Fishery Arts (TVL-AFA)',
-      school: 'Balubal National High School, Cagayan de Oro City',
+      degree: 'Senior High School · TVL Agri-Fishery Arts',
+      school: 'Balubal National High School · Cagayan de Oro City',
       period: '2022 - 2023',
-      details: ['Graduated With Honors'],
+      summary:
+        'Graduated With Honors in the Agri-Fishery Arts strand, building the practical agriculture background that later inspired my farm and livestock software.',
+      highlight: 'Graduated With Honors',
     },
   ],
 

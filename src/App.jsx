@@ -46,7 +46,7 @@ export default function App() {
 
   useEffect(() => {
     if (route.view === 'journey') {
-      document.title = 'Journey (2023–2026) · Full-Stack Dev';
+      document.title = 'Journey (2023-2026) · Full-Stack Dev';
       return;
     }
     if (route.view === 'project') {

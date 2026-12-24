@@ -376,21 +376,28 @@ export default function AwardsAndContact({ education, credentials, contact, resu
                         'radial-gradient(380px circle at 50% 0%, var(--card-glow-strong), var(--card-glow-soft) 36%, transparent 66%)',
                     }}
                   />
-                  <div className="relative z-10">
-                    <span className="font-mono-code text-xs font-medium text-blue-500">
-                      {edu.period}
-                    </span>
-                    <h4 className="font-display mt-1 text-base font-bold text-[var(--text-primary)] sm:text-lg">
-                      {edu.degree}
-                    </h4>
-                    <p className="mt-1 text-xs font-medium text-[var(--text-secondary)]">
-                      {edu.school}
-                    </p>
-                    <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                      {edu.details.map((d) => (
-                        <li key={d}>• {d}</li>
-                      ))}
-                    </ul>
+                  <div className="relative z-10 flex h-full flex-col justify-between gap-5">
+                    <div>
+                      <span className="font-mono-code text-xs font-medium text-blue-500">
+                        {edu.period}
+                      </span>
+                      <h4 className="font-display mt-1.5 text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                        {edu.degree}
+                      </h4>
+                      <p className="mt-1 text-xs font-medium text-[var(--text-secondary)]">
+                        {edu.school}
+                      </p>
+                      <p className="mt-3.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {edu.summary}
+                      </p>
+                    </div>
+                    {edu.highlight && (
+                      <div className="border-t border-[var(--border-subtle)] pt-3.5">
+                        <span className="font-mono-code text-xs font-medium text-blue-500">
+                          {edu.highlight}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
