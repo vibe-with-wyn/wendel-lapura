@@ -658,7 +658,7 @@ export default function ContactSection({ contact, resumePath }) {
                           </h3>
                           <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                             Purpose: <strong>{bookedSummary.purpose}</strong> ({bookedSummary.format}
-                            ). Sent directly to Wendel’s inbox. I’ll confirm shortly.
+                            ). Sent directly to my inbox. I’ll confirm shortly.
                           </p>
                           <div className="mt-4 flex flex-wrap items-center gap-3">
                             <button
@@ -930,8 +930,8 @@ export default function ContactSection({ contact, resumePath }) {
                             Inquiry sent!
                           </h3>
                           <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                            Your message has been delivered to <strong>{contact.email}</strong>. I
-                            reply within one working day.
+                            Sent to <strong>{contact.email}</strong>. I reply within one working
+                            day.
                           </p>
                           <div className="mt-4 flex flex-wrap items-center gap-3">
                             <button

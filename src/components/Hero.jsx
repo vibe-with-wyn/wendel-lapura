@@ -304,8 +304,8 @@ export default function Hero({ profile, projects = [], onOpenProject }) {
                 <strong className="font-semibold text-[var(--text-primary)]">
                   {profile.shortName}
                 </strong>
-                . I start with the real problem before writing a line of code, turning messy
-                workflows and ideas into fast, reliable software and custom websites.
+                . I focus on the real problem first, turning messy workflows and rough ideas into
+                reliable software and custom websites.
               </p>
 
               {/* Action buttons aligned side-by-side */}

@@ -85,7 +85,7 @@ export const portfolioData = {
     summary:
       'I build offline-first web applications, backend APIs, and interactive client websites using Java (Spring Boot), C# (.NET), React, TypeScript, and PostgreSQL.',
     story:
-      'My path started in Agri-Fishery Arts before moving into software development at USTP Balubal. Today I build practical systems for local farms, privacy-focused web tools, 2D Unity games, and bespoke sites for independent artists in Cagayan de Oro.',
+      'My path started in Agri-Fishery Arts before moving into software development at USTP Balubal. Today I build practical systems for local farms, privacy-focused web tools, 2D Unity games, and custom websites for independent artists in Cagayan de Oro.',
     avatarPath: avatarWebp,
     cutoutPath: cutoutWebp,
     resumePath: '/Wendel_Lapura_Resume.pdf',
@@ -138,7 +138,7 @@ export const portfolioData = {
         { value: '54.04 SUS', label: 'Highlighted mobile input friction' },
       ],
       result:
-        'Live at swinefattening.app with English, Tagalog, and Cebuano support. Field testing in Barangay Balubal confirmed strong confidence in offline reliability and core farm workflows, while usability scoring surfaced a clear UX gap: moving from paper ledgers to typing on small smartphone screens in barn conditions still carried an initial learning curve.',
+        'Live at swinefattening.app with English, Tagalog, and Cebuano support. Field testing in Barangay Balubal showed strong trust in offline saving and core farm workflows, while usability testing pointed out the main friction: switching from paper notebooks to typing on small phone screens in barn conditions still takes time to learn.',
       nextStep:
         'Cut mobile typing friction in the daily logbook with numeric steppers and one-tap presets, and add clearer offline sync indicators with local backup exports so caretakers feel confident during long signal outages. From there, the highest-value addition is least-cost feed formulation using local ingredient prices.',
       stack: [
@@ -245,7 +245,7 @@ export const portfolioData = {
         { value: 'Predecessor', label: 'Evolved into SwineFattening DSS' },
       ],
       result:
-        'Validated our swine monitoring thesis in front of competition judges and confirmed that early growth and mortality visibility resonated with local agricultural stakeholders. Just as importantly, testing this MVP exposed where generic AI needed heavier domain fit and what real rural barns actually required.',
+        'Competition judges and local agriculture mentors responded well to the early growth and mortality alerts. Testing the MVP also showed us where generic AI fell short and what rural barns actually needed.',
       nextStepLabel: 'How it evolved',
       nextStep:
         'Instead of patching the hackathon MVP, we carried these lessons into a ground-up rebuild (SwineFattening DSS), moving to calibrated Gompertz growth curves, offline-first IndexedDB storage for zero-signal barns, and built-in feeding and housing standards.',
@@ -284,7 +284,7 @@ export const portfolioData = {
       shortDesc:
         'A 2D educational platformer RPG built in Unity and C# where players explore Oak Woods as Roran, learn Java fundamentals through interactive trials, and battle bosses on browser or Android.',
       problem:
-        'Many beginner learners struggle to stay focused and productive with traditional coding lessons because they are far more drawn to playing games than reading textbooks. Rather than fighting that habit, I wanted to turn gaming time into learning time by teaching Java fundamentals inside an actual RPG adventure.',
+        'Many beginners have a hard time staying focused on textbook coding lessons when they would much rather play games. I built CodeQuest to put Java fundamentals directly inside a playable RPG instead.',
       decisions: [
         {
           call: 'Coding trials embedded directly into quest progression',
@@ -336,7 +336,7 @@ export const portfolioData = {
           src: cqRunesImg,
           label: 'Elemental Rune Trails',
           caption:
-            'Platforming progression in Oak Woods featuring Fire, Air, and Ice runes with particle aura effects and mobile touch controls.',
+            'Platforming progression in Oak Woods with Fire, Air, and Ice runes, particle aura effects, and mobile touch controls.',
         },
         {
           src: cqQuestLogImg,
@@ -348,13 +348,13 @@ export const portfolioData = {
           src: cqSkullCaveImg,
           label: 'Skull Cave Boss Fight',
           caption:
-            'Boss battle encounter in Skull Cave featuring Roran, the Water Magician, and the Night Borne with cooldown-based elemental abilities.',
+            'Boss battle in Skull Cave with Roran, the Water Magician, and the Night Borne using cooldown-based elemental abilities.',
         },
         {
           src: cqDungeonImg,
           label: 'Dungeon Necromancer',
           caption:
-            'Dark dungeon encounter showcasing animated magic effects, combat abilities, and skill cooldown HUD.',
+            'Dark dungeon encounter with animated magic effects, combat abilities, and skill cooldown HUD.',
         },
         {
           src: cqCombatImg,
@@ -366,7 +366,7 @@ export const portfolioData = {
           src: cqGolemImg,
           label: 'Cavern Stone Golem',
           caption:
-            'Subterranean stone platformer level featuring rock golem combat and virtual touch D-pad / skill cluster for Android gameplay.',
+            'Subterranean stone platformer level with rock golem combat and virtual touch D-pad / skill cluster for Android gameplay.',
         },
       ],
       githubUrl: 'https://github.com/vibe-with-wyn/codequest-chronicles-of-code',
@@ -384,7 +384,7 @@ export const portfolioData = {
       role: 'Full-Stack & Security-Focused Developer',
       badge: 'Live App',
       shortDesc:
-        'A stealthy offline-first safety PWA disguised as a Quick Notes app, featuring an on-device evidence locker with SHA-256 integrity hashes and AES-256-GCM vault backups, multi-channel GPS SOS, and a PII-sanitizing Gemini AI legal triage assistant.',
+        'A stealthy offline-first safety PWA disguised as a Quick Notes app, with an on-device evidence locker using SHA-256 integrity hashes and AES-256-GCM vault backups, multi-channel GPS SOS, and a PII-sanitizing Gemini AI legal triage assistant.',
       problem:
         'Anyone facing abuse, stalking, harassment, or online blackmail in the Philippines risks retaliation if someone inspects their phone. People often hesitate to share sensitive details online out of privacy fears, and emergencies rarely happen where cellular signal is guaranteed.',
       decisions: [
@@ -440,7 +440,7 @@ export const portfolioData = {
           src: harayaDashboardImg,
           label: 'Private Session & SOS',
           caption:
-            'Offline-ready safety hub featuring multi-channel emergency SOS dispatch (SMS/messaging with live GPS and 911 fallback), locker shortcut, and private session auto-lock.',
+            'Offline-ready safety hub with multi-channel emergency SOS dispatch (SMS/messaging with live GPS and 911 fallback), locker shortcut, and private session auto-lock.',
         },
         {
           src: harayaLockerImg,
@@ -503,7 +503,7 @@ export const portfolioData = {
         { value: '3-heart loop', label: 'Checkpoints, portals & auto-save' },
       ],
       result:
-        'Shipped open-source on GitHub and published on itch.io with an Android APK release, featuring an interactive tutorial, progressive unlockable cavern stages, persistent coin tracking, and automated unit test coverage.',
+        'Shipped open-source on GitHub and published on itch.io with an Android APK release, including an interactive tutorial, progressive unlockable cavern stages, persistent coin tracking, and automated unit test coverage.',
       nextStep:
         'Resolve the current itch.io WebGL playback issue and optimize mobile browser performance, then expand the campaign with 10+ new stages, background music tracks, and unlockable slime skins.',
       stack: ['Unity', 'C#', '.NET Framework', 'Android APK', 'itch.io'],
@@ -519,13 +519,13 @@ export const portfolioData = {
           src: sdGameplay1Img,
           label: 'Stage Start & HUD',
           caption:
-            'Opening cavern stage showcasing the 3-heart lives HUD, coin counter, pause control, and mobile virtual directional/jump pads.',
+            'Opening cavern stage showing the 3-heart lives HUD, coin counter, pause control, and mobile virtual directional/jump pads.',
         },
         {
           src: sdGameplay2Img,
           label: 'Squash Physics & Hazards',
           caption:
-            'Expressive squash-and-stretch slime movement timing jumps over floor spikes toward stage coins.',
+            'Squash-and-stretch slime movement timing jumps over floor spikes toward stage coins.',
         },
         {
           src: sdGameplay3Img,
@@ -646,7 +646,7 @@ export const portfolioData = {
       role: 'Lead Frontend & Creative Developer',
       badge: 'Client Build',
       shortDesc:
-        'A custom artist portfolio and listening room for CDO Alternative R&B musician Kerls, pairing a draggable vinyl turntable, persistent AudioDock, direct booking, and a built-in Content Portal so the artist can publish updates without a developer.',
+        'A custom artist portfolio and listening room for CDO Alternative R&B musician Kerls, with a draggable vinyl turntable, persistent AudioDock, direct booking, and a built-in Content Portal so the artist can publish updates without a developer.',
       problem:
         'Kerls’s music, press photos, and streaming links were scattered across platforms and Google Drive folders, forcing manual file sharing whenever promoters or listeners reached out and hurting discovery. Even with a custom site, relying on a developer for every new release or photo update becomes a hindrance.',
       decisions: [
@@ -702,19 +702,19 @@ export const portfolioData = {
           src: kerlsVinylImg,
           label: 'Interactive Vinyl Turntable',
           caption:
-            'Circular drag-to-scrub turntable with tonearm animation showcasing the 8-track debut album Unrequited Love alongside Singles.',
+            'Circular drag-to-scrub turntable with tonearm animation for the 8-track debut album Unrequited Love and Singles.',
         },
         {
           src: kerlsAboutImg,
           label: 'Artist Bio & Liner Note',
           caption:
-            'Editorial biography introducing Kerls from Cagayan de Oro City and Dranoel Beatz Collective, paired with an interactive press-and-hold liner note.',
+            'Artist biography introducing Kerls from Cagayan de Oro City and Dranoel Beatz Collective, with an interactive press-and-hold liner note.',
         },
         {
           src: kerlsGalleryImg,
           label: 'Visuals & Stills Rail',
           caption:
-            'Curated exhibition still gallery featuring coastal shoot portraits with interactive lightbox inspection.',
+            'Coastal shoot stills gallery with interactive lightbox viewing.',
         },
         {
           src: kerlsBookingImg,
@@ -726,7 +726,7 @@ export const portfolioData = {
           src: kerlsJourneyImg,
           label: 'Artist Journey (/journey)',
           caption:
-            'Dedicated narrative route chronicling Kerls’s songwriting journey and hometown creative roots while preserving audio playback.',
+            'Dedicated story route covering Kerls’s songwriting background in Cagayan de Oro while keeping audio playing.',
         },
         {
           src: kerlsPortalImg,
@@ -750,7 +750,7 @@ export const portfolioData = {
       role: 'Lead Creative & Frontend Developer',
       badge: 'Client Build',
       shortDesc:
-        'A 3D artist hub for CDO hip-hop/rap musician HRLD VICADA pairing a custom GLSL Three.js bust sound gate, orbiting catalog player, draggable sticker wall, MV reels, direct booking, and a built-in Admin Portal for self-service updates.',
+        'A 3D artist hub for CDO hip-hop/rap musician HRLD VICADA with a custom GLSL Three.js bust sound gate, orbiting catalog player, draggable sticker wall, MV reels, direct booking, and a built-in Admin Portal for self-service updates.',
       problem:
         'HRLD VICADA’s albums, MV clips, press photos, and streaming links were scattered across platforms and shared folders, forcing manual file sending for inquiries and holding back discovery. At the same time, heavy 3D audio and video media needed to run reliably on mobile while letting the artist publish new drops without waiting on a developer.',
       decisions: [
@@ -776,7 +776,7 @@ export const portfolioData = {
         { value: '3D + Fallback', label: 'Custom GLSL bust & static safety net' },
       ],
       result:
-        'Launched in production for Cagayan de Oro artist HRLD VICADA, uniting his multi-album catalog, MV reels, press frames, and CDO 9000 sticker wall in one discoverable home with automatic inquiry delivery and full artist control over future drops.',
+        'Live in production for Cagayan de Oro artist HRLD VICADA, bringing his albums, MV reels, press photos, and CDO 9000 sticker wall into one site with direct inquiry delivery and full artist control over future releases.',
       nextStep:
         'Migrate long-form audio and MV reels to adaptive HLS streaming segments, add scheduled release drops with countdown timers, and integrate lightweight play and inquiry analytics.',
       stack: [
@@ -795,7 +795,7 @@ export const portfolioData = {
           src: hrldSoundGateImg,
           label: '3D Bust Sound Gate',
           caption:
-            'Real-time Three.js sculpted artist bust flanked by custom gothic display lettering and progressive preload progress gate.',
+            'Real-time Three.js sculpted artist bust with custom gothic display lettering and a progressive preload gate.',
         },
         {
           src: hrldHeroImg,
@@ -856,7 +856,7 @@ export const portfolioData = {
         'Design and launch custom websites for local artists and independent clients, taking every project from concept to live release.',
       outcome: '2 Live Artist Sites Shipped (Kerls & HRLD VICADA)',
       highlights:
-        'Led discovery directly with local artists, turned their visual and music direction into custom sites, and handled launch end to end.',
+        'Worked directly with local artists on layout, music direction, and self-service portals from first draft to live launch.',
     },
     {
       role: 'Product & Full-Stack Lead',
@@ -876,7 +876,7 @@ export const portfolioData = {
         'Leads event planning, logistics, and committee coordination for Cagayan de Oro City scholars and community drives in Balubal.',
       outcome: 'Scholar Assemblies & Barangay Event Delivery',
       highlights:
-        'Managed program timelines, volunteer committees, and on-ground execution across scholar assemblies and local barangay activities.',
+        'Coordinated program schedules, volunteer committees, and on-site logistics for scholar assemblies and barangay activities.',
     },
     {
       role: 'Hackathon & Prototyping Lead',
@@ -1125,7 +1125,7 @@ export const portfolioData = {
           src: innovateFeatureImg,
           label: 'Award & USTP Feature',
           caption:
-            'USTP Strategic Communication feature highlighting BSIT Balubal students winning 2nd Runner-Up with GDG On Campus USTP Certificate of Recognition (April 30, 2026).',
+            'USTP Strategic Communication feature covering BSIT Balubal students winning 2nd Runner-Up with the GDG On Campus USTP Certificate of Recognition (April 30, 2026).',
         },
         {
           src: innovateCertImg,
@@ -1143,7 +1143,7 @@ export const portfolioData = {
           src: innovateCampusesImg,
           label: 'Inter-Campus Roster',
           caption:
-            'GDG On Campus USTP Innovate cohort featuring 40 participants across Alubijid, Balubal, CDO, Claveria, and Panaon campuses.',
+            'GDG On Campus USTP Innovate cohort with 40 participants across Alubijid, Balubal, CDO, Claveria, and Panaon campuses.',
         },
       ],
       links: [
@@ -1229,7 +1229,7 @@ export const portfolioData = {
         },
       ],
       detail:
-        'Built and collaborated with Google technologies in the Agentic Era alongside Northern Mindanao developers.',
+        'Joined Northern Mindanao developers to build with Google tools around the DevFest Agentic Era theme.',
     },
     {
       title: 'Cisco Networking Academy (NetAcad): Network Technician Career Path',

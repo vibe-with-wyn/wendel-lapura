@@ -66,8 +66,8 @@ export default function WelcomeModal({ contact, resumePath, onGoToContact }) {
           </div>
 
           <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-            I turn real problems into fast, reliable web apps and custom websites built to ship.
-            Have an idea, project, or role in mind? Let’s talk.
+            I build web apps, backend systems, and custom websites for real use. If you have a
+            project or a developer role in mind, reach out below.
           </p>
 
           {/* Highlighted Contact Box */}

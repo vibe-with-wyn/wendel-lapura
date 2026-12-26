@@ -450,7 +450,7 @@ export default function ProjectDetailPage({
                 Key Decisions
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Why each choice was made based on real constraints, not defaults.
+                Why each choice was made based on the project’s constraints.
               </p>
             </div>
             <div className="divide-y divide-[var(--border-subtle)] lg:col-span-8">

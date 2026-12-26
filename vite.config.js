@@ -37,7 +37,7 @@ export default defineConfig({
         name: 'Wendel T. Lapura | Portfolio',
         short_name: 'Wendel Lapura',
         description:
-          'Full-Stack & Freelance Software Developer portfolio featuring offline-first PWAs, backend systems, Unity games, and bespoke client websites.',
+          'Full-Stack & Freelance Software Developer portfolio covering offline-first PWAs, backend systems, Unity games, and custom client websites.',
         theme_color: '#0e0f12',
         background_color: '#0e0f12',
         display: 'standalone',
