@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
   Moon,
   Sun,
   X,
@@ -36,17 +39,166 @@ function SplitWords({ text, offset = 0 }) {
   );
 }
 
+const MAX_CHAPTER_PHOTOS = 3;
+
+function ChapterMediaTile({ item, year, aspectClass, compact = false, onOpen }) {
+  if (item.placeholder || !item.src) {
+    return (
+      <div
+        className={`flex h-full w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--j-line)] bg-[var(--j-paper-2)]/70 text-center ${aspectClass} ${
+          compact ? 'px-4 py-4' : 'px-6 py-6'
+        }`}
+      >
+        <span
+          className={`inline-flex items-center justify-center rounded-full border border-[var(--j-line)] bg-[var(--j-paper)] text-[var(--j-ink-2)] ${
+            compact ? 'h-9 w-9' : 'h-11 w-11'
+          }`}
+        >
+          <Camera className={compact ? 'h-4 w-4' : 'h-5 w-5'} />
+        </span>
+        <div>
+          <p className="font-mono-code text-[11px] font-semibold tracking-wider text-blue-500 uppercase">
+            {item.label || `Photo · ${year}`}
+          </p>
+          {item.prompt && (
+            <p
+              className={`mt-1 leading-relaxed text-[var(--j-ink-3)] ${
+                compact ? 'max-w-[22ch] text-[11px]' : 'max-w-[28ch] text-xs'
+              }`}
+            >
+              {item.prompt}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`j-media group relative h-full w-full cursor-zoom-in border border-[var(--j-line)] ${aspectClass}`}
+    >
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={item.alt ? `Open photo: ${item.alt}` : `Open ${year} photo`}
+        className="block h-full w-full text-left focus:outline-none"
+      >
+        <img
+          src={item.src}
+          alt={item.alt || `${year} journey moment`}
+          loading="lazy"
+          className="h-full w-full object-cover"
+        />
+        <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 scale-90 items-center justify-center rounded-full bg-[var(--j-paper)] text-[var(--j-ink)] opacity-0 shadow-md transition-[transform,opacity] duration-150 group-hover:scale-100 group-hover:opacity-100">
+          <Maximize2 className="h-3.5 w-3.5" />
+        </span>
+      </button>
+    </div>
+  );
+}
+
+function ChapterMediaGallery({ year, photos = [], onOpenLightbox }) {
+  const items = photos.slice(0, MAX_CHAPTER_PHOTOS);
+  if (!items.length) return null;
+
+  const realSlides = items
+    .filter((item) => !item.placeholder && item.src)
+    .map((item) => ({
+      src: item.src,
+      year,
+      caption: item.caption || item.alt || `${year} highlight`,
+    }));
+
+  const openFor = (item) => {
+    const idx = realSlides.findIndex((s) => s.src === item.src);
+    if (idx === -1) return;
+    onOpenLightbox({ slides: realSlides, index: idx });
+  };
+
+  const leadCaption = items.find((item) => !item.placeholder && item.caption)?.caption;
+
+  if (items.length === 1) {
+    return (
+      <figure className="m-0 max-w-lg" data-j-reveal="media">
+        <ChapterMediaTile
+          item={items[0]}
+          year={year}
+          aspectClass="aspect-[16/10]"
+          onOpen={() => openFor(items[0])}
+        />
+        {leadCaption && (
+          <figcaption className="mt-2.5 text-sm text-[var(--j-ink-3)]">{leadCaption}</figcaption>
+        )}
+      </figure>
+    );
+  }
+
+  if (items.length === 2) {
+    return (
+      <figure className="m-0 max-w-2xl" data-j-reveal="media">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          {items.map((item, idx) => (
+            <ChapterMediaTile
+              key={item.src || item.label || idx}
+              item={item}
+              year={year}
+              aspectClass="aspect-[4/3]"
+              compact
+              onOpen={() => openFor(item)}
+            />
+          ))}
+        </div>
+        {leadCaption && (
+          <figcaption className="mt-2.5 text-sm text-[var(--j-ink-3)]">{leadCaption}</figcaption>
+        )}
+      </figure>
+    );
+  }
+
+  // 3 items: Editorial bento (1 primary tile on left + 2 stacked tiles on right)
+  return (
+    <figure className="m-0 max-w-2xl" data-j-reveal="media">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-12">
+        <div className="sm:col-span-7">
+          <ChapterMediaTile
+            item={items[0]}
+            year={year}
+            aspectClass="aspect-[16/10] sm:aspect-auto sm:min-h-[270px]"
+            onOpen={() => openFor(items[0])}
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-3.5 sm:col-span-5 sm:grid-cols-1">
+          {items.slice(1, 3).map((item, idx) => (
+            <ChapterMediaTile
+              key={item.src || item.label || idx}
+              item={item}
+              year={year}
+              aspectClass="aspect-[4/3] sm:aspect-[16/10]"
+              compact
+              onOpen={() => openFor(item)}
+            />
+          ))}
+        </div>
+      </div>
+      {leadCaption && (
+        <figcaption className="mt-2.5 text-sm text-[var(--j-ink-3)]">{leadCaption}</figcaption>
+      )}
+    </figure>
+  );
+}
+
 const milestoneReel = [
   {
     tag: 'Client Commissions · CDO',
-    title: 'Kerls & HRLD VICADA Artist Websites',
-    role: 'Custom music portfolios built for local Cagayan de Oro artists, complete with interactive stages and booking',
+    title: 'Custom Artist & Client Websites',
+    role: 'Custom websites for local Cagayan de Oro artists and independent clients, complete with interactive showcases, inquiry flows, and self-service content portals',
     Icon: Code2,
   },
   {
     tag: 'Capstone & Startup Lab · 1.00',
     title: 'SwineFattening Decision Support System',
-    role: 'Led product delivery of a farm management app field-tested with 60 raisers in Barangay Balubal',
+    role: 'Led product delivery of an offline-first farm app field-tested with 60 hog raisers in Barangay Balubal',
     Icon: Layers,
   },
   {
@@ -620,15 +772,29 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
     reel.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
-  // Escape key closes lightbox
+  // Keyboard controls for lightbox (Escape, ArrowLeft, ArrowRight)
   useEffect(() => {
     if (!lightbox) return;
     const onKey = (e) => {
       if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowRight' && lightbox.slides.length > 1) {
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.slides.length } : null
+        );
+      }
+      if (e.key === 'ArrowLeft' && lightbox.slides.length > 1) {
+        setLightbox((prev) =>
+          prev
+            ? { ...prev, index: (prev.index - 1 + prev.slides.length) % prev.slides.length }
+            : null
+        );
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [lightbox]);
+
+  const activeLightboxSlide = lightbox ? lightbox.slides[lightbox.index] || lightbox.slides[0] : null;
 
   return (
     <div ref={pageRef} className="journey-page journey-ready min-h-screen">
@@ -715,9 +881,9 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
             </h1>
 
             <p className="j-hero-lead" data-j-reveal="" style={{ '--i': 4 }}>
-              Four years of building, from Agri-Fishery Arts in Balubal to software used by local
-              farms, indie games, GDG stages, and custom artist websites. Told in chapters, 2023 to
-              now.
+              From a kid who loved games and computers, through TVL Agri-Fishery Arts in Balubal,
+              to learning C# and Java from scratch, surviving capstone, and taking on real clients.
+              Four years, told in chapters.
             </p>
 
             <button
@@ -745,9 +911,14 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                 type="button"
                 onClick={() =>
                   setLightbox({
-                    src: profile.avatarPath,
-                    year: '2026',
-                    caption: `${profile.name}, Full-Stack Developer based in Cagayan de Oro.`,
+                    slides: [
+                      {
+                        src: profile.avatarPath,
+                        year: '2026',
+                        caption: `${profile.name}, Full-Stack Developer based in Cagayan de Oro.`,
+                      },
+                    ],
+                    index: 0,
                   })
                 }
                 aria-label="Open portrait in viewer"
@@ -831,12 +1002,18 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                     <p>{timeline[0].paragraphs[0]}</p>
                   </div>
                   <p className="j-pivot" data-j-reveal="">
-                    Entering BSIT as a <mark className="j-hl">CDO City Scholar</mark> gave me one
-                    mission: build software my community could actually use.
+                    Grateful for how God opened the way, placing{' '}
+                    <mark className="j-hl">USTP Balubal</mark> right near home and blessing me with
+                    a CEDO City Scholarship to finally pursue BSIT.
                   </p>
                   <div className="j-chapter-body" data-j-reveal="">
                     <p>{timeline[0].paragraphs[1]}</p>
                   </div>
+                  <ChapterMediaGallery
+                    year={timeline[0].year}
+                    photos={timeline[0].photos}
+                    onOpenLightbox={setLightbox}
+                  />
                 </article>
 
                 {/* Chapter 2024 */}
@@ -868,6 +1045,11 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                       First Honor semester GPA (AY 2024-2025) + 5 Cisco NetAcad certificates
                     </span>
                   </p>
+                  <ChapterMediaGallery
+                    year={timeline[1].year}
+                    photos={timeline[1].photos}
+                    onOpenLightbox={setLightbox}
+                  />
                 </article>
 
                 {/* Chapter 2025 */}
@@ -888,9 +1070,14 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                     ))}
                   </div>
                   <p className="j-pivot" data-j-reveal="">
-                    Farms don’t always have Wi-Fi, so we engineered it{' '}
+                    Barns in Balubal rarely have stable signal, so we built our capstone{' '}
                     <mark className="j-hl">offline-first</mark> from day one.
                   </p>
+                  <ChapterMediaGallery
+                    year={timeline[2].year}
+                    photos={timeline[2].photos}
+                    onOpenLightbox={setLightbox}
+                  />
                 </article>
 
                 {/* Chapter 2026 */}
@@ -920,38 +1107,11 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                     </span>
                   </p>
 
-                  {/* Story Mosaic Tile with Curtain Reveal & Lightbox */}
-                  <figure className="m-0 max-w-md" data-j-reveal="media">
-                    <div className="j-media group relative aspect-square cursor-zoom-in border border-[var(--j-line)]">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setLightbox({
-                            src: '/story/isda-balubal.jpg',
-                            year: '2026',
-                            caption:
-                              'Head of Events & Management, ISDA Balubal Association (CEDO City Scholarship Office, Cagayan de Oro City).',
-                          })
-                        }
-                        aria-label="Open ISDA Balubal leadership poster"
-                        className="block h-full w-full text-left focus:outline-none"
-                      >
-                        <img
-                          src="/story/isda-balubal.jpg"
-                          alt="Wendel Lapura, Events Head, ISDA Balubal Association (CEDO)"
-                          loading="lazy"
-                          className="h-full w-full object-cover"
-                        />
-                        <span className="pointer-events-none absolute right-3 bottom-3 inline-flex h-9 w-9 scale-90 items-center justify-center rounded-full bg-[var(--j-paper)] text-[var(--j-ink)] opacity-0 shadow-md transition-all duration-150 group-hover:scale-100 group-hover:opacity-100">
-                          <Maximize2 className="h-4 w-4" />
-                        </span>
-                      </button>
-                    </div>
-                    <figcaption className="mt-2.5 text-sm text-[var(--j-ink-3)]">
-                      Serving as Events Head for ISDA Balubal Association (CEDO City Scholars):
-                      “Turning plans into moments that matter.”
-                    </figcaption>
-                  </figure>
+                  <ChapterMediaGallery
+                    year={timeline[3].year}
+                    photos={timeline[3].photos}
+                    onOpenLightbox={setLightbox}
+                  />
                 </article>
               </div>
             </div>
@@ -971,8 +1131,8 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                   data-j-reveal=""
                   style={{ '--i': 2 }}
                 >
-                  From agricultural decision-support systems and GDG hackathons to leading fellow
-                  city scholars in Cagayan de Oro.
+                  Client websites, capstone field testing, GDG competitions, and student leadership
+                  in Cagayan de Oro.
                 </p>
               </div>
 
@@ -1037,8 +1197,8 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                 data-j-reveal=""
                 style={{ '--i': 2 }}
               >
-                The honest version, taken directly from classrooms, farm field-testing, startup
-                incubation, and student leadership.
+                What stuck after four years of self-study, competitions, capstone pressure, and
+                client work.
               </p>
             </div>
 
@@ -1071,38 +1231,49 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
 
       {/* Editorial Footer */}
       <footer className="border-t border-[var(--j-line)] py-10">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-end sm:px-6">
-          <div>
-            <p className="font-display text-lg font-bold text-[var(--j-ink)]">{profile.name}</p>
-            <p className="text-sm text-[var(--j-ink-2)]">
-              Full-Stack &amp; Freelance Developer · Cagayan de Oro City.
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <blockquote className="mb-8 border-l-2 border-blue-500/70 pl-4">
+            <p className="font-display text-base italic text-[var(--j-ink)] sm:text-lg">
+              “Commit to the Lord whatever you do, and he will establish your plans.”
             </p>
-          </div>
-          <div className="flex flex-wrap gap-5 text-sm font-medium">
-            <a
-              href={contact.github}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[var(--j-ink)] hover:text-blue-500"
-            >
-              GitHub
-            </a>
-            <a
-              href={contact.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[var(--j-ink)] hover:text-blue-500"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={profile.resumePath}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[var(--j-ink)] hover:text-blue-500"
-            >
-              Resume PDF
-            </a>
+            <cite className="mt-1 block text-xs font-medium tracking-wide text-[var(--j-ink-3)] not-italic">
+              Proverbs 16:3
+            </cite>
+          </blockquote>
+
+          <div className="flex flex-col justify-between gap-4 border-t border-[var(--j-line)]/70 pt-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-display text-lg font-bold text-[var(--j-ink)]">{profile.name}</p>
+              <p className="text-sm text-[var(--j-ink-2)]">
+                Full-Stack &amp; Freelance Developer · Cagayan de Oro City.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-5 text-sm font-medium">
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[var(--j-ink)] hover:text-blue-500"
+              >
+                GitHub
+              </a>
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[var(--j-ink)] hover:text-blue-500"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={profile.resumePath}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[var(--j-ink)] hover:text-blue-500"
+              >
+                Resume PDF
+              </a>
+            </div>
           </div>
         </div>
       </footer>
@@ -1115,7 +1286,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
       </div>
 
       {/* Lightbox Photo Viewer */}
-      {lightbox && (
+      {lightbox && activeLightboxSlide && (
         <div
           role="dialog"
           aria-modal="true"
@@ -1123,7 +1294,12 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
           onClick={() => setLightbox(null)}
           className="fixed inset-0 z-50 flex flex-col justify-between bg-black/95 p-4 text-white sm:p-8"
         >
-          <div className="flex justify-end">
+          <div className="flex items-center justify-between">
+            <span className="font-mono-code text-xs text-white/65">
+              {lightbox.slides.length > 1
+                ? `${lightbox.index + 1} / ${lightbox.slides.length}`
+                : activeLightboxSlide.year}
+            </span>
             <button
               type="button"
               onClick={() => setLightbox(null)}
@@ -1134,18 +1310,50 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
             </button>
           </div>
           <div
-            className="flex min-h-0 flex-1 items-center justify-center py-4"
+            className="relative flex min-h-0 flex-1 items-center justify-center py-4"
             onClick={(e) => e.stopPropagation()}
           >
+            {lightbox.slides.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setLightbox((prev) =>
+                    prev
+                      ? { ...prev, index: (prev.index - 1 + prev.slides.length) % prev.slides.length }
+                      : null
+                  )
+                }
+                aria-label="Previous photo"
+                className="absolute left-0 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/50 text-white transition-colors hover:bg-white hover:text-black sm:left-2"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+            )}
             <img
-              src={lightbox.src}
-              alt={lightbox.caption}
+              src={activeLightboxSlide.src}
+              alt={activeLightboxSlide.caption}
               className="max-h-[75vh] max-w-full rounded-lg object-contain"
             />
+            {lightbox.slides.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setLightbox((prev) =>
+                    prev ? { ...prev, index: (prev.index + 1) % prev.slides.length } : null
+                  )
+                }
+                aria-label="Next photo"
+                className="absolute right-0 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/50 text-white transition-colors hover:bg-white hover:text-black sm:right-2"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            )}
           </div>
           <div className="mx-auto w-full max-w-3xl text-sm text-white/85">
-            <span className="font-display mr-2 font-bold text-blue-400">{lightbox.year}</span>
-            <span>{lightbox.caption}</span>
+            <span className="font-display mr-2 font-bold text-blue-400">
+              {activeLightboxSlide.year}
+            </span>
+            <span>{activeLightboxSlide.caption}</span>
           </div>
         </div>
       )}

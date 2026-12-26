@@ -354,8 +354,8 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
                   <br />a developer.
                 </h3>
                 <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                  From Agri-Fishery Arts roots in 2023 to building real software for local farms,
-                  shipping indie games, pitching on GDG stages, and launching sites for CDO artists.
+                  From TVL Agri-Fishery Arts in 2023 to teaching myself C# and .NET, picking up Java
+                  and Spring Boot, surviving capstone, and finding my own clients in Cagayan de Oro.
                   Four years, told in chapters.
                 </p>
 
