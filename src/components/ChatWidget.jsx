@@ -26,8 +26,11 @@ function getGroundedReply(question, data) {
   if (q.includes('haraya') || q.includes('safety') || q.includes('legal') || q.includes('dairy') || q.includes('lacto')) {
     return `Haraya (haraya-eta.vercel.app) is a stealthy safety PWA with Notes Disguise Mode, on-device SHA-256 hashed evidence storage with AES-256-GCM encrypted backups, and a PII-sanitizing Gemini AI legal triage chatbot. LactoFeedMoo is a full-stack Java 25 + Spring Boot 4 + Thymeleaf smart dairy system with weighted feed-to-yield correlation, rolling-baseline health anomaly detection, and Farmer, Vet, and Admin portals.`;
   }
+  if (q.includes('slap') || q.includes('228') || q.includes('sticker') || q.includes('webgl')) {
+    return `Slap228 (slap228.sleepdeprived.workers.dev) is a zero-login, client-side street sticker press built with Next.js static export, WebGL2 shaders, Canvas2D, OKLab color remapping, IndexedDB, and pdf-lib on Cloudflare Workers. It includes 36 street-culture styles, 317 fonts, 81 stickers, a Die-Cut converter, and printable A4/Letter/4x6 PDF sheets.`;
+  }
   if (q.includes('swine') || q.includes('intelli') || q.includes('capstone') || q.includes('project') || q.includes('build')) {
-    return `Across 8 featured builds, his highlights include SwineFattening DSS (offline-first React + Spring Boot PWA at swinefattening.app), IntelliSwine (GDG 2nd Runner-Up prototype), Haraya (AI safety PWA), LactoFeedMoo (Spring Boot 4 dairy platform), two Unity games (CodeQuest & Slime Dash), and two CDO artist sites (Kerls & HRLD VICADA).`;
+    return `Across 9 featured builds, his highlights include SwineFattening DSS (offline-first React + Spring Boot PWA at swinefattening.app), Slap228 (WebGL2 street sticker studio on Cloudflare Workers), IntelliSwine (GDG 2nd Runner-Up prototype), Haraya (AI safety PWA), LactoFeedMoo (Spring Boot 4 dairy platform), two Unity games (CodeQuest & Slime Dash), and two CDO artist sites (Kerls & HRLD VICADA).`;
   }
   if (q.includes('stack') || q.includes('skill') || q.includes('tech') || q.includes('java') || q.includes('react') || q.includes('three')) {
     return `His main stack covers React, TypeScript, JavaScript, Tailwind CSS, Three.js, Framer Motion, PWA, Java (Spring Boot & Thymeleaf), C# (ASP.NET Core & Unity), PHP, JWT, PostgreSQL, SQL Server, MySQL, Redis, Flyway, IndexedDB, H2, Docker, Vercel Blob, JUnit 5, Vitest, NUnit, xUnit, Bruno, Postman, and Brevo.`;
@@ -38,7 +41,7 @@ function getGroundedReply(question, data) {
   if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('resume')) {
     return `You can reach Wendel at ${data.contact.email} or ${data.contact.phone}, browse his GitHub (${data.contact.github}), or grab his Resume PDF from the header and contact section.`;
   }
-  return `Ask me about Wendel's 8 featured projects (web apps, PWAs, Unity games, or CDO artist sites), his tech stack, or how to work together on a project or role.`;
+  return `Ask me about Wendel's 9 featured projects (web apps, PWAs, browser tools, Unity games, or CDO artist sites), his tech stack, or how to work together on a project or role.`;
 }
 
 export default function ChatWidget({ data }) {

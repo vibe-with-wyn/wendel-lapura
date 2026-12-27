@@ -14,7 +14,7 @@ import {
 import GitHubContributions from './GitHubContributions';
 import TechIcon from './TechIcon';
 
-const categories = ['All', 'Full-Stack', 'AI & PWA', 'Game Dev', 'Client Web'];
+const categories = ['All', 'Full-Stack', 'Web Tool', 'AI & PWA', 'Game Dev', 'Client Web'];
 const INITIAL_VISIBLE_COUNT = 4;
 const MAX_CARD_STACK = 4;
 

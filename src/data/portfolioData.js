@@ -70,6 +70,12 @@ import hrldStickersImg from '../assets/projects/hrldvicada/sticker-wall.webp';
 import hrldGalleryImg from '../assets/projects/hrldvicada/press-gallery.webp';
 import hrldBookingImg from '../assets/projects/hrldvicada/booking-modal.webp';
 import hrldPortalImg from '../assets/projects/hrldvicada/admin-portal.webp';
+import slapHomeHeroImg from '../assets/projects/slap228/home-hero.webp';
+import slapStyleWallImg from '../assets/projects/slap228/style-wall.webp';
+import slapStudioEditorImg from '../assets/projects/slap228/studio-editor.webp';
+import slapExportDialogImg from '../assets/projects/slap228/export-dialog.webp';
+import slapDiecutToolImg from '../assets/projects/slap228/diecut-tool.webp';
+import slapSheetPackerImg from '../assets/projects/slap228/sheet-packer.webp';
 
 export const portfolioData = {
   profile: {
@@ -208,6 +214,101 @@ export const portfolioData = {
       liveUrl: 'https://swinefattening.app/',
       videoUrl: '',
       demoNote: 'swinefattening.app',
+    },
+    {
+      id: 'slap228',
+      title: 'Slap228: Street Sticker Press & Studio',
+      category: 'Web Tool',
+      featured: true,
+      period: '2026',
+      context: 'Client-side browser sticker press and print sheet studio on Cloudflare Workers',
+      role: 'Solo Full-Stack & Graphics Developer',
+      badge: 'Live App',
+      shortDesc:
+        'A browser sticker press for street tags, throw-ups, chrome lettering, and Label 228 slaps. Runs locally with WebGL2 shaders, per-detail color remapping, and print-ready exports with no login wall.',
+      problem:
+        'Most online sticker and graffiti tools hand you a few lame, outdated styles from the mid-2000s that look nothing like real slaps. Worse, they stamp a watermark over your tag and ask for an account or subscription just to download one PNG. Getting a clean Label 228 cut or printable vinyl sheet usually meant opening a heavy desktop editor instead of pressing it right in the browser.',
+      decisions: [
+        {
+          call: 'Hybrid Canvas2D with selective WebGL2 shaders',
+          reasoning:
+            'Flat sticker cuts do not need a GPU shader pass, so they render straight through fast 2D blits. Only liquid chrome, metallic gold, holo foil, xerox toner, halftone dots, and VHS glitch go through the shared GLSL 300 es pipeline, using a 4-tap bevel normal map and falling back to Canvas2D if WebGL2 is unavailable.',
+        },
+        {
+          call: 'Separate canvas layers and OKLab color remapping',
+          reasoning:
+            'When every piece lives on one flat canvas, dragging or resizing a single sticker forces the whole board to redraw. Putting the base template, main text, and dropped stickers on their own memoized layers keeps editing smooth. I also wrote a small OKLab palette extractor so you can recolor individual parts of a sticker in 4 to 6 ms without ruining black ink outlines.',
+        },
+        {
+          call: 'Static Cloudflare Workers export with local IndexedDB and Cache Storage',
+          reasoning:
+            'Nothing gets uploaded to a server because the whole app ships as a static Next.js build on Cloudflare Workers. Saved slaps live in an async IndexedDB Zustand store instead of hitting the 5 MB localStorage limit, fonts and sticker packs stay in Cache Storage for instant repeat loads, and printable A4, Letter, and 4x6 PDF sheets build on demand with pdf-lib.',
+        },
+      ],
+      resultMetrics: [
+        { value: '36 styles', label: 'Street-culture cuts + blank canvas' },
+        { value: '317 fonts', label: 'Across 17 categories + local uploads' },
+        { value: '5 exports', label: '300 DPI PNG, WebP, SVG, Clipboard & PDF' },
+      ],
+      result:
+        'Live on Cloudflare Workers at slap228.sleepdeprived.workers.dev with no accounts, no watermarks, and 81 built-in stickers. Live wall previews, Die-Cut vinyl borders, remixable URLs, and 4x6 thermal print sheets all run right inside the browser.',
+      nextStep:
+        'Add real vector path tracing for cut-contour SVGs alongside raster-wrapped files, shareable custom preset packs, and smoother multi-touch controls on mobile.',
+      stack: [
+        'Next.js',
+        'React.js',
+        'TypeScript',
+        'Tailwind CSS',
+        'WebGL2',
+        'HTML5 Canvas',
+        'Zustand',
+        'IndexedDB',
+        'pdf-lib',
+        'Cloudflare Workers',
+      ],
+      previewImage: slapHomeHeroImg,
+      gallery: [
+        {
+          src: slapHomeHeroImg,
+          label: 'Live Specimen Wall',
+          caption:
+            'Type your tag once and preview it pressed live across 36 street-culture styles with category tabs.',
+        },
+        {
+          src: slapStyleWallImg,
+          label: '36 Street-Culture Cuts',
+          caption:
+            'Grid of Label 228 handstyles, eggshell "Hello My Name Is" slaps, crate stacks, press plates, hot strips, and globe ovals.',
+        },
+        {
+          src: slapStudioEditorImg,
+          label: 'Studio Canvas & Color Remap',
+          caption:
+            'Layer-based canvas with 81 built-in stickers, tap-to-recolor OKLab swatches, and live vinyl, holo foil, and Label 228 finishes.',
+        },
+        {
+          src: slapExportDialogImg,
+          label: 'Multi-Format Export',
+          caption:
+            'Export straight to clipboard PNG, 300 DPI transparent PNG, 512px chat WebP, cut-ready SVG, or stash slaps in the local tray.',
+        },
+        {
+          src: slapDiecutToolImg,
+          label: 'Die-Cut Drop Tool',
+          caption:
+            'Drop in any transparent PNG, WebP, or SVG to wrap it in a thick vinyl border, holo foil, grit texture, or Label 228 frame.',
+        },
+        {
+          src: slapSheetPackerImg,
+          label: 'Printable Slap Sheet',
+          caption:
+            'Pack stashed slaps from IndexedDB onto A4, US Letter, or 4x6 thermal Label 228 PDF sheets with optional cut guides.',
+        },
+      ],
+      githubUrl: 'https://github.com/vibe-with-wyn/slap228',
+      liveUrl: 'https://slap228.sleepdeprived.workers.dev/',
+      videoUrl: '',
+      demoNote: 'slap228.sleepdeprived.workers.dev',
     },
     {
       id: 'intelliswine',

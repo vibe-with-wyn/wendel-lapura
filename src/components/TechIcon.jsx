@@ -25,6 +25,7 @@ const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons'
 
 const logoUrls = {
   'React.js': `${DEVICON_BASE}/react/react-original.svg`,
+  'Next.js': 'https://cdn.simpleicons.org/nextdotjs/ffffff',
   TypeScript: `${DEVICON_BASE}/typescript/typescript-original.svg`,
   JavaScript: `${DEVICON_BASE}/javascript/javascript-original.svg`,
   Vite: `${DEVICON_BASE}/vitejs/vitejs-original.svg`,
@@ -32,6 +33,7 @@ const logoUrls = {
   'Three.js': 'https://cdn.simpleicons.org/threedotjs/ffffff',
   'Framer Motion': 'https://cdn.simpleicons.org/framer/0055FF',
   Motion: 'https://cdn.simpleicons.org/framer/0055FF',
+  Zustand: `${DEVICON_BASE}/zustand/zustand-original.svg`,
   HTML5: `${DEVICON_BASE}/html5/html5-original.svg`,
   'HTML5 Canvas': `${DEVICON_BASE}/html5/html5-original.svg`,
   CSS3: `${DEVICON_BASE}/css3/css3-original.svg`,
@@ -60,10 +62,12 @@ const logoUrls = {
   Docker: `${DEVICON_BASE}/docker/docker-original.svg`,
   Vercel: 'https://cdn.simpleicons.org/vercel/ffffff',
   'Vercel Blob': 'https://cdn.simpleicons.org/vercel/ffffff',
+  'Cloudflare Workers': 'https://cdn.simpleicons.org/cloudflareworkers/F38020',
   Render: 'https://cdn.simpleicons.org/render/46E3B7',
   Unity: 'https://cdn.simpleicons.org/unity/ffffff',
   'Android APK': `${DEVICON_BASE}/android/android-original.svg`,
   WebGL: 'https://cdn.simpleicons.org/webgl/990000',
+  WebGL2: 'https://cdn.simpleicons.org/webgl/990000',
   'itch.io': 'https://cdn.simpleicons.org/itchdotio/FA5C5C',
   Vitest: `${DEVICON_BASE}/vitest/vitest-original.svg`,
   'Gemini AI': 'https://cdn.simpleicons.org/googlegemini/4285F4',
@@ -113,13 +117,17 @@ const fallbackIcons = {
   '2D Game Dev': Gamepad2,
   'itch.io': Gamepad2,
   WebGL: Box,
+  WebGL2: Box,
+  Zustand: Layers,
+  'Cloudflare Workers': Globe,
+  'pdf-lib': FileText,
   'Web Audio API': Volume2,
   'Service Worker': Cpu,
   'Apache POI': FileSpreadsheet,
   'Apache PDFBox': FileText,
 };
 
-const MONO_DARK_INVERT = new Set(['Vercel', 'Vercel Blob', 'Three.js', 'Unity']);
+const MONO_DARK_INVERT = new Set(['Vercel', 'Vercel Blob', 'Three.js', 'Unity', 'Next.js']);
 
 export default function TechIcon({ name }) {
   const [failed, setFailed] = useState(false);
