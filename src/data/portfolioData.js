@@ -76,6 +76,11 @@ import slapStudioEditorImg from '../assets/projects/slap228/studio-editor.webp';
 import slapExportDialogImg from '../assets/projects/slap228/export-dialog.webp';
 import slapDiecutToolImg from '../assets/projects/slap228/diecut-tool.webp';
 import slapSheetPackerImg from '../assets/projects/slap228/sheet-packer.webp';
+import waitwhatFeedMainImg from '../assets/projects/waitwhat/feed-main.webp';
+import waitwhatConfusedImg from '../assets/projects/waitwhat/confused-mode.webp';
+import waitwhatDetailSheetImg from '../assets/projects/waitwhat/detail-sheet.webp';
+import waitwhatSettingsImg from '../assets/projects/waitwhat/settings-topics.webp';
+import waitwhatFeedbackImg from '../assets/projects/waitwhat/feedback-modal.webp';
 
 export const portfolioData = {
   profile: {
@@ -309,6 +314,94 @@ export const portfolioData = {
       liveUrl: 'https://slap228.sleepdeprived.workers.dev/',
       videoUrl: '',
       demoNote: 'slap228.sleepdeprived.workers.dev',
+    },
+    {
+      id: 'waitwhat',
+      title: 'WaitWhat: Open Tech & Agent Radar',
+      category: 'Web Tool',
+      featured: true,
+      period: '2026',
+      context: 'Open $0-tier tech radar PWA on Cloudflare Workers, D1, and Web Push',
+      role: 'Solo Full-Stack Developer',
+      badge: 'Live App',
+      shortDesc:
+        'An open tech radar PWA that tracks new agent skills, engineering techniques, emerging terms, and IT debates across the last 30 days. Pairs plain summaries with an instant offline "Confused?" switch and daily push alerts on a $0 Cloudflare stack.',
+      problem:
+        'Step away from developer feeds for four days and everyone is suddenly debating three new agent frameworks, two renamed buzzwords, and a skill you have never heard of. Staying current usually means donating hours to doomscrolling hype-heavy launch threads, or nodding along in standup when someone drops a term invented last week.',
+      decisions: [
+        {
+          call: 'Pre-generated Sharp and Plain English views in one Gemini pass',
+          reasoning:
+            'Calling an AI API every time someone flips the "Confused?" toggle would slow down reading and burn free-tier quotas fast. Each sync generates both the technical breakdown (with Hype vs. Reality and cited threads) and a plain-English version with an everyday analogy in one structured Gemini pass, so switching modes works instantly and offline.',
+        },
+        {
+          call: 'Rotating 12-topic collectors with strict $0 quota guards',
+          reasoning:
+            'Querying all 12 watched topics at once across Hacker News, GitHub, Reddit, and Bluesky hits free-tier rate limits quickly. Rotating 4 topics per day on an 08:30 AM (UTC+8) Cron Trigger covers the full catalog every three days, while an atomic D1 sync lease, a 30-minute cooldown, and a 2-per-day public manual sync cap keep the free Gemini tier alive without adding a login wall.',
+        },
+        {
+          call: 'Per-browser state with zero-login Web Push alerts',
+          reasoning:
+            'Putting a public radar behind accounts adds friction nobody wants, yet shared server bookmarks would let visitors overwrite each other. Storing Got It, Saved, muted topics, and display preferences in localStorage keeps every browser private, while WebCrypto VAPID Web Push (with endpoint host allowlisting and cross-OS version.json PWA updates) delivers daily digests to Windows, Android, and iPhone Home Screen installs.',
+        },
+      ],
+      resultMetrics: [
+        { value: '5 sources', label: 'HN, GitHub, Reddit, Bluesky & last30days' },
+        { value: '12 topics', label: 'Rotating daily radar + local mutes' },
+        { value: '$0 / mo', label: 'Cloudflare Workers, D1 & Web Push' },
+      ],
+      result:
+        'Live at waitwhat.sleepdeprived.workers.dev with no login wall, four sorted feeds (Skills, Techniques, Terms, and Hot Topics), strict /humanizer prompt sanitization that strips hype and em dashes, and an optional GitHub Action feeding daily mvanhorn/last30days-skill signals.',
+      nextStep:
+        'Add RSS and Atom feed exports per category, keyword search across archived 30-day digests, and optional weekly summary digests for readers who prefer fewer push notifications.',
+      stack: [
+        'React.js',
+        'TypeScript',
+        'Tailwind CSS',
+        'Radix UI',
+        'Cloudflare Workers',
+        'Cloudflare D1',
+        'Gemini AI',
+        'PWA',
+        'Web Push',
+      ],
+      previewImage: waitwhatFeedMainImg,
+      gallery: [
+        {
+          src: waitwhatFeedMainImg,
+          label: 'Live Tech Radar Feed',
+          caption:
+            'Sorted feeds across Skills, Techniques, Terms, and Hot Topics with Hype vs. Reality cards, search, and a 2-per-day public Sync button.',
+        },
+        {
+          src: waitwhatConfusedImg,
+          label: 'Plain English "Confused?" Mode',
+          caption:
+            'Instant offline toggle flipping technical cards into plain English, an everyday analogy, and a 10-second takeaway with zero extra API calls.',
+        },
+        {
+          src: waitwhatDetailSheetImg,
+          label: 'Card Breakdown & Sources',
+          caption:
+            'Expanded detail view with Hype vs. Reality comparison, practical engineering impact, cited source threads, and local Got It / Save controls.',
+        },
+        {
+          src: waitwhatSettingsImg,
+          label: 'Push Alerts & 12 Watched Topics',
+          caption:
+            'Settings dialog showing VAPID Web Push status, daily 08:30 AM (UTC+8) Gemini quota logs, and per-browser mute toggles for all 12 radar topics.',
+        },
+        {
+          src: waitwhatFeedbackImg,
+          label: 'Issue & Topic Suggestions',
+          caption:
+            'Built-in feedback modal powered by Web3Forms for reporting bugs or pitching new topics to track, with automatic device context.',
+        },
+      ],
+      githubUrl: 'https://github.com/vibe-with-wyn/wait-what',
+      liveUrl: 'https://waitwhat.sleepdeprived.workers.dev/',
+      videoUrl: '',
+      demoNote: 'waitwhat.sleepdeprived.workers.dev',
     },
     {
       id: 'intelliswine',
@@ -1149,7 +1242,9 @@ export const portfolioData = {
         'JavaScript',
         'Tailwind CSS',
         'Three.js',
+        'WebGL2',
         'Framer Motion',
+        'Zustand',
         'PWA',
       ],
     },
@@ -1162,6 +1257,7 @@ export const portfolioData = {
         'C#',
         'ASP.NET Core',
         'PHP',
+        'Cloudflare Workers',
         'JWT',
       ],
     },
@@ -1171,6 +1267,7 @@ export const portfolioData = {
         'PostgreSQL',
         'SQL Server',
         'MySQL',
+        'Cloudflare D1',
         'Redis',
         'Flyway',
         'IndexedDB',

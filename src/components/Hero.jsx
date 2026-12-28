@@ -6,7 +6,7 @@ const FOCUS_TRIGGERS = [
   {
     key: 'web-apps',
     label: 'Web Apps',
-    projectId: 'haraya',
+    projectId: 'slap228',
   },
   {
     key: 'systems',

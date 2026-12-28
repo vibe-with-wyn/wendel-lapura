@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   BarChart3,
+  Bell,
   Box,
   BrainCircuit,
   Code2,
@@ -63,6 +64,8 @@ const logoUrls = {
   Vercel: 'https://cdn.simpleicons.org/vercel/ffffff',
   'Vercel Blob': 'https://cdn.simpleicons.org/vercel/ffffff',
   'Cloudflare Workers': 'https://cdn.simpleicons.org/cloudflareworkers/F38020',
+  'Cloudflare D1': 'https://cdn.simpleicons.org/cloudflare/F38020',
+  'Radix UI': 'https://cdn.simpleicons.org/radixui/ffffff',
   Render: 'https://cdn.simpleicons.org/render/46E3B7',
   Unity: 'https://cdn.simpleicons.org/unity/ffffff',
   'Android APK': `${DEVICON_BASE}/android/android-original.svg`,
@@ -120,6 +123,9 @@ const fallbackIcons = {
   WebGL2: Box,
   Zustand: Layers,
   'Cloudflare Workers': Globe,
+  'Cloudflare D1': Database,
+  'Radix UI': Layers,
+  'Web Push': Bell,
   'pdf-lib': FileText,
   'Web Audio API': Volume2,
   'Service Worker': Cpu,
@@ -127,7 +133,14 @@ const fallbackIcons = {
   'Apache PDFBox': FileText,
 };
 
-const MONO_DARK_INVERT = new Set(['Vercel', 'Vercel Blob', 'Three.js', 'Unity', 'Next.js']);
+const MONO_DARK_INVERT = new Set([
+  'Vercel',
+  'Vercel Blob',
+  'Three.js',
+  'Unity',
+  'Next.js',
+  'Radix UI',
+]);
 
 export default function TechIcon({ name }) {
   const [failed, setFailed] = useState(false);
