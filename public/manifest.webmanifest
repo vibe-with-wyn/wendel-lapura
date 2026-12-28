@@ -1,0 +1,30 @@
+{
+  "name": "Wendel T. Lapura | Portfolio",
+  "short_name": "Wendel Lapura",
+  "description": "Full-Stack & Freelance Software Developer portfolio covering offline-first PWAs, backend systems, Unity games, and custom client websites.",
+  "theme_color": "#0e0f12",
+  "background_color": "#0e0f12",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

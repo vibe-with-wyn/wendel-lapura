@@ -2,7 +2,9 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { portfolioData } from './data/portfolioData';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import PwaUpdateBanner from './components/PwaUpdateBanner';
 import { initBugCursorFlight } from './utils/bugCursorFlight';
+import { watchServiceWorkerUpdates } from './utils/pwaUpdate';
 
 const ProjectsSection = lazy(() => import('./components/ProjectsSection'));
 const ExperienceAndAbout = lazy(() => import('./components/ExperienceAndAbout'));
@@ -29,6 +31,13 @@ export default function App() {
   const [dark, setDark] = useState(true);
   const [route, setRoute] = useState(() => parseRoute());
   const [journeyTargetYear, setJourneyTargetYear] = useState(null);
+  const [pendingUpdate, setPendingUpdate] = useState(null);
+
+  useEffect(() => {
+    return watchServiceWorkerUpdates((applyUpdate) => {
+      setPendingUpdate(() => applyUpdate);
+    });
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -130,6 +139,12 @@ export default function App() {
           initialYear={journeyTargetYear}
         />
         <ChatWidget data={portfolioData} />
+        {pendingUpdate && (
+          <PwaUpdateBanner
+            onRefresh={pendingUpdate}
+            onDismiss={() => setPendingUpdate(null)}
+          />
+        )}
       </Suspense>
     );
   }
@@ -183,6 +198,12 @@ export default function App() {
         <Suspense fallback={null}>
           <ChatWidget data={portfolioData} />
         </Suspense>
+        {pendingUpdate && (
+          <PwaUpdateBanner
+            onRefresh={pendingUpdate}
+            onDismiss={() => setPendingUpdate(null)}
+          />
+        )}
       </div>
     );
   }
@@ -244,6 +265,12 @@ export default function App() {
           onGoToContact={() => navigateToHomeSection('#contact')}
         />
       </Suspense>
+      {pendingUpdate && (
+        <PwaUpdateBanner
+          onRefresh={pendingUpdate}
+          onDismiss={() => setPendingUpdate(null)}
+        />
+      )}
     </div>
   );
 }
