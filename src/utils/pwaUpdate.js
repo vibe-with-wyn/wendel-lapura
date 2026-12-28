@@ -1,158 +1,193 @@
-/* global __APP_BUILD_ID__ */
+/* global __WENDEL_APP_BUILD_ID__ */
 
-const CURRENT_BUILD_ID = typeof __APP_BUILD_ID__ !== 'undefined' ? __APP_BUILD_ID__ : 'dev';
+const CURRENT_BUILD_ID =
+  typeof __WENDEL_APP_BUILD_ID__ !== 'undefined' ? __WENDEL_APP_BUILD_ID__ : 'dev';
+
 const RELOAD_GUARD_KEY = 'wendel_pwa_reloaded_at';
 const RELOAD_GUARD_MS = 8000;
-const MIN_CHECK_GAP_MS = 15000;
+const CHECK_INTERVAL_MS = 2 * 1000;
 const PERIODIC_CHECK_MS = 5 * 60 * 1000;
-const HTML_SHELL_CACHE = 'html-shell-v1';
+
+export async function registerServiceWorker() {
+  if (typeof window === 'undefined' || import.meta.env.DEV) return null;
+  if (!('serviceWorker' in navigator)) return null;
+  try {
+    // updateViaCache: 'none' ensures browsers always fetch fresh sw.js on update checks
+    return await navigator.serviceWorker.register('/sw.js', {
+      scope: '/',
+      updateViaCache: 'none',
+    });
+  } catch {
+    return null;
+  }
+}
 
 /**
- * Keeps both regular browser tabs and installed standalone PWAs synced with the
- * newest Vercel deploy automatically:
- * 1. Registers `/sw.js` with `updateViaCache: 'none'` (so SW checks never hit HTTP cache).
- * 2. Compares `/version.json` against the baked-in `__APP_BUILD_ID__` on launch, resume,
- *    focus, bfcache restore, online reconnect, and periodic intervals.
- * 3. Clears cached HTML shell and reloads once (loop-guarded) whenever a new deploy is live.
+ * Watches for newly deployed builds across Desktop, Android, and iOS Home Screen PWAs
+ * using both Service Worker lifecycle events and a /version.json fallback probe.
+ * Calls `onUpdateReady(applyUpdate)` once a fresher deploy is ready.
  */
-export function initPwaAutoUpdate() {
-  if (typeof window === 'undefined' || import.meta.env.DEV) return;
+export function watchServiceWorkerUpdates(onUpdateReady) {
+  if (typeof window === 'undefined' || import.meta.env.DEV) return () => {};
 
   let reloading = false;
-  let swRegistration = null;
+  let notified = false;
   let lastCheckAt = 0;
-  let checking = false;
+  let registration = null;
+  let active = true;
 
-  const reloadOnce = async () => {
+  const triggerReloadOnce = () => {
     if (reloading) return;
     try {
       const lastReload = Number(window.sessionStorage.getItem(RELOAD_GUARD_KEY) || 0);
       if (Date.now() - lastReload < RELOAD_GUARD_MS) return;
       window.sessionStorage.setItem(RELOAD_GUARD_KEY, String(Date.now()));
     } catch {
-      // sessionStorage may be blocked in restricted contexts; fall through safely
+      // sessionStorage may be unavailable in restricted contexts
     }
     reloading = true;
-
-    // Drop the cached HTML shell before reloading so the browser/PWA fetches fresh index.html
-    try {
-      if ('caches' in window) {
-        await window.caches.delete(HTML_SHELL_CACHE);
-      }
-    } catch {
-      // Ignore cache deletion errors
-    }
-
     window.location.reload();
   };
 
-  // Recover seamlessly if a user opens a lazy-loaded route right after a deploy replaces chunk hashes
-  window.addEventListener('vite:preloadError', (event) => {
-    event.preventDefault();
-    reloadOnce();
-  });
+  const applyPendingUpdate = () => {
+    const waiting = registration?.waiting;
+    if (waiting) {
+      waiting.postMessage({ type: 'SKIP_WAITING' });
+      // Fallback for iOS standalone WebKit if controllerchange is delayed or missed
+      window.setTimeout(triggerReloadOnce, 1200);
+      return;
+    }
 
-  const checkForNewDeploy = async (force = false) => {
-    if (checking || !navigator.onLine) return;
-    const now = Date.now();
-    if (!force && now - lastCheckAt < MIN_CHECK_GAP_MS) return;
-
-    checking = true;
-    lastCheckAt = now;
-    try {
-      const res = await fetch(`/version.json?t=${now}`, {
-        cache: 'no-store',
-        headers: {
-          'cache-control': 'no-cache',
-          pragma: 'no-cache',
-        },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data?.buildId && data.buildId !== CURRENT_BUILD_ID) {
-          if (swRegistration?.waiting) {
-            swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
-          } else {
-            swRegistration?.update().catch(() => {});
-          }
-          await reloadOnce();
-          return;
-        }
-      }
-
-      // Also nudge SW update check so icons/manifest/SW logic stay fresh
-      if (swRegistration && !swRegistration.installing) {
-        await swRegistration.update();
-      }
-    } catch {
-      // Offline or transient network issue; will retry on next resume/online event
-    } finally {
-      checking = false;
+    // No waiting SW (e.g. detected via /version.json on iOS or non-SW context): clear shell caches and reload
+    if ('caches' in window) {
+      void window.caches
+        .keys()
+        .then((keys) =>
+          Promise.all(
+            keys
+              .filter((k) => k.startsWith('wendel-shell-') || k.startsWith('html-shell-'))
+              .map((k) => window.caches.delete(k))
+          )
+        )
+        .catch(() => {})
+        .finally(triggerReloadOnce);
+    } else {
+      triggerReloadOnce();
     }
   };
 
-  if ('serviceWorker' in navigator) {
-    const hadController = Boolean(navigator.serviceWorker.controller);
+  const notifyOnce = () => {
+    if (!active || notified) return;
+    notified = true;
+    onUpdateReady?.(applyPendingUpdate);
+  };
 
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (hadController) {
-        reloadOnce();
+  const watchInstallingWorker = (worker) => {
+    if (!worker) return;
+    worker.addEventListener('statechange', () => {
+      if (worker.state === 'installed' && navigator.serviceWorker?.controller) {
+        notifyOnce();
       }
     });
+  };
 
-    navigator.serviceWorker
-      .register('/sw.js', { scope: '/', updateViaCache: 'none' })
-      .then((registration) => {
-        swRegistration = registration;
+  const handleUpdateFound = () => {
+    watchInstallingWorker(registration?.installing);
+  };
 
-        if (registration.waiting) {
-          registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-        }
+  const handlePreloadError = (event) => {
+    event.preventDefault();
+    applyPendingUpdate();
+  };
 
-        registration.addEventListener('updatefound', () => {
-          const installing = registration.installing;
-          if (!installing) return;
-          installing.addEventListener('statechange', () => {
-            if (installing.state === 'installed' && navigator.serviceWorker.controller) {
-              installing.postMessage({ type: 'SKIP_WAITING' });
-            }
-          });
-        });
+  const probeVersionManifest = async () => {
+    if (!active || notified || !navigator.onLine || CURRENT_BUILD_ID === 'dev') return;
+    try {
+      const res = await fetch(`/version.json?_=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json().catch(() => null);
+      if (data?.buildId && data.buildId !== CURRENT_BUILD_ID) {
+        // Kick SW update in background and notify immediately (works even when iOS throttles sw.js checks)
+        void registration?.update().catch(() => {});
+        notifyOnce();
+      }
+    } catch {
+      // Offline or transient network glitch: ignore quietly
+    }
+  };
 
-        checkForNewDeploy(true);
-      })
-      .catch(() => {
-        // Still run version checks even if SW registration fails
-        checkForNewDeploy(true);
-      });
-  } else {
-    checkForNewDeploy(true);
+  window.addEventListener('vite:preloadError', handlePreloadError);
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('controllerchange', triggerReloadOnce);
+
+    void registerServiceWorker().then((reg) => {
+      if (!active || !reg) return;
+      registration = reg;
+
+      // Catch already-waiting or already-installing workers on boot
+      if (reg.waiting && navigator.serviceWorker.controller) {
+        notifyOnce();
+      }
+      if (reg.installing) {
+        watchInstallingWorker(reg.installing);
+      }
+
+      reg.addEventListener('updatefound', handleUpdateFound);
+      void reg.update().catch(() => {});
+    });
   }
 
-  // Installed PWAs stay alive in memory and resume via visibility/focus/pageshow
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') {
-      checkForNewDeploy(false);
+  const checkForUpdate = (force = false) => {
+    if (!active || notified || document.visibilityState === 'hidden') return;
+    const now = Date.now();
+    if (!force && now - lastCheckAt < CHECK_INTERVAL_MS) return;
+    lastCheckAt = now;
+    if (registration) {
+      void registration.update().catch(() => {});
     }
-  });
+    void probeVersionManifest();
+  };
 
-  window.addEventListener('focus', () => {
-    checkForNewDeploy(false);
-  });
+  const handleVisibilityChange = () => checkForUpdate();
+  const handleFocus = () => checkForUpdate();
+  const handleOnline = () => checkForUpdate();
+  const handlePageShow = (event) => {
+    // Always re-check when iOS Safari/PWA restores a page from BFCache
+    checkForUpdate(event.persisted === true);
+  };
 
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted) {
-      checkForNewDeploy(true);
+  // Deferred initial /version.json check so it never competes with LCP
+  const initialTimer = window.setTimeout(() => {
+    if (lastCheckAt === 0) {
+      checkForUpdate(true);
     }
-  });
+  }, 1500);
 
-  window.addEventListener('online', () => {
-    checkForNewDeploy(true);
-  });
-
-  window.setInterval(() => {
-    if (document.visibilityState === 'visible') {
-      checkForNewDeploy(false);
+  const periodicTimer = window.setInterval(() => {
+    if (document.visibilityState === 'visible' && navigator.onLine) {
+      checkForUpdate();
     }
   }, PERIODIC_CHECK_MS);
+
+  // Cover resume events across iOS Home Screen PWA (pageshow/focus), Android PWA, and Desktop
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+  window.addEventListener('focus', handleFocus);
+  window.addEventListener('pageshow', handlePageShow);
+  window.addEventListener('online', handleOnline);
+
+  return () => {
+    active = false;
+    window.clearTimeout(initialTimer);
+    window.clearInterval(periodicTimer);
+    window.removeEventListener('vite:preloadError', handlePreloadError);
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.removeEventListener('controllerchange', triggerReloadOnce);
+    }
+    registration?.removeEventListener('updatefound', handleUpdateFound);
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    window.removeEventListener('focus', handleFocus);
+    window.removeEventListener('pageshow', handlePageShow);
+    window.removeEventListener('online', handleOnline);
+  };
 }
