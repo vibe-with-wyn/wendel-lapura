@@ -14,6 +14,8 @@ import {
   X,
 } from 'lucide-react';
 import TechIcon from './TechIcon';
+import { useAudienceMode } from '../context/AudienceModeContext';
+import { getCategoryDisplayLabel, getProjectForMode } from '../data/simplePortfolioData';
 
 function getProjectSlides(project) {
   if (Array.isArray(project.gallery) && project.gallery.length > 0) {
@@ -26,13 +28,27 @@ function getProjectSlides(project) {
 }
 
 export default function ProjectDetailPage({
-  project,
-  prevProject,
-  nextProject,
+  project: rawProject,
+  prevProject: rawPrevProject,
+  nextProject: rawNextProject,
   onBackToProjects,
   onSelectProject,
   onContactClick,
 }) {
+  const { isSimple } = useAudienceMode();
+  const project = useMemo(
+    () => getProjectForMode(rawProject, isSimple),
+    [rawProject, isSimple]
+  );
+  const prevProject = useMemo(
+    () => (rawPrevProject ? getProjectForMode(rawPrevProject, isSimple) : null),
+    [rawPrevProject, isSimple]
+  );
+  const nextProject = useMemo(
+    () => (rawNextProject ? getProjectForMode(rawNextProject, isSimple) : null),
+    [rawNextProject, isSimple]
+  );
+
   const [previewMode, setPreviewMode] = useState(null); // null | 'live' | 'video'
   const [slideIdx, setSlideIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -88,7 +104,7 @@ export default function ProjectDetailPage({
             {project.badge}
           </span>
           <span className="font-mono-code text-xs text-[var(--text-secondary)]">
-            {project.category}
+            {getCategoryDisplayLabel(project.category, isSimple)}
           </span>
           <span className="font-mono-code text-xs text-[var(--text-secondary)]/80">
             {project.period}
@@ -171,7 +187,7 @@ export default function ProjectDetailPage({
               </button>
             )}
 
-            {project.githubUrl && (
+            {!isSimple && project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
@@ -188,18 +204,33 @@ export default function ProjectDetailPage({
           </div>
         )}
 
-        {/* Tech Stack Pills with Logos */}
-        <div className="mt-6 flex flex-wrap items-center gap-2">
-          {project.stack.map((tool) => (
-            <span
-              key={tool}
-              className="font-mono-code inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:border-blue-500/50"
-            >
-              <TechIcon name={tool} />
-              <span>{tool}</span>
-            </span>
-          ))}
-        </div>
+        {/* Key Takeaways (Simple, editorial hairline grid with no capsules) or Tech Stack Pills (Technical) */}
+        {isSimple ? (
+          project.highlights?.length > 0 && (
+            <ul className="mt-7 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+              {project.highlights.map((item) => (
+                <li
+                  key={item}
+                  className="border-t border-blue-500/45 pt-2.5 text-xs font-medium text-[var(--text-primary)]"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )
+        ) : (
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            {project.stack.map((tool) => (
+              <span
+                key={tool}
+                className="font-mono-code inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:border-blue-500/50"
+              >
+                <TechIcon name={tool} />
+                <span>{tool}</span>
+              </span>
+            ))}
+          </div>
+        )}
       </header>
 
       {/* Project Media / System Preview Frame */}
@@ -265,10 +296,16 @@ export default function ProjectDetailPage({
               {project.title}: Live Deployment Coming Soon
             </h3>
             <p className="relative mt-2 max-w-md text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-              Once deployed on Render or Vercel, paste your URL into{' '}
-              <code className="font-mono-code text-blue-500">liveUrl</code> inside{' '}
-              <code className="font-mono-code text-blue-500">portfolioData.js</code> to launch the
-              live app directly.
+              {isSimple ? (
+                'A live preview link for this project is not published yet. Browse the screenshots below or ask for a live walkthrough.'
+              ) : (
+                <>
+                  Once deployed on Render or Vercel, paste your URL into{' '}
+                  <code className="font-mono-code text-blue-500">liveUrl</code> inside{' '}
+                  <code className="font-mono-code text-blue-500">portfolioData.js</code> to launch
+                  the live app directly.
+                </>
+              )}
             </p>
           </div>
         ) : previewMode === 'video' ? (
@@ -287,10 +324,16 @@ export default function ProjectDetailPage({
               {project.title}: Walkthrough Coming Soon
             </h3>
             <p className="relative mt-2 max-w-md text-xs leading-relaxed text-slate-400 sm:text-sm">
-              Paste your YouTube, Google Drive, or Loom link into{' '}
-              <code className="font-mono-code text-blue-300">videoUrl</code> inside{' '}
-              <code className="font-mono-code text-blue-300">portfolioData.js</code> when your
-              recording is ready.
+              {isSimple ? (
+                'A recorded walkthrough is coming soon. In the meantime, you can click through the screenshots or book a quick call for a live demo.'
+              ) : (
+                <>
+                  Paste your YouTube, Google Drive, or Loom link into{' '}
+                  <code className="font-mono-code text-blue-300">videoUrl</code> inside{' '}
+                  <code className="font-mono-code text-blue-300">portfolioData.js</code> when your
+                  recording is ready.
+                </>
+              )}
             </p>
           </div>
         ) : currentSlide ? (
@@ -442,15 +485,17 @@ export default function ProjectDetailPage({
           </div>
         </div>
 
-        {/* Key Decisions */}
+        {/* Key Decisions / How It Helps */}
         {project.decisions?.length > 0 && (
           <div className="grid gap-6 py-10 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4">
               <h2 className="font-display text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-                Key Decisions
+                {isSimple ? 'How It Was Built to Help' : 'Key Decisions'}
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Why each choice was made based on the project’s constraints.
+                {isSimple
+                  ? 'Practical choices shaped around how real people use it every day.'
+                  : 'Why each choice was made based on the project’s constraints.'}
               </p>
             </div>
             <div className="divide-y divide-[var(--border-subtle)] lg:col-span-8">
@@ -572,10 +617,12 @@ export default function ProjectDetailPage({
         >
           <div>
             <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-              Have something similar?
+              {isSimple ? 'Want something like this?' : 'Have something similar?'}
             </span>
             <p className="font-display mt-1 text-lg font-bold text-[var(--text-primary)] transition-colors group-hover:text-blue-500 sm:text-xl">
-              Let’s talk about your project or role
+              {isSimple
+                ? 'Book a free call about your website or app'
+                : 'Let’s talk about your project or role'}
             </p>
           </div>
           <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white transition-transform duration-200 group-hover:translate-x-0.5">

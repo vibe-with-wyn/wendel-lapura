@@ -1,26 +1,32 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, FileDown, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileDown, MapPin, Phone } from 'lucide-react';
 import ParticleRingBackground from './ParticleRingBackground';
+import { useAudienceMode } from '../context/AudienceModeContext';
+import { getProjectForMode } from '../data/simplePortfolioData';
 
 const FOCUS_TRIGGERS = [
   {
     key: 'web-apps',
     label: 'Web Apps',
+    simpleLabel: 'Web Tools',
     projectId: 'slap228',
   },
   {
     key: 'systems',
     label: 'Systems',
+    simpleLabel: 'Systems',
     projectId: 'swinefattening-dss',
   },
   {
     key: 'client-sites',
     label: 'Client Sites',
+    simpleLabel: 'Client Sites',
     projectId: 'hrld-vicada-portfolio',
   },
 ];
 
 export default function Hero({ profile, projects = [], onOpenProject }) {
+  const { isSimple } = useAudienceMode();
   const [imgError, setImgError] = useState(false);
   const [activeKeyword, setActiveKeyword] = useState(null);
 
@@ -41,14 +47,16 @@ export default function Hero({ profile, projects = [], onOpenProject }) {
   const focusItems = useMemo(() => {
     const byId = new Map(projects.map((p) => [p.id, p]));
     return FOCUS_TRIGGERS.map((item) => {
-      const proj = byId.get(item.projectId);
+      const rawProj = byId.get(item.projectId);
+      const proj = rawProj ? getProjectForMode(rawProj, isSimple) : null;
       return {
         ...item,
-        title: proj?.title || item.label,
+        displayLabel: isSimple ? item.simpleLabel : item.label,
+        title: proj?.title || (isSimple ? item.simpleLabel : item.label),
         image: proj?.previewImage || null,
       };
     });
-  }, [projects]);
+  }, [projects, isSimple]);
 
   const activePreview = useMemo(
     () => focusItems.find((item) => item.key === activeKeyword) || null,
@@ -217,11 +225,11 @@ export default function Hero({ profile, projects = [], onOpenProject }) {
           >
             <div className="lg:my-auto lg:pb-10">
               <p className="font-display text-[1.25rem] leading-tight font-bold tracking-[-0.025em] whitespace-nowrap text-[var(--text-primary)] sm:text-[1.4rem] xl:text-[1.55rem]">
-                Full-Stack Developer
+                {isSimple ? 'Web & Software Builder' : 'Full-Stack Developer'}
               </p>
 
               <div
-                className="mx-auto mt-3 flex max-w-[236px] flex-wrap items-center justify-center gap-x-5 gap-y-1.5 border-t border-[var(--border-subtle)]/75 pt-3 lg:mx-0 lg:max-w-[248px] lg:justify-start"
+                className="mx-auto mt-3 flex max-w-[244px] flex-wrap items-center justify-center gap-x-5 gap-y-1.5 border-t border-[var(--border-subtle)]/75 pt-3 lg:mx-0 lg:max-w-[258px] lg:justify-start"
                 aria-label="Core areas of work"
               >
                 {focusItems.map((item) => {
@@ -245,7 +253,7 @@ export default function Hero({ profile, projects = [], onOpenProject }) {
                             : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
-                      <span>{item.label}</span>
+                      <span>{item.displayLabel}</span>
                       <span
                         aria-hidden="true"
                         className={`pointer-events-none absolute right-0 bottom-0 left-0 h-px origin-left bg-[var(--text-primary)] transition-transform duration-200 ease-snappy ${
@@ -263,7 +271,7 @@ export default function Hero({ profile, projects = [], onOpenProject }) {
                 href="#contact"
                 className="text-xs font-medium tracking-[-0.01em] text-blue-500 transition-colors duration-150 hover:text-blue-400"
               >
-                Open for projects &amp; roles
+                {isSimple ? 'Available for new projects' : 'Open for projects & roles'}
               </a>
             </div>
           </div>
@@ -308,14 +316,26 @@ export default function Hero({ profile, projects = [], onOpenProject }) {
             style={{ animationDelay: '220ms' }}
           >
             <div className="lg:my-auto lg:pb-10">
-              <p className="mx-auto max-w-sm text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px] lg:mx-0">
-                I’m{' '}
-                <strong className="font-semibold text-[var(--text-primary)]">
-                  {profile.shortName}
-                </strong>
-                . I focus on the real problem first, turning messy workflows and rough ideas into
-                reliable software and custom websites.
-              </p>
+              {isSimple ? (
+                <p className="mx-auto max-w-sm text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px] lg:mx-0">
+                  I’m{' '}
+                  <strong className="font-semibold text-[var(--text-primary)]">
+                    {profile.shortName}
+                  </strong>
+                  . I figure out what is actually slowing you down first, then build custom
+                  websites, business systems, and online tools that solve it cleanly and stay easy
+                  for you to run.
+                </p>
+              ) : (
+                <p className="mx-auto max-w-sm text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px] lg:mx-0">
+                  I’m{' '}
+                  <strong className="font-semibold text-[var(--text-primary)]">
+                    {profile.shortName}
+                  </strong>
+                  . I focus on the real problem first, turning messy workflows and rough ideas into
+                  reliable software and custom websites.
+                </p>
+              )}
 
               {/* Action buttons aligned side-by-side */}
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 lg:flex-nowrap lg:justify-start">
@@ -324,19 +344,30 @@ export default function Hero({ profile, projects = [], onOpenProject }) {
                   draggable={false}
                   className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-white transition-[transform,background-color,box-shadow] duration-150 ease-snappy hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/20"
                 >
-                  <span>View Case Studies</span>
+                  <span>{isSimple ? 'See My Work' : 'View Case Studies'}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </a>
-                <a
-                  href={profile.resumePath}
-                  target="_blank"
-                  rel="noreferrer"
-                  draggable={false}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-[var(--text-primary)] transition-[transform,border-color,background-color] duration-150 ease-snappy hover:-translate-y-0.5 hover:border-blue-500/50 hover:bg-[var(--bg-surface)]"
-                >
-                  <FileDown className="h-3.5 w-3.5 text-blue-500" />
-                  <span>Download Resume</span>
-                </a>
+                {isSimple ? (
+                  <a
+                    href="#contact"
+                    draggable={false}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-[var(--text-primary)] transition-[transform,border-color,background-color] duration-150 ease-snappy hover:-translate-y-0.5 hover:border-blue-500/50 hover:bg-[var(--bg-surface)]"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-blue-500" />
+                    <span>Book a Free Call</span>
+                  </a>
+                ) : (
+                  <a
+                    href={profile.resumePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    draggable={false}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-[var(--text-primary)] transition-[transform,border-color,background-color] duration-150 ease-snappy hover:-translate-y-0.5 hover:border-blue-500/50 hover:bg-[var(--bg-surface)]"
+                  >
+                    <FileDown className="h-3.5 w-3.5 text-blue-500" />
+                    <span>Download Resume</span>
+                  </a>
+                )}
               </div>
             </div>
 
