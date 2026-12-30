@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Phone,
   FileText,
@@ -19,6 +19,7 @@ import {
 import ParticleRingBackground from './ParticleRingBackground';
 import ModernSelect from './ModernSelect';
 import { updateCardSpotlight } from '../utils/cardSpotlight';
+import { useAudienceMode } from '../context/AudienceModeContext';
 
 const ROLE_TYPE_OPTIONS = [
   'OJT / Internship (486 hrs)',
@@ -41,6 +42,15 @@ const PROJECT_NEED_OPTIONS = [
   'Backend / REST API',
   'Business Website',
   'Custom System / Integration',
+  'Not sure yet',
+];
+
+const SIMPLE_PROJECT_NEED_OPTIONS = [
+  'Custom Website',
+  'Website I Can Edit Myself',
+  'Business System or Dashboard',
+  'Online Tool or AI Feature',
+  'Booking, Orders or Client Portal',
   'Not sure yet',
 ];
 
@@ -203,6 +213,7 @@ function formatMonthYear(year, month) {
 }
 
 export default function ContactSection({ contact, resumePath }) {
+  const { isSimple } = useAudienceMode();
   const today = useMemo(() => startOfDay(new Date()), []);
   const initialDate = useMemo(() => getFirstAvailableDate(today), [today]);
 
@@ -213,7 +224,9 @@ export default function ContactSection({ contact, resumePath }) {
   const [viewMonth, setViewMonth] = useState(initialDate.getMonth());
   const [selectedDate, setSelectedDate] = useState(initialDate);
   const [selectedTime, setSelectedTime] = useState('10:00 AM');
-  const [callPurpose, setCallPurpose] = useState('OJT / Employment Interview');
+  const [callPurpose, setCallPurpose] = useState(() =>
+    isSimple ? 'Website / Project Inquiry' : 'OJT / Employment Interview'
+  );
   const [callFormat, setCallFormat] = useState('Google Meet');
   const [bookForm, setBookForm] = useState({ name: '', email: '', phoneOrNote: '' });
   const [bookSubmitting, setBookSubmitting] = useState(false);
@@ -221,12 +234,12 @@ export default function ContactSection({ contact, resumePath }) {
   const [bookedSummary, setBookedSummary] = useState(null);
 
   // Inquiry state
-  const [inquiryTrack, setInquiryTrack] = useState('employment'); // 'employment' | 'freelance'
+  const [inquiryTrack, setInquiryTrack] = useState(() => (isSimple ? 'freelance' : 'employment')); // 'employment' | 'freelance'
   const [inquiryForm, setInquiryForm] = useState({
     orgOrBusiness: '',
     roleType: 'OJT / Internship (486 hrs)',
     workSetup: 'On-site · Cagayan de Oro / Hybrid',
-    projectNeed: 'Full-Stack Web Application',
+    projectNeed: isSimple ? 'Custom Website' : 'Full-Stack Web Application',
     budget: 'Open / Let’s discuss',
     timeline: 'Within a month',
     name: '',
@@ -236,6 +249,17 @@ export default function ContactSection({ contact, resumePath }) {
   const [inquirySubmitting, setInquirySubmitting] = useState(false);
   const [inquiryError, setInquiryError] = useState(null);
   const [inquirySubmitted, setInquirySubmitted] = useState(null);
+
+  const projectNeedOptions = isSimple ? SIMPLE_PROJECT_NEED_OPTIONS : PROJECT_NEED_OPTIONS;
+
+  useEffect(() => {
+    setCallPurpose(isSimple ? 'Website / Project Inquiry' : 'OJT / Employment Interview');
+    setInquiryTrack(isSimple ? 'freelance' : 'employment');
+    setInquiryForm((prev) => ({
+      ...prev,
+      projectNeed: isSimple ? 'Custom Website' : 'Full-Stack Web Application',
+    }));
+  }, [isSimple]);
 
   // Build calendar cells (Monday-first grid)
   const calendarDays = useMemo(() => {
@@ -411,14 +435,32 @@ export default function ContactSection({ contact, resumePath }) {
           {/* LEFT COLUMN: Dual-Purpose Positioning & Direct Contact Cards */}
           <div className="lg:col-span-5">
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl sm:leading-[1.08]">
-              Let’s talk about{' '}
-              <span className="ai-gradient-text">your team or project.</span>
+              {isSimple ? (
+                <>
+                  Let’s talk about{' '}
+                  <span className="ai-gradient-text">what you want to build.</span>
+                </>
+              ) : (
+                <>
+                  Let’s talk about{' '}
+                  <span className="ai-gradient-text">your team or project.</span>
+                </>
+              )}
             </h2>
 
             <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Book a 15-minute call at a time that works for you, or send a quick inquiry if you
-              need <strong>custom web &amp; software</strong> built or are hiring for a{' '}
-              <strong>developer or OJT role</strong>.
+              {isSimple ? (
+                <>
+                  Book a free 15-minute call at a time that works for you, or send a quick message
+                  about the <strong>website, custom system, or tool</strong> you need built.
+                </>
+              ) : (
+                <>
+                  Book a 15-minute call at a time that works for you, or send a quick inquiry if you
+                  need <strong>custom web &amp; software</strong> built or are hiring for a{' '}
+                  <strong>developer or OJT role</strong>.
+                </>
+              )}
             </p>
 
             {/* Large Email Card (Reference layout) */}
@@ -468,21 +510,30 @@ export default function ContactSection({ contact, resumePath }) {
                     </svg>
                   ),
                 },
-                {
-                  label: 'GitHub',
-                  href: contact.github,
-                  accent: '#94a3b8',
-                  icon: (
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-4 w-4 text-[var(--text-primary)]"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-                    </svg>
-                  ),
-                },
+                isSimple
+                  ? {
+                      label: 'Call / Text',
+                      href: `tel:${contact.phone.replace(/\s+/g, '')}`,
+                      accent: '#2563eb',
+                      external: false,
+                      icon: <Phone className="h-4 w-4 text-blue-500" aria-hidden="true" />,
+                    }
+                  : {
+                      label: 'GitHub',
+                      href: contact.github,
+                      accent: '#94a3b8',
+                      external: true,
+                      icon: (
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-4 w-4 text-[var(--text-primary)]"
+                          fill="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                        </svg>
+                      ),
+                    },
                 {
                   label: 'Facebook',
                   href: contact.facebook,
@@ -522,8 +573,8 @@ export default function ContactSection({ contact, resumePath }) {
                 <a
                   key={item.label}
                   href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
+                  target={item.external === false ? undefined : '_blank'}
+                  rel={item.external === false ? undefined : 'noreferrer'}
                   onPointerMove={(e) =>
                     updateCardSpotlight(e, { accent: item.accent, radius: 190 })
                   }
@@ -638,7 +689,7 @@ export default function ContactSection({ contact, resumePath }) {
                       Send an inquiry
                     </p>
                     <p className="truncate text-[11px] text-[var(--text-secondary)]">
-                      Hiring or Freelance
+                      {isSimple ? 'Project or Role' : 'Hiring or Freelance'}
                     </p>
                   </div>
                 </button>
@@ -795,10 +846,16 @@ export default function ContactSection({ contact, resumePath }) {
                       <div className="mt-6 space-y-4 border-t border-[var(--border-subtle)] pt-5">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div className="flex flex-wrap gap-1.5">
-                            {[
-                              { label: 'OJT / Employment Interview', Icon: Briefcase },
-                              { label: 'Freelance / Project', Icon: Code2 },
-                            ].map(({ label, Icon }) => {
+                            {(isSimple
+                              ? [
+                                  { label: 'Website / Project Inquiry', Icon: Code2 },
+                                  { label: 'Hiring / Team Role', Icon: Briefcase },
+                                ]
+                              : [
+                                  { label: 'OJT / Employment Interview', Icon: Briefcase },
+                                  { label: 'Freelance / Project', Icon: Code2 },
+                                ]
+                            ).map(({ label, Icon }) => {
                               const active = callPurpose === label;
                               return (
                                 <button
@@ -961,27 +1018,27 @@ export default function ContactSection({ contact, resumePath }) {
                         <div className="grid grid-cols-2 gap-2">
                           <button
                             type="button"
-                            onClick={() => setInquiryTrack('employment')}
-                            className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all ${
-                              inquiryTrack === 'employment'
-                                ? 'border-blue-600 bg-blue-500/10 text-blue-500'
-                                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                            }`}
-                          >
-                            <Briefcase className="h-3.5 w-3.5" />
-                            <span>OJT / Employment</span>
-                          </button>
-                          <button
-                            type="button"
                             onClick={() => setInquiryTrack('freelance')}
                             className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all ${
                               inquiryTrack === 'freelance'
                                 ? 'border-blue-600 bg-blue-500/10 text-blue-500'
                                 : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                            }`}
+                            } ${isSimple ? 'order-1' : 'order-2'}`}
                           >
                             <Code2 className="h-3.5 w-3.5" />
-                            <span>Freelance / Custom Project</span>
+                            <span>{isSimple ? 'Start a Project' : 'Freelance / Custom Project'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setInquiryTrack('employment')}
+                            className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all ${
+                              inquiryTrack === 'employment'
+                                ? 'border-blue-600 bg-blue-500/10 text-blue-500'
+                                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                            } ${isSimple ? 'order-2' : 'order-1'}`}
+                          >
+                            <Briefcase className="h-3.5 w-3.5" />
+                            <span>{isSimple ? 'Hiring / Team Role' : 'OJT / Employment'}</span>
                           </button>
                         </div>
                       </div>
@@ -1063,7 +1120,7 @@ export default function ContactSection({ contact, resumePath }) {
                             <ModernSelect
                               id="inquiry-project-need"
                               value={inquiryForm.projectNeed}
-                              options={PROJECT_NEED_OPTIONS}
+                              options={projectNeedOptions}
                               onChange={(val) =>
                                 setInquiryForm({ ...inquiryForm, projectNeed: val })
                               }

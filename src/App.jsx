@@ -3,6 +3,8 @@ import { portfolioData } from './data/portfolioData';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import PwaUpdateBanner from './components/PwaUpdateBanner';
+import { AudienceModeProvider, useAudienceMode } from './context/AudienceModeContext';
+import { getProjectForMode } from './data/simplePortfolioData';
 import { initBugCursorFlight } from './utils/bugCursorFlight';
 import { watchServiceWorkerUpdates } from './utils/pwaUpdate';
 
@@ -27,7 +29,8 @@ function parseRoute() {
   return { view: 'home', projectId: null };
 }
 
-export default function App() {
+function AppContent() {
+  const { isSimple } = useAudienceMode();
   const [dark, setDark] = useState(true);
   const [route, setRoute] = useState(() => parseRoute());
   const [journeyTargetYear, setJourneyTargetYear] = useState(null);
@@ -58,18 +61,25 @@ export default function App() {
 
   useEffect(() => {
     if (route.view === 'journey') {
-      document.title = 'Journey (2023-2026) · Full-Stack Dev';
+      document.title = isSimple
+        ? 'My Story (2023-2026) · Wendel Lapura'
+        : 'Journey (2023-2026) · Full-Stack Dev';
       return;
     }
     if (route.view === 'project') {
-      const proj =
+      const rawProj =
         portfolioData.projects.find((p) => p.id === route.projectId) ||
         portfolioData.projects[0];
-      document.title = proj ? `${proj.title} · Case Study` : 'Case Study · Full-Stack Dev';
+      const proj = rawProj ? getProjectForMode(rawProj, isSimple) : null;
+      document.title = proj
+        ? `${proj.title} · ${isSimple ? 'Project Overview' : 'Case Study'}`
+        : isSimple
+          ? 'Project Overview'
+          : 'Case Study · Full-Stack Dev';
       return;
     }
     document.title = 'Developing Solutions, Not Just Software';
-  }, [route]);
+  }, [route, isSimple]);
 
   const navigateToHomeSection = (hash = '#top') => {
     const cleanHash = hash.startsWith('#') ? hash : `#${hash}`;
@@ -272,5 +282,13 @@ export default function App() {
         />
       )}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AudienceModeProvider>
+      <AppContent />
+    </AudienceModeProvider>
   );
 }

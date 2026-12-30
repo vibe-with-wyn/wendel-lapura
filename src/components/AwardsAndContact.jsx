@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import ContactSection from './ContactSection';
 import { updateCardSpotlight } from '../utils/cardSpotlight';
+import { useAudienceMode } from '../context/AudienceModeContext';
+import { SIMPLE_CREDENTIALS, SIMPLE_EDUCATION } from '../data/simplePortfolioData';
 
 const INITIAL_VISIBLE_AWARDS = 4;
 
@@ -307,14 +309,24 @@ function CredentialCard({ cred, onInspect }) {
 }
 
 export default function AwardsAndContact({ education, credentials, contact, resumePath }) {
+  const { isSimple } = useAudienceMode();
   const [showAllAwards, setShowAllAwards] = useState(false);
   const [lightbox, setLightbox] = useState(null);
 
-  const hasMoreAwards = credentials.length > INITIAL_VISIBLE_AWARDS;
+  const activeEducation = isSimple ? SIMPLE_EDUCATION : education;
+  const activeCredentials = useMemo(() => {
+    if (!isSimple) return credentials;
+    return credentials.map((cred, idx) => ({
+      ...cred,
+      ...(SIMPLE_CREDENTIALS[idx] || {}),
+    }));
+  }, [credentials, isSimple]);
+
+  const hasMoreAwards = activeCredentials.length > INITIAL_VISIBLE_AWARDS;
   const visibleCredentials =
     hasMoreAwards && !showAllAwards
-      ? credentials.slice(0, INITIAL_VISIBLE_AWARDS)
-      : credentials;
+      ? activeCredentials.slice(0, INITIAL_VISIBLE_AWARDS)
+      : activeCredentials;
 
   useEffect(() => {
     if (!lightbox) return undefined;
@@ -351,7 +363,9 @@ export default function AwardsAndContact({ education, credentials, contact, resu
             Honors, awards &amp; <span className="ai-gradient-text">certifications</span>.
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Academic standing, startup incubation, and verified credentials.
+            {isSimple
+              ? 'Academic honors, startup training, and verified certificates.'
+              : 'Academic standing, startup incubation, and verified credentials.'}
           </p>
 
           {/* Education Top Row: Balanced 2-Column Strip */}
@@ -361,7 +375,7 @@ export default function AwardsAndContact({ education, credentials, contact, resu
               Education
             </h3>
             <div className="mt-4 grid gap-5 md:grid-cols-2">
-              {education.map((edu) => (
+              {activeEducation.map((edu) => (
                 <div
                   key={edu.degree}
                   onPointerMove={(e) => updateCardSpotlight(e, { radius: 380 })}
@@ -443,7 +457,7 @@ export default function AwardsAndContact({ education, credentials, contact, resu
                   ) : (
                     <>
                       <span>
-                        View more awards ({credentials.length - INITIAL_VISIBLE_AWARDS} more)
+                        View more awards ({activeCredentials.length - INITIAL_VISIBLE_AWARDS} more)
                       </span>
                       <ChevronDown className="h-4 w-4 text-blue-500" />
                     </>

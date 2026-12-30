@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { X, Phone, FileDown } from 'lucide-react';
+import { useAudienceMode } from '../context/AudienceModeContext';
 
 let welcomeHandled = false;
 
 export default function WelcomeModal({ contact, resumePath, onGoToContact }) {
+  const { isSimple, toggleMode } = useAudienceMode();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -53,7 +55,9 @@ export default function WelcomeModal({ contact, resumePath, onGoToContact }) {
               id="welcome-modal-title"
               className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl"
             >
-              Building something or hiring a developer?
+              {isSimple
+                ? 'Need a website, app, or custom system?'
+                : 'Building something or hiring a developer?'}
             </h2>
             <button
               type="button"
@@ -66,8 +70,9 @@ export default function WelcomeModal({ contact, resumePath, onGoToContact }) {
           </div>
 
           <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-            I build web apps, backend systems, and custom websites for real use. If you have a
-            project or a developer role in mind, reach out below.
+            {isSimple
+              ? 'I build custom websites, internal tools, and software shaped around how you actually work. Call me directly or send a quick message.'
+              : 'I build web apps, backend systems, and custom websites for real use. If you have a project or a developer role in mind, reach out below.'}
           </p>
 
           {/* Highlighted Contact Box */}
@@ -90,7 +95,7 @@ export default function WelcomeModal({ contact, resumePath, onGoToContact }) {
               onClick={handleGoToContact}
               className="text-[var(--text-secondary)] underline underline-offset-4 transition-colors hover:text-[var(--text-primary)]"
             >
-              or book a call / send an inquiry
+              {isSimple ? 'or book a free 15-min call' : 'or book a call / send an inquiry'}
             </a>
 
             <a
@@ -103,6 +108,21 @@ export default function WelcomeModal({ contact, resumePath, onGoToContact }) {
               <FileDown className="h-3.5 w-3.5" />
               <span>Resume PDF</span>
             </a>
+          </div>
+
+          <div className="mt-5 border-t border-[var(--border-subtle)] pt-4 text-center">
+            <button
+              type="button"
+              onClick={() => {
+                toggleMode();
+                dismiss();
+              }}
+              className="text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-blue-500"
+            >
+              {isSimple
+                ? 'Want code & engineering details? Switch to Technical view'
+                : 'Not into tech jargon? Switch to Simple view'}
+            </button>
           </div>
         </div>
       </div>

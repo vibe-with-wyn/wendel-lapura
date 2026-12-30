@@ -1,21 +1,61 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp, MessageCircleQuestion, X, Send } from 'lucide-react';
+import { useAudienceMode } from '../context/AudienceModeContext';
 
-const quickPrompts = [
+const TECH_QUICK_PROMPTS = [
   'What projects has Wendel built?',
   'Tell me about his client websites',
   'What is his tech stack?',
   'Is he open for freelance or OJT?',
 ];
 
-const bubblePrompts = [
+const SIMPLE_QUICK_PROMPTS = [
+  'What can Wendel build for me?',
+  'Show me real client work',
+  'Can I update my website myself?',
+  'How do I book a free call?',
+];
+
+const TECH_BUBBLE_PROMPTS = [
   'Want to ask something?',
   'Ask about my recent builds',
   'Open for projects & roles',
   'Curious about my stack?',
 ];
 
-function getGroundedReply(question, data) {
+const SIMPLE_BUBBLE_PROMPTS = [
+  'Need a website or app?',
+  'Ask about my client work',
+  'Available for new projects',
+  'Have a quick question?',
+];
+
+function getSimpleReply(question, data) {
+  const q = question.toLowerCase();
+  if (q.includes('update') || q.includes('edit') || q.includes('portal') || q.includes('myself') || q.includes('cms')) {
+    return `Yes! Wendel builds a private content portal right inside client websites so you can upload photos, edit pages, post updates, preview changes, and publish live on your own without waiting on a developer.`;
+  }
+  if (q.includes('client') || q.includes('artist') || q.includes('kerls') || q.includes('hrld') || q.includes('music')) {
+    return `Two live client examples in Cagayan de Oro are Kerls (kerlscgy.vercel.app) and HRLD VICADA (hrldvicada.vercel.app). Both replaced scattered links and folders with custom websites, direct booking forms, interactive media, and private self-editable portals. Wendel brings that same custom approach to any business, brand, or organization.`;
+  }
+  if (q.includes('business') || q.includes('service') || q.includes('build for') || q.includes('what can') || q.includes('stack') || q.includes('skill')) {
+    return `Wendel builds custom websites with self-editable portals, internal business systems and dashboards (including offline-ready apps when signal drops), browser-based tools, practical AI helpers, and full hosting setup from start to finish.`;
+  }
+  if (q.includes('farm') || q.includes('swine') || q.includes('dairy') || q.includes('lacto') || q.includes('haraya') || q.includes('safety')) {
+    return `For real-world operations, Wendel built SwineFattening (an offline-friendly farm system tested with 60 raisers in Balubal), LactoFeedMoo (a multi-role dairy and vet platform), and Haraya (a discreet safety and legal help app disguised as a Notes checklist).`;
+  }
+  if (q.includes('sticker') || q.includes('slap') || q.includes('waitwhat') || q.includes('news') || q.includes('game')) {
+    return `He also built Slap228 (a browser sticker and print-sheet studio with 36 styles and 317 fonts), WaitWhat (a daily tech digest with a one-tap plain-English mode), and two playable 2D games (CodeQuest and Slime Dash).`;
+  }
+  if (q.includes('book') || q.includes('call') || q.includes('price') || q.includes('cost') || q.includes('hire') || q.includes('contact') || q.includes('start') || q.includes('project')) {
+    return `You can book a free 15-minute call right in the Contact section below, send a short project brief, or reach Wendel directly at ${data.contact.phone} or ${data.contact.email}.`;
+  }
+  return `Ask me what Wendel can build for your project, how his self-editable client portals work, or how to book a free 15-minute call.`;
+}
+
+function getGroundedReply(question, data, isSimple) {
+  if (isSimple) return getSimpleReply(question, data);
+
   const q = question.toLowerCase();
   if (q.includes('client') || q.includes('artist') || q.includes('kerls') || q.includes('hrld') || q.includes('music')) {
     return `Wendel built two live artist websites for local Cagayan de Oro musicians, each with a built-in Git-backed Content Portal for self-service updates: Kerls (kerlscgy.vercel.app, with a draggable vinyl turntable and persistent AudioDock) and HRLD VICADA (hrldvicada.vercel.app, with a custom GLSL Three.js bust sound gate, orbiting multi-album player, and draggable sticker wall).`;
@@ -47,21 +87,41 @@ function getGroundedReply(question, data) {
   return `Ask me about Wendel's 10 featured projects (web apps, PWAs, browser tools, Unity games, or CDO artist sites), his tech stack, or how to work together on a project or role.`;
 }
 
+function getGreeting(isSimple) {
+  return isSimple
+    ? "Hi! Ask me what Wendel can build, how self-editable client websites work, or how to book a free call."
+    : "Hi! Ask me about Wendel's projects, client websites, tech stack, or how to get in touch.";
+}
+
 export default function ChatWidget({ data }) {
+  const { isSimple } = useAudienceMode();
+  const quickPrompts = isSimple ? SIMPLE_QUICK_PROMPTS : TECH_QUICK_PROMPTS;
+  const bubblePrompts = isSimple ? SIMPLE_BUBBLE_PROMPTS : TECH_BUBBLE_PROMPTS;
+
   const [open, setOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState([
-    {
-      role: 'assistant',
-      text: "Hi! Ask me about Wendel's projects, client websites, tech stack, or how to get in touch.",
-    },
+  const [messages, setMessages] = useState(() => [
+    { role: 'assistant', text: getGreeting(isSimple) },
   ]);
 
   // Typing & deleting animation for the floating bubble prompt
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [charCount, setCharCount] = useState(0);
   const [deleting, setDeleting] = useState(false);
+
+  // Sync opening greeting & bubble animation cleanly when mode switches
+  useEffect(() => {
+    setPhraseIdx(0);
+    setCharCount(0);
+    setDeleting(false);
+    setMessages((prev) => {
+      if (prev.length === 1 && prev[0].role === 'assistant') {
+        return [{ role: 'assistant', text: getGreeting(isSimple) }];
+      }
+      return prev;
+    });
+  }, [isSimple]);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 300);
@@ -71,7 +131,7 @@ export default function ChatWidget({ data }) {
 
   useEffect(() => {
     if (open) return;
-    const current = bubblePrompts[phraseIdx];
+    const current = bubblePrompts[phraseIdx] || bubblePrompts[0];
     let timeout;
 
     if (!deleting && charCount < current.length) {
@@ -86,12 +146,12 @@ export default function ChatWidget({ data }) {
     }
 
     return () => clearTimeout(timeout);
-  }, [open, phraseIdx, charCount, deleting]);
+  }, [open, phraseIdx, charCount, deleting, bubblePrompts]);
 
   const ask = (text) => {
     const trimmed = text.trim();
     if (!trimmed) return;
-    const reply = getGroundedReply(trimmed, data);
+    const reply = getGroundedReply(trimmed, data, isSimple);
     setMessages((prev) => [...prev, { role: 'user', text: trimmed }, { role: 'assistant', text: reply }]);
     setInput('');
   };
@@ -118,7 +178,7 @@ export default function ChatWidget({ data }) {
               <div>
                 <p className="text-xs font-bold text-[var(--text-primary)]">Wendel’s Assistant</p>
                 <p className="font-mono-code text-[10px] text-[var(--text-secondary)]">
-                  Quick Portfolio Guide
+                  {isSimple ? 'Plain-English Guide' : 'Quick Portfolio Guide'}
                 </p>
               </div>
             </div>
@@ -170,7 +230,11 @@ export default function ChatWidget({ data }) {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about projects, stack, or work..."
+              placeholder={
+                isSimple
+                  ? 'Ask about websites, apps, or booking...'
+                  : 'Ask about projects, stack, or work...'
+              }
               className="flex-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs text-[var(--text-primary)] focus:border-blue-500 focus:outline-none"
             />
             <button
@@ -191,7 +255,7 @@ export default function ChatWidget({ data }) {
         >
           {/* Typing-animated speech bubble pill */}
           <span className="hidden items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-lg transition-all duration-150 ease-snappy group-hover:border-blue-500/50 sm:inline-flex">
-            <span>{bubblePrompts[phraseIdx].slice(0, charCount)}</span>
+            <span>{(bubblePrompts[phraseIdx] || bubblePrompts[0]).slice(0, charCount)}</span>
             <span
               aria-hidden="true"
               className="animate-cursor-blink ml-0.5 inline-block h-3.5 w-[2px] bg-[var(--text-primary)]"

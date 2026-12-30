@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import GitHubContributions from './GitHubContributions';
 import TechIcon from './TechIcon';
+import { useAudienceMode } from '../context/AudienceModeContext';
+import { getCategoryDisplayLabel, getProjectForMode } from '../data/simplePortfolioData';
 
 const categories = ['All', 'Full-Stack', 'Web Tool', 'AI & PWA', 'Game Dev', 'Client Web'];
 const INITIAL_VISIBLE_COUNT = 4;
@@ -28,8 +30,9 @@ function getProjectSlides(project) {
   return [];
 }
 
-function ProjectCard({ project, onOpenProject }) {
-  const slides = useMemo(() => getProjectSlides(project), [project]);
+function ProjectCard({ project, isSimple, onOpenProject }) {
+  const displayProject = useMemo(() => getProjectForMode(project, isSimple), [project, isSimple]);
+  const slides = useMemo(() => getProjectSlides(displayProject), [displayProject]);
   const [slideIdx, setSlideIdx] = useState(0);
   const [isImageHovered, setIsImageHovered] = useState(false);
   const [manualTick, setManualTick] = useState(0);
@@ -118,15 +121,15 @@ function ProjectCard({ project, onOpenProject }) {
             className="relative w-full overflow-hidden border-b border-[var(--border-subtle)] bg-slate-100 dark:bg-[#0b101b]"
           >
             <a
-              href={`/projects/${project.id}`}
+              href={`/projects/${displayProject.id}`}
               onClick={handleOpen}
-              aria-label={`Open ${project.title} case study`}
+              aria-label={`Open ${displayProject.title} ${isSimple ? 'overview' : 'case study'}`}
               className="block w-full"
             >
               {currentSlide.src ? (
                 <img
                   src={currentSlide.src}
-                  alt={`${project.title}: ${currentSlide.label || 'System preview'}`}
+                  alt={`${displayProject.title}: ${currentSlide.label || 'System preview'}`}
                   loading="lazy"
                   decoding="async"
                   className="block h-auto w-full transition-opacity duration-200 group-hover:opacity-95"
@@ -190,62 +193,80 @@ function ProjectCard({ project, onOpenProject }) {
         )}
 
         <a
-          href={`/projects/${project.id}`}
+          href={`/projects/${displayProject.id}`}
           onClick={handleOpen}
           className="block px-6 pt-5 no-underline"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 text-[11px]">
-              <span className="font-mono-code font-medium text-blue-500">{project.category}</span>
-              <span className="font-mono-code text-[var(--text-secondary)]">{project.period}</span>
+              <span className="font-mono-code font-medium text-blue-500">
+                {getCategoryDisplayLabel(displayProject.category, isSimple)}
+              </span>
+              <span className="font-mono-code text-[var(--text-secondary)]">
+                {displayProject.period}
+              </span>
             </div>
             <span
-              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-200 ${project.isPlaceholder
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-200 ${displayProject.isPlaceholder
                 ? 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] group-hover:border-blue-500/40 group-hover:text-blue-500'
                 : 'bg-blue-500/10 text-blue-500 group-hover:bg-blue-500/20'
                 }`}
             >
-              {project.badge}
+              {displayProject.badge}
             </span>
           </div>
 
           <h3 className="font-display mt-3 text-xl font-bold text-[var(--text-primary)] transition-colors duration-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
-            {project.title}
+            {displayProject.title}
           </h3>
-          <p className="mt-1 text-xs font-medium text-[var(--text-secondary)]">{project.role}</p>
+          <p className="mt-1 text-xs font-medium text-[var(--text-secondary)]">
+            {displayProject.role}
+          </p>
 
           <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-            {project.shortDesc}
+            {displayProject.shortDesc}
           </p>
         </a>
       </div>
 
       <a
-        href={`/projects/${project.id}`}
+        href={`/projects/${displayProject.id}`}
         onClick={handleOpen}
         className="relative mt-5 block px-6 pb-6 no-underline"
       >
-        <div className="flex flex-wrap gap-1.5">
-          {project.stack.slice(0, MAX_CARD_STACK).map((tech) => (
-            <span
-              key={tech}
-              className="font-mono-code inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] transition-colors duration-200 group-hover:border-blue-500/30"
-            >
-              <TechIcon name={tech} />
-              <span>{tech}</span>
-            </span>
-          ))}
-          {project.stack.length > MAX_CARD_STACK && (
-            <span className="font-mono-code inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
-              +{project.stack.length - MAX_CARD_STACK}
-            </span>
-          )}
-        </div>
+        {isSimple ? (
+          displayProject.highlights?.length > 0 && (
+            <ul className="grid grid-cols-3 gap-3 border-t border-[var(--border-subtle)]/65 pt-4 text-[11px] leading-snug font-medium text-[var(--text-primary)]/90">
+              {displayProject.highlights.slice(0, 3).map((item) => (
+                <li key={item} className="min-w-0">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )
+        ) : (
+          <div className="flex flex-wrap gap-1.5">
+            {displayProject.stack.slice(0, MAX_CARD_STACK).map((tech) => (
+              <span
+                key={tech}
+                className="font-mono-code inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] transition-colors duration-200 group-hover:border-blue-500/30"
+              >
+                <TechIcon name={tech} />
+                <span>{tech}</span>
+              </span>
+            ))}
+            {displayProject.stack.length > MAX_CARD_STACK && (
+              <span className="font-mono-code inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+                +{displayProject.stack.length - MAX_CARD_STACK}
+              </span>
+            )}
+          </div>
+        )}
 
         <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold text-blue-500 transition-colors duration-200 group-hover:border-blue-500/25">
           <span className="inline-flex items-center gap-1.5">
             <Layers className="h-3.5 w-3.5" />
-            View case study
+            {isSimple ? 'See how it works' : 'View case study'}
           </span>
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all duration-200 ease-snappy group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
             <ArrowUpRight className="h-4 w-4" />
@@ -263,6 +284,7 @@ export default function ProjectsSection({
   onOpenProject,
   onContactClick,
 }) {
+  const { isSimple } = useAudienceMode();
   const [activeCategory, setActiveCategory] = useState('All');
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
@@ -280,15 +302,20 @@ export default function ProjectsSection({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return projects.filter((p) => {
+      const view = getProjectForMode(p, isSimple);
       const matchesCat = activeCategory === 'All' || p.category === activeCategory;
       const matchesQuery =
         !q ||
+        view.title.toLowerCase().includes(q) ||
+        view.shortDesc.toLowerCase().includes(q) ||
         p.title.toLowerCase().includes(q) ||
-        p.shortDesc.toLowerCase().includes(q) ||
-        p.stack.some((s) => s.toLowerCase().includes(q));
+        (isSimple
+          ? (view.highlights || []).some((h) => h.toLowerCase().includes(q)) ||
+            getCategoryDisplayLabel(p.category, true).toLowerCase().includes(q)
+          : p.stack.some((s) => s.toLowerCase().includes(q)));
       return matchesCat && matchesQuery;
     });
-  }, [projects, activeCategory, query]);
+  }, [projects, activeCategory, query, isSimple]);
 
   const hasMore = filtered.length > INITIAL_VISIBLE_COUNT;
   const visibleProjects =
@@ -303,24 +330,35 @@ export default function ProjectsSection({
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              Projects built for <span className="ai-gradient-text">real-world use</span>.
+              {isSimple ? (
+                <>
+                  Work built for <span className="ai-gradient-text">real people</span>.
+                </>
+              ) : (
+                <>
+                  Projects built for <span className="ai-gradient-text">real-world use</span>.
+                </>
+              )}
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Each case study covers the real problem, what broke along the way, and how it
-              shipped.
+              {isSimple
+                ? 'See what each website, app, or tool solves, how people use it every day, and what changed after launch.'
+                : 'Each case study covers the real problem, what broke along the way, and how it shipped.'}
             </p>
           </div>
 
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 self-start rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-all duration-150 ease-snappy hover:border-blue-500/50"
-          >
-            <Code2 className="h-4 w-4 text-blue-500" />
-            <span>@{githubHandle}</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
-          </a>
+          {!isSimple && (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 self-start rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-all duration-150 ease-snappy hover:border-blue-500/50"
+            >
+              <Code2 className="h-4 w-4 text-blue-500" />
+              <span>@{githubHandle}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
+            </a>
+          )}
         </div>
 
         {/* Filter & Search Bar */}
@@ -342,7 +380,7 @@ export default function ProjectsSection({
                     : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-blue-500/40 hover:text-[var(--text-primary)]'
                     }`}
                 >
-                  <span>{cat}</span>
+                  <span>{getCategoryDisplayLabel(cat, isSimple)}</span>
                   <span
                     className={`font-mono-code text-[10px] font-medium tabular-nums ${active ? 'text-blue-100' : 'text-[var(--text-secondary)]/75'
                       }`}
@@ -363,7 +401,12 @@ export default function ProjectsSection({
                 setQuery(e.target.value);
                 setShowAll(false);
               }}
-              placeholder="Search name or stack (e.g. Spring Boot)"
+              aria-label="Search projects"
+              placeholder={
+                isSimple
+                  ? 'Search work (e.g. booking, farm, website)'
+                  : 'Search name or stack (e.g. Spring Boot)'
+              }
               className="w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] py-2 pr-4 pl-10 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-blue-500 focus:outline-none"
             />
           </div>
@@ -381,7 +424,12 @@ export default function ProjectsSection({
           <>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               {visibleProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} onOpenProject={onOpenProject} />
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  isSimple={isSimple}
+                  onOpenProject={onOpenProject}
+                />
               ))}
             </div>
 
@@ -415,11 +463,14 @@ export default function ProjectsSection({
         <div className="mt-8 flex flex-col items-start justify-between gap-6 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-7 sm:flex-row sm:items-center sm:px-10 sm:py-8">
           <div>
             <h3 className="font-display text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              Have a project like one of these?
+              {isSimple
+                ? 'Have an idea or bottleneck you want solved?'
+                : 'Have a project like one of these?'}
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Tell me the problem you want to solve, or the role you’re hiring for, and I’ll share
-              how I would approach it.
+              {isSimple
+                ? 'Tell me what you want to build or fix, and I will lay out a clear, practical way to get it live.'
+                : 'Tell me the problem you want to solve, or the role you’re hiring for, and I’ll share how I would approach it.'}
             </p>
           </div>
 
@@ -432,12 +483,12 @@ export default function ProjectsSection({
             }}
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-150 ease-snappy hover:bg-blue-500 hover:shadow-blue-500/35"
           >
-            <span>Let’s talk</span>
+            <span>{isSimple ? 'Book a free call' : 'Let’s talk'}</span>
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>
 
-        <GitHubContributions githubHandle={githubHandle} githubUrl={githubUrl} />
+        {!isSimple && <GitHubContributions githubHandle={githubHandle} githubUrl={githubUrl} />}
       </div>
     </section>
   );

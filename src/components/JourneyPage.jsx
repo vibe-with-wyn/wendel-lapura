@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,6 +16,13 @@ import {
 } from 'lucide-react';
 import '../journey.css';
 import ParticleRingBackground from './ParticleRingBackground';
+import AudienceModeToggle from './AudienceModeToggle';
+import { useAudienceMode } from '../context/AudienceModeContext';
+import {
+  SIMPLE_MILESTONE_REEL,
+  SIMPLE_PRINCIPLES,
+  SIMPLE_TIMELINE,
+} from '../data/simplePortfolioData';
 
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 const EASE_IN_OUT = 'cubic-bezier(0.77, 0, 0.175, 1)';
@@ -216,7 +223,26 @@ const milestoneReel = [
 ];
 
 export default function JourneyPage({ data, dark, onToggleTheme, onBack, initialYear }) {
-  const { profile, contact, timeline, principles } = data;
+  const { isSimple } = useAudienceMode();
+  const { profile, contact, timeline: rawTimeline, principles: rawPrinciples } = data;
+  const timeline = useMemo(
+    () =>
+      isSimple
+        ? rawTimeline.map((ch, idx) => ({ ...ch, ...(SIMPLE_TIMELINE[idx] || {}) }))
+        : rawTimeline,
+    [rawTimeline, isSimple]
+  );
+  const principles = useMemo(
+    () => (isSimple ? SIMPLE_PRINCIPLES : rawPrinciples),
+    [rawPrinciples, isSimple]
+  );
+  const activeReel = useMemo(
+    () =>
+      isSimple
+        ? milestoneReel.map((item, idx) => ({ ...item, ...(SIMPLE_MILESTONE_REEL[idx] || {}) }))
+        : milestoneReel,
+    [isSimple]
+  );
   const pageRef = useRef(null);
   const navRef = useRef(null);
   const indicatorRef = useRef(null);
@@ -824,7 +850,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
             </a>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-3 sm:gap-5">
             <div className="hidden items-center gap-6 md:flex">
               <a
                 href="#story"
@@ -852,6 +878,10 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
               </a>
             </div>
 
+            <div className="hidden sm:flex">
+              <AudienceModeToggle variant="journey" />
+            </div>
+
             <button
               type="button"
               onClick={onToggleTheme}
@@ -863,6 +893,10 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
           </div>
 
           <span ref={indicatorRef} className="j-nav-indicator" aria-hidden="true" />
+        </div>
+        <div className="flex items-center justify-center gap-2.5 border-t border-[var(--j-line)]/70 px-4 py-1.5 sm:hidden">
+          <span className="text-[11px] font-medium text-[var(--j-ink-2)]">View</span>
+          <AudienceModeToggle variant="journey" />
         </div>
       </nav>
 
@@ -881,9 +915,9 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
             </h1>
 
             <p className="j-hero-lead" data-j-reveal="" style={{ '--i': 4 }}>
-              From a kid who loved games and computers, through TVL Agri-Fishery Arts in Balubal,
-              to learning C# and Java from scratch, surviving capstone, and taking on real clients.
-              Four years, told in chapters.
+              {isSimple
+                ? 'From a kid who loved computers and games, through high school agriculture in Balubal, to teaching myself how to build apps, working with local farmers, and launching websites for real clients. Four years, told in chapters.'
+                : 'From a kid who loved games and computers, through TVL Agri-Fishery Arts in Balubal, to learning C# and Java from scratch, surviving capstone, and taking on real clients. Four years, told in chapters.'}
             </p>
 
             <button
@@ -935,7 +969,8 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
               </button>
             </div>
             <figcaption className="mt-2.5 text-sm text-[var(--j-ink-3)]">
-              {profile.name}, Full-Stack Developer · Cagayan de Oro, 2026.
+              {profile.name}, {isSimple ? 'Web & Software Builder' : 'Full-Stack Developer'} ·
+              Cagayan de Oro, 2026.
             </figcaption>
           </figure>
         </div>
@@ -1070,8 +1105,17 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                     ))}
                   </div>
                   <p className="j-pivot" data-j-reveal="">
-                    Barns in Balubal rarely have stable signal, so we built our capstone{' '}
-                    <mark className="j-hl">offline-first</mark> from day one.
+                    {isSimple ? (
+                      <>
+                        Barns in Balubal rarely have steady cell signal, so we built our farm app to{' '}
+                        <mark className="j-hl">work offline</mark> from day one.
+                      </>
+                    ) : (
+                      <>
+                        Barns in Balubal rarely have stable signal, so we built our capstone{' '}
+                        <mark className="j-hl">offline-first</mark> from day one.
+                      </>
+                    )}
                   </p>
                   <ChapterMediaGallery
                     year={timeline[2].year}
@@ -1099,12 +1143,24 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
                   </div>
 
                   <p className="j-stat" data-j-reveal="">
-                    <span className="j-stat-number" data-j-count="1808">
-                      1,808
-                    </span>
-                    <span className="j-stat-label">
-                      GitHub contributions in 2026 · 1.00 Startup Lab grade · GDG 2nd Runner-Up
-                    </span>
+                    {isSimple ? (
+                      <>
+                        <span className="j-stat-number">10+</span>
+                        <span className="j-stat-label">
+                          Launched websites, apps &amp; tools · 1.00 Startup Lab grade · GDG 2nd
+                          Runner-Up
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="j-stat-number" data-j-count="1808">
+                          1,808
+                        </span>
+                        <span className="j-stat-label">
+                          GitHub contributions in 2026 · 1.00 Startup Lab grade · GDG 2nd Runner-Up
+                        </span>
+                      </>
+                    )}
                   </p>
 
                   <ChapterMediaGallery
@@ -1161,7 +1217,7 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
 
           {/* Full-bleed horizontal reel aligned to container gutter */}
           <ul ref={reelRef} className="j-reel" data-j-reveal="list">
-            {milestoneReel.map((item, i) => {
+            {activeReel.map((item, i) => {
               const Icon = item.Icon;
               return (
                 <li key={item.title} className="j-ep" style={{ '--i': i }}>
@@ -1245,18 +1301,21 @@ export default function JourneyPage({ data, dark, onToggleTheme, onBack, initial
             <div>
               <p className="font-display text-lg font-bold text-[var(--j-ink)]">{profile.name}</p>
               <p className="text-sm text-[var(--j-ink-2)]">
-                Full-Stack &amp; Freelance Developer · Cagayan de Oro City.
+                {isSimple ? 'Web & Software Builder' : 'Full-Stack & Freelance Developer'} · Cagayan
+                de Oro City.
               </p>
             </div>
             <div className="flex flex-wrap gap-5 text-sm font-medium">
-              <a
-                href={contact.github}
-                target="_blank"
-                rel="noreferrer"
-                className="text-[var(--j-ink)] hover:text-blue-500"
-              >
-                GitHub
-              </a>
+              {!isSimple && (
+                <a
+                  href={contact.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[var(--j-ink)] hover:text-blue-500"
+                >
+                  GitHub
+                </a>
+              )}
               <a
                 href={contact.linkedin}
                 target="_blank"

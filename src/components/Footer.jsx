@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useAudienceMode } from '../context/AudienceModeContext';
 
 // Modeled directly on antigravity.google's AntigravityFooter liftoff physics:
 // Trailing letters progressively lose gravity as the footer enters full view,
@@ -20,6 +21,7 @@ export default function Footer({
   onOpenProject,
   onSectionClick,
 }) {
+  const { isSimple } = useAudienceMode();
   const handleHash = (e, hash) => {
     if (onSectionClick) {
       e.preventDefault();
@@ -174,7 +176,9 @@ export default function Footer({
               Book a call or get in touch
             </a>
             <p className="mt-4 max-w-xs text-xs leading-relaxed text-[var(--text-secondary)]">
-              Available for custom websites, web apps, and developer roles.
+              {isSimple
+                ? 'Available for custom websites, business systems, and online tools.'
+                : 'Available for custom websites, web apps, and developer roles.'}
             </p>
           </div>
 
@@ -189,7 +193,7 @@ export default function Footer({
                   { label: 'Projects', hash: '#projects' },
                   { label: 'Experience', hash: '#experience' },
                   { label: 'About', hash: '#about' },
-                  { label: 'Tech Stack', hash: '#stack' },
+                  { label: isSimple ? 'Services' : 'Tech Stack', hash: '#stack' },
                   { label: 'Awards', hash: '#awards' },
                 ].map((link) => (
                   <li key={link.hash}>
@@ -220,7 +224,7 @@ export default function Footer({
                     }}
                     className="transition-colors hover:text-[var(--text-primary)]"
                   >
-                    SwineFattening DSS
+                    {isSimple ? 'SwineFattening Farm App' : 'SwineFattening DSS'}
                   </a>
                 </li>
                 <li>
@@ -233,7 +237,7 @@ export default function Footer({
                     }}
                     className="transition-colors hover:text-[var(--text-primary)]"
                   >
-                    Haraya Safety PWA
+                    {isSimple ? 'Haraya Safety App' : 'Haraya Safety PWA'}
                   </a>
                 </li>
                 <li>
@@ -246,7 +250,7 @@ export default function Footer({
                     }}
                     className="transition-colors hover:text-[var(--text-primary)]"
                   >
-                    HRLD VICADA (3D)
+                    {isSimple ? 'HRLD VICADA Artist Site' : 'HRLD VICADA (3D)'}
                   </a>
                 </li>
                 <li>
@@ -259,7 +263,7 @@ export default function Footer({
                     }}
                     className="transition-colors hover:text-[var(--text-primary)]"
                   >
-                    Kerls Portfolio
+                    {isSimple ? 'Kerls Artist Site' : 'Kerls Portfolio'}
                   </a>
                 </li>
                 <li>
@@ -271,19 +275,21 @@ export default function Footer({
                     }}
                     className="transition-colors hover:text-[var(--text-primary)]"
                   >
-                    Developer Journey
+                    {isSimple ? 'My Story' : 'Developer Journey'}
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={contact.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-[var(--text-primary)]"
-                  >
-                    GitHub Activity
-                  </a>
-                </li>
+                {!isSimple && (
+                  <li>
+                    <a
+                      href={contact.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition-colors hover:text-[var(--text-primary)]"
+                    >
+                      GitHub Activity
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
 
@@ -302,16 +308,18 @@ export default function Footer({
                     LinkedIn
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={contact.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-[var(--text-primary)]"
-                  >
-                    GitHub
-                  </a>
-                </li>
+                {!isSimple && (
+                  <li>
+                    <a
+                      href={contact.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition-colors hover:text-[var(--text-primary)]"
+                    >
+                      GitHub
+                    </a>
+                  </li>
+                )}
                 <li>
                   <a
                     href={contact.facebook}
