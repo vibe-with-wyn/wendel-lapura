@@ -5,11 +5,13 @@ const ALLOWED_CACHES = new Set([SHELL_CACHE, ASSETS_CACHE]);
 
 const SHELL_ASSETS = [
   '/',
-  '/manifest.webmanifest',
-  '/favicon.png',
-  '/apple-touch-icon.png',
-  '/pwa-192.png',
-  '/pwa-512.png',
+  '/manifest.webmanifest?v=5',
+  '/favicon.png?v=5',
+  '/favicon-32x32.png?v=5',
+  '/favicon.ico?v=5',
+  '/apple-touch-icon.png?v=5',
+  '/pwa-192.png?v=5',
+  '/pwa-512.png?v=5',
 ];
 
 async function trimCache(cacheName, maxEntries) {
@@ -30,7 +32,7 @@ self.addEventListener('install', (event) => {
             .then((res) => {
               if (res.ok) return cache.put(assetPath, res);
             })
-            .catch(() => {})
+            .catch(() => { })
         )
       )
     )
