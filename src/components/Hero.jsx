@@ -157,14 +157,12 @@ export default function Hero({ profile, projects = [], onOpenProject }) {
       <div
         ref={previewWrapRef}
         aria-hidden="true"
-        className={`pointer-events-none absolute top-0 left-0 z-40 hidden w-[248px] transition-opacity duration-200 lg:block ${
-          activePreview ? 'opacity-100' : 'opacity-0'
-        }`}
+        className={`pointer-events-none absolute top-0 left-0 z-40 hidden w-[248px] transition-opacity duration-200 lg:block ${activePreview ? 'opacity-100' : 'opacity-0'
+          }`}
       >
         <div
-          className={`overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/95 shadow-xl shadow-black/25 backdrop-blur-md transition-transform duration-200 ease-snappy ${
-            activePreview ? 'scale-100' : 'scale-95'
-          }`}
+          className={`overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/95 shadow-xl shadow-black/25 backdrop-blur-md transition-transform duration-200 ease-snappy ${activePreview ? 'scale-100' : 'scale-95'
+            }`}
         >
           {activePreview?.image && (
             <div className="aspect-[16/9] w-full overflow-hidden bg-slate-950">
@@ -212,50 +210,61 @@ export default function Hero({ profile, projects = [], onOpenProject }) {
 
         {/* 3-Column Foreground Band: Portrait rises high to overlap in front of the faded tagline */}
         <div className="relative z-20 -mt-12 grid flex-1 items-end gap-6 sm:-mt-20 lg:-mt-32 lg:grid-cols-12 lg:gap-6 xl:-mt-36">
-          {/* Left Column: Clean Editorial Role & Interactive Keyword Previews */}
+          {/* Left Column: Clean Single-Line Role Lockup, Spaced Focus Links & Bottom Availability Anchor */}
           <div
-            className="hero-soft-rise order-2 flex h-full flex-col justify-center pb-6 text-center lg:order-1 lg:col-span-4 lg:pt-20 lg:pb-16 lg:text-left"
+            className="hero-soft-rise order-2 flex h-full flex-col justify-between gap-5 pb-4 text-center lg:order-1 lg:col-span-4 lg:pt-20 lg:pb-8 lg:text-left"
             style={{ animationDelay: '180ms' }}
           >
-            <div className="space-y-1.5">
-              <p className="font-display text-2xl leading-tight font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.65rem]">
+            <div className="lg:my-auto lg:pb-10">
+              <p className="font-display text-[1.25rem] leading-tight font-bold tracking-[-0.025em] whitespace-nowrap text-[var(--text-primary)] sm:text-[1.4rem] xl:text-[1.55rem]">
                 Full-Stack Developer
               </p>
 
-              <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-sm font-normal text-[var(--text-secondary)] lg:justify-start">
-                {focusItems.map((item, idx) => {
+              <div
+                className="mx-auto mt-3 flex max-w-[236px] flex-wrap items-center justify-center gap-x-5 gap-y-1.5 border-t border-[var(--border-subtle)]/75 pt-3 lg:mx-0 lg:max-w-[248px] lg:justify-start"
+                aria-label="Core areas of work"
+              >
+                {focusItems.map((item) => {
                   const isActive = activeKeyword === item.key;
+                  const hasOtherActive = activeKeyword !== null && !isActive;
                   return (
-                    <span key={item.key} className="inline-flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onPointerEnter={(e) => handleKeywordEnter(item, e)}
-                        onPointerMove={handleKeywordMove}
-                        onPointerLeave={handleKeywordLeave}
-                        onFocus={(e) => handleKeywordFocus(item, e)}
-                        onBlur={handleKeywordLeave}
-                        onClick={() => onOpenProject?.(item.projectId)}
-                        className={`cursor-pointer underline decoration-dotted underline-offset-4 transition-colors duration-150 focus:outline-none focus-visible:text-[var(--text-primary)] ${
-                          isActive
-                            ? 'text-[var(--text-primary)] decoration-[var(--text-primary)]'
-                            : 'decoration-[var(--text-secondary)]/40 hover:text-[var(--text-primary)] hover:decoration-[var(--text-primary)]/80'
+                    <button
+                      key={item.key}
+                      type="button"
+                      onPointerEnter={(e) => handleKeywordEnter(item, e)}
+                      onPointerMove={handleKeywordMove}
+                      onPointerLeave={handleKeywordLeave}
+                      onFocus={(e) => handleKeywordFocus(item, e)}
+                      onBlur={handleKeywordLeave}
+                      onClick={() => onOpenProject?.(item.projectId)}
+                      className={`group relative cursor-pointer pb-1 text-xs font-medium tracking-[-0.01em] transition-[color,opacity] duration-200 focus:outline-none focus-visible:text-[var(--text-primary)] ${
+                        isActive
+                          ? 'text-[var(--text-primary)] opacity-100'
+                          : hasOtherActive
+                            ? 'text-[var(--text-secondary)] opacity-40 hover:opacity-100'
+                            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute right-0 bottom-0 left-0 h-px origin-left bg-[var(--text-primary)] transition-transform duration-200 ease-snappy ${
+                          isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                         }`}
-                      >
-                        {item.label}
-                      </button>
-                      {idx < focusItems.length - 1 && (
-                        <span aria-hidden="true" className="text-[var(--text-secondary)]/60">
-                          ·
-                        </span>
-                      )}
-                    </span>
+                      />
+                    </button>
                   );
                 })}
-              </p>
+              </div>
+            </div>
 
-              <p className="pt-1 text-xs font-medium text-blue-500">
+            <div className="flex items-center justify-center lg:justify-start">
+              <a
+                href="#contact"
+                className="text-xs font-medium tracking-[-0.01em] text-blue-500 transition-colors duration-150 hover:text-blue-400"
+              >
                 Open for projects &amp; roles
-              </p>
+              </a>
             </div>
           </div>
 
