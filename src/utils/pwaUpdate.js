@@ -6,7 +6,8 @@ const CURRENT_BUILD_ID =
 const RELOAD_GUARD_KEY = 'wendel_pwa_reloaded_at';
 const RELOAD_GUARD_MS = 8000;
 const CHECK_INTERVAL_MS = 2 * 1000;
-const PERIODIC_CHECK_MS = 5 * 60 * 1000;
+const PERIODIC_CHECK_MS = 30 * 1000;
+const WAKE_RETRY_MS = 2500;
 
 export async function registerServiceWorker() {
   if (typeof window === 'undefined' || import.meta.env.DEV) return null;
@@ -19,6 +20,20 @@ export async function registerServiceWorker() {
     });
   } catch {
     return null;
+  }
+}
+
+async function clearShellCaches() {
+  if (typeof window === 'undefined' || !('caches' in window)) return;
+  try {
+    const keys = await window.caches.keys();
+    await Promise.all(
+      keys
+        .filter((k) => k.startsWith('wendel-shell-') || k.startsWith('html-shell-'))
+        .map((k) => window.caches.delete(k))
+    );
+  } catch {
+    // Ignore cache storage errors in restricted contexts
   }
 }
 
@@ -35,6 +50,7 @@ export function watchServiceWorkerUpdates(onUpdateReady) {
   let lastCheckAt = 0;
   let registration = null;
   let active = true;
+  let wakeRetryTimer = null;
 
   const triggerReloadOnce = () => {
     if (reloading) return;
@@ -51,29 +67,17 @@ export function watchServiceWorkerUpdates(onUpdateReady) {
 
   const applyPendingUpdate = () => {
     const waiting = registration?.waiting;
-    if (waiting) {
-      waiting.postMessage({ type: 'SKIP_WAITING' });
-      // Fallback for iOS standalone WebKit if controllerchange is delayed or missed
-      window.setTimeout(triggerReloadOnce, 1200);
-      return;
-    }
-
-    // No waiting SW (e.g. detected via /version.json on iOS or non-SW context): clear shell caches and reload
-    if ('caches' in window) {
-      void window.caches
-        .keys()
-        .then((keys) =>
-          Promise.all(
-            keys
-              .filter((k) => k.startsWith('wendel-shell-') || k.startsWith('html-shell-'))
-              .map((k) => window.caches.delete(k))
-          )
-        )
-        .catch(() => {})
-        .finally(triggerReloadOnce);
-    } else {
+    // Clear cached HTML shells before promoting the waiting SW or reloading so mobile WebKit
+    // never serves a stale root document on reload.
+    void clearShellCaches().finally(() => {
+      if (waiting) {
+        waiting.postMessage({ type: 'SKIP_WAITING' });
+        // Fallback for iOS standalone WebKit if controllerchange is delayed or missed
+        window.setTimeout(triggerReloadOnce, 1000);
+        return;
+      }
       triggerReloadOnce();
-    }
+    });
   };
 
   const notifyOnce = () => {
@@ -100,11 +104,17 @@ export function watchServiceWorkerUpdates(onUpdateReady) {
     applyPendingUpdate();
   };
 
-  const probeVersionManifest = async () => {
-    if (!active || notified || !navigator.onLine || CURRENT_BUILD_ID === 'dev') return;
+  const probeVersionManifest = async (allowRetry = false) => {
+    if (!active || notified || CURRENT_BUILD_ID === 'dev') return;
     try {
-      const res = await fetch(`/version.json?_=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) return;
+      const res = await fetch(`/version.json?_=${Date.now()}`, {
+        cache: 'no-store',
+        headers: {
+          'Cache-Control': 'no-cache',
+          Pragma: 'no-cache',
+        },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json().catch(() => null);
       if (data?.buildId && data.buildId !== CURRENT_BUILD_ID) {
         // Kick SW update in background and notify immediately (works even when iOS throttles sw.js checks)
@@ -112,7 +122,14 @@ export function watchServiceWorkerUpdates(onUpdateReady) {
         notifyOnce();
       }
     } catch {
-      // Offline or transient network glitch: ignore quietly
+      // Mobile radios on iOS/Android can still be waking up on visibilitychange/pageshow;
+      // schedule one short retry before backing off to the periodic interval.
+      if (allowRetry && active && !notified) {
+        window.clearTimeout(wakeRetryTimer);
+        wakeRetryTimer = window.setTimeout(() => {
+          void probeVersionManifest(false);
+        }, WAKE_RETRY_MS);
+      }
     }
   };
 
@@ -138,7 +155,7 @@ export function watchServiceWorkerUpdates(onUpdateReady) {
     });
   }
 
-  const checkForUpdate = (force = false) => {
+  const checkForUpdate = (force = false, allowRetry = false) => {
     if (!active || notified || document.visibilityState === 'hidden') return;
     const now = Date.now();
     if (!force && now - lastCheckAt < CHECK_INTERVAL_MS) return;
@@ -146,27 +163,32 @@ export function watchServiceWorkerUpdates(onUpdateReady) {
     if (registration) {
       void registration.update().catch(() => {});
     }
-    void probeVersionManifest();
+    void probeVersionManifest(allowRetry);
   };
 
-  const handleVisibilityChange = () => checkForUpdate();
-  const handleFocus = () => checkForUpdate();
-  const handleOnline = () => checkForUpdate();
+  const handleVisibilityChange = () => {
+    if (document.visibilityState === 'visible') {
+      checkForUpdate(true, true);
+    }
+  };
+  const handleFocus = () => checkForUpdate(false, true);
+  const handleOnline = () => checkForUpdate(true, true);
   const handlePageShow = (event) => {
-    // Always re-check when iOS Safari/PWA restores a page from BFCache
-    checkForUpdate(event.persisted === true);
+    // Always re-check when iOS Safari/PWA restores a page from BFCache or resumes
+    checkForUpdate(true, event.persisted === true || true);
   };
 
   // Deferred initial /version.json check so it never competes with LCP
   const initialTimer = window.setTimeout(() => {
     if (lastCheckAt === 0) {
-      checkForUpdate(true);
+      checkForUpdate(true, true);
     }
-  }, 1500);
+  }, 1200);
 
+  // Poll every 30s while visible so open mobile tabs & PWAs catch fresh deploys promptly
   const periodicTimer = window.setInterval(() => {
-    if (document.visibilityState === 'visible' && navigator.onLine) {
-      checkForUpdate();
+    if (document.visibilityState === 'visible') {
+      checkForUpdate(false, false);
     }
   }, PERIODIC_CHECK_MS);
 
@@ -179,6 +201,7 @@ export function watchServiceWorkerUpdates(onUpdateReady) {
   return () => {
     active = false;
     window.clearTimeout(initialTimer);
+    window.clearTimeout(wakeRetryTimer);
     window.clearInterval(periodicTimer);
     window.removeEventListener('vite:preloadError', handlePreloadError);
     if ('serviceWorker' in navigator) {

@@ -196,13 +196,15 @@ export default function Hero({ profile, projects = [], onOpenProject }) {
           aria-label={profile.tagline}
           className="pointer-events-none relative z-10 text-center select-none"
         >
-          <h1 className="font-display bg-gradient-to-b from-[var(--text-primary)] via-[var(--text-primary)]/60 to-transparent bg-clip-text text-[clamp(2.1rem,6.9vw,5.75rem)] leading-[0.94] font-extrabold tracking-[-0.035em] text-transparent uppercase">
+          <h1 className="font-display text-[clamp(2rem,7.2vw,5.75rem)] leading-[0.96] font-extrabold tracking-[-0.035em] text-[var(--text-primary)] uppercase sm:leading-[0.94]">
             <span className="block overflow-hidden pb-1">
-              <span className="hero-mask-line block">Developing Solutions,</span>
+              <span className="hero-mask-line hero-tagline-line-1 block">
+                Developing Solutions,
+              </span>
             </span>
             <span className="block overflow-hidden pb-1">
               <span
-                className="hero-mask-line block"
+                className="hero-mask-line hero-tagline-line-2 block"
                 style={{ animationDelay: '95ms' }}
               >
                 Not Just Software!
@@ -212,12 +214,12 @@ export default function Hero({ profile, projects = [], onOpenProject }) {
           {/* Subtle atmospheric blur glow along the overlap zone */}
           <div
             aria-hidden="true"
-            className="mx-auto -mt-10 h-16 max-w-3xl bg-gradient-to-b from-transparent via-[var(--bg-primary)]/45 to-[var(--bg-primary)]/85 blur-xl"
+            className="mx-auto -mt-4 h-8 max-w-3xl bg-gradient-to-b from-transparent via-[var(--bg-primary)]/45 to-[var(--bg-primary)]/85 blur-xl sm:-mt-10 sm:h-16"
           />
         </div>
 
         {/* 3-Column Foreground Band: Portrait rises high to overlap in front of the faded tagline */}
-        <div className="relative z-20 -mt-12 grid flex-1 items-end gap-6 sm:-mt-20 lg:-mt-32 lg:grid-cols-12 lg:gap-6 xl:-mt-36">
+        <div className="relative z-20 -mt-6 grid flex-1 items-end gap-6 sm:-mt-20 lg:-mt-32 lg:grid-cols-12 lg:gap-6 xl:-mt-36">
           {/* Left Column: Clean Single-Line Role Lockup, Spaced Focus Links & Bottom Availability Anchor */}
           <div
             className="hero-soft-rise order-2 flex h-full flex-col justify-between gap-5 pb-4 text-center lg:order-1 lg:col-span-4 lg:pt-20 lg:pb-8 lg:text-left"

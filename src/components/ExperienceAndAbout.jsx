@@ -194,7 +194,8 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
         >
           {/* Front Face */}
           <div
-            onPointerMove={(e) => updateCardSpotlight(e, { mirrored: false })}
+            onPointerEnter={(e) => updateCardSpotlight(e)}
+            onPointerMove={(e) => updateCardSpotlight(e)}
             className={`flip-face group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 transition-colors duration-300 hover:border-blue-500/80 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:border-blue-400/70 dark:hover:shadow-blue-500/15 ${
               isFlipped ? 'pointer-events-none' : 'pointer-events-auto'
             }`}
@@ -240,8 +241,9 @@ export default function ExperienceAndAbout({ experience, timeline, techStack, on
 
           {/* Back Face: Outcome & Ownership */}
           <div
-            onPointerMove={(e) => updateCardSpotlight(e, { mirrored: true })}
-            className={`flip-face flip-face-back group absolute inset-0 flex flex-col justify-between overflow-hidden rounded-3xl border border-blue-500/50 bg-[var(--bg-elevated)] p-6 shadow-xl shadow-blue-500/10 transition-colors duration-300 hover:border-blue-400/80 ${
+            onPointerEnter={(e) => updateCardSpotlight(e)}
+            onPointerMove={(e) => updateCardSpotlight(e)}
+            className={`flip-face flip-face-back group absolute inset-0 flex flex-col justify-between overflow-hidden rounded-3xl border border-blue-500/50 bg-[var(--bg-elevated)] p-6 shadow-xl shadow-blue-500/10 transition-colors duration-300 hover:border-blue-500/80 hover:shadow-blue-500/15 dark:hover:border-blue-400/80 ${
               isFlipped ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
           >

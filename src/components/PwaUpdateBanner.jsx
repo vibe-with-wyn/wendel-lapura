@@ -5,7 +5,7 @@ export default function PwaUpdateBanner({ onRefresh, onDismiss }) {
     <div
       role="status"
       aria-live="polite"
-      className="animate-fade-up fixed bottom-5 left-5 z-[60] w-[calc(100vw-2.5rem)] max-w-sm rounded-2xl border border-blue-500/40 bg-[var(--bg-elevated)]/95 p-4 shadow-2xl shadow-black/25 backdrop-blur-md"
+      className="animate-fade-up fixed inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-[70] mx-auto max-w-sm rounded-2xl border border-blue-500/50 bg-[var(--bg-elevated)]/95 p-4 shadow-2xl shadow-black/30 backdrop-blur-md sm:inset-x-auto sm:top-auto sm:bottom-5 sm:left-5 sm:mx-0 sm:w-[calc(100vw-2.5rem)]"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-start gap-2.5">
