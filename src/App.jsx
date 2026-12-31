@@ -29,9 +29,20 @@ function parseRoute() {
   return { view: 'home', projectId: null };
 }
 
+const THEME_STORAGE_KEY = 'wendel_theme';
+
+function getInitialDark() {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+  } catch {
+    return false;
+  }
+}
+
 function AppContent() {
   const { isSimple } = useAudienceMode();
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(getInitialDark);
   const [route, setRoute] = useState(() => parseRoute());
   const [journeyTargetYear, setJourneyTargetYear] = useState(null);
   const [pendingUpdate, setPendingUpdate] = useState(null);
@@ -46,10 +57,31 @@ function AppContent() {
     const root = document.documentElement;
     if (dark) {
       root.classList.add('dark');
+      root.style.colorScheme = 'dark';
     } else {
       root.classList.remove('dark');
+      root.style.colorScheme = 'light';
+    }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', dark ? '#0e0f12' : '#ffffff');
+    }
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, dark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage write restrictions
     }
   }, [dark]);
+
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === THEME_STORAGE_KEY) {
+        setDark(e.newValue === 'dark');
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   useEffect(() => {
     const onPopState = () => setRoute(parseRoute());

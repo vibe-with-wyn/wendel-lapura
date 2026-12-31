@@ -312,11 +312,54 @@ html {
 }
 
 .hero-mask-line {
-  animation: heroMaskRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroMaskRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .hero-soft-rise {
   animation: heroSoftRise 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Leaf-level gradient text for the Hero tagline so iOS Safari / WebKit and mobile GPU
+   compositors never lose background-clip:text across overflow-hidden/transform children. */
+.hero-tagline-line-1,
+.hero-tagline-line-2 {
+  color: var(--text-primary);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-tagline-line-1 {
+    background-image: linear-gradient(
+      to bottom,
+      var(--text-primary) 0%,
+      color-mix(in srgb, var(--text-primary) 86%, transparent) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .hero-tagline-line-2 {
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--text-primary) 88%, transparent) 0%,
+      color-mix(in srgb, var(--text-primary) 42%, transparent) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  @media (min-width: 640px) {
+    .hero-tagline-line-2 {
+      background-image: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--text-primary) 72%, transparent) 0%,
+        color-mix(in srgb, var(--text-primary) 16%, transparent) 100%
+      );
+    }
+  }
 }
 
 /* Custom Elegant Debug Bug Cursors (26x26 minimal vector cursors tailored for light & dark themes) */

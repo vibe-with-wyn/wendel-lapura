@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { X, Phone, FileDown } from 'lucide-react';
 import { useAudienceMode } from '../context/AudienceModeContext';
+import AudienceModeToggle from './AudienceModeToggle';
 
 let welcomeHandled = false;
 
 export default function WelcomeModal({ contact, resumePath, onGoToContact }) {
-  const { isSimple, toggleMode } = useAudienceMode();
+  const { isSimple } = useAudienceMode();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -110,19 +111,13 @@ export default function WelcomeModal({ contact, resumePath, onGoToContact }) {
             </a>
           </div>
 
-          <div className="mt-5 border-t border-[var(--border-subtle)] pt-4 text-center">
-            <button
-              type="button"
-              onClick={() => {
-                toggleMode();
-                dismiss();
-              }}
-              className="text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-blue-500"
-            >
+          <div className="mt-5 flex flex-col items-center gap-3 border-t border-[var(--border-subtle)] pt-4 text-center">
+            <p className="text-xs font-medium text-[var(--text-secondary)]">
               {isSimple
                 ? 'Want code & engineering details? Switch to Technical view'
                 : 'Not into tech jargon? Switch to Simple view'}
-            </button>
+            </p>
+            <AudienceModeToggle />
           </div>
         </div>
       </div>

@@ -1,11 +1,23 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Developing Solutions, Not Just Software</title>
-  <meta name="theme-color" content="#0e0f12" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    try {
+      if (localStorage.getItem('wendel_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.style.colorScheme = 'dark';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', '#0e0f12');
+      } else {
+        document.documentElement.style.colorScheme = 'light';
+      }
+    } catch (e) {}
+  </script>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=5" />
   <link rel="icon" type="image/png" sizes="128x128" href="/favicon.png?v=5" />
